@@ -69,6 +69,14 @@ window.SC_EXTRAS_CATALOG = [
         ],
         name: 'Tafelloper', tileName: 'Tafel­loper', price: 4.95, unit: 'stuk', stock: 4,
         icon: '<path d="M3 8h18M3 16h18"/><path d="M10 4v16M14 4v16"/>' },
+      { key: 'kanten-tafelkleed',
+        photos: [
+          { src: 'images/extra-kanten-tafelkleed-1.webp', alt: 'Gedekte ovale tafel met een wit kanten tafelkleed over een groen tafelkleed, met discoballen en glazen met drijfkaarsen' },
+          { src: 'images/extra-kanten-tafelkleed-3.webp', alt: 'Ronde tafel met een wit kanten tafelkleed, discoballen, champagneglazen, een barmenu en een boeket zijdebloemen' },
+          { src: 'images/extra-kanten-tafelkleed-2.webp', alt: 'Close-up van het kanten tafelkleed met bloemmotief, dat tot op de grond valt' }
+        ],
+        name: 'Kanten tafelkleed (150 × 300 cm)', tileName: 'Kanten tafel­kleed', price: 9.95, unit: 'stuk', stock: 2,
+        icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M5 12v7M19 12v7M9 12v5M15 12v5"/>' },
       { key: 'tafellampen',
         photos: [
           { src: 'images/img-2fb20330.webp', alt: 'Tafellamp, aan in het donker' },
