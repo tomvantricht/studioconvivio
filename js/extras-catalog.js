@@ -122,7 +122,7 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-cilindervaas-1.webp', alt: 'Glazen cilindervazen met water en een drijvende kaars' },
           { src: 'images/extra-cilindervaas-2.webp', alt: 'Gedekte tafel met een rij cilindervazen met drijvende kaarsen' }
         ],
-        name: 'Cilindervazen', tileName: 'Cilinder\u00ADvazen', price: 4.50, unit: 'set van 3', stock: 4,
+        name: 'Cilindervazen', tileName: 'Cilinder\u00ADvazen', price: 5.95, unit: 'set van 4', stock: 4,
         icon: '<rect x="4" y="9" width="4" height="11" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="16" y="11" width="4" height="9" rx="1"/>' }
     ]
   },
