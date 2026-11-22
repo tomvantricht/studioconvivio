@@ -77,6 +77,12 @@ window.SC_EXTRAS_CATALOG = [
         ],
         name: 'Kanten tafelkleed (150 × 300 cm)', tileName: 'Kanten tafel­kleed', price: 9.95, unit: 'stuk', stock: 2,
         icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M5 12v7M19 12v7M9 12v5M15 12v5"/>' },
+      { key: 'tafelkleed-ruches',
+        photos: [
+          { src: 'images/extra-tafelkleed-ruches-1.webp', alt: 'Ronde tafel met een wit tafelkleed met ruches tot op de grond, met zilveren schalen, discoballen en een sterrenslinger' }
+        ],
+        name: 'Tafelkleed met ruches (225 × 225 cm)', tileName: 'Tafelkleed met ruches', price: 9.95, unit: 'stuk', stock: 2,
+        icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M4 12c1.5 2 3 2 4 0s2.5-2 4 0 2.5 2 4 0 2.5-2 4 0M5 16c1.5 2 3 2 4 0s2.5-2 4 0 2.5 2 4 0"/>' },
       { key: 'tafellampen',
         photos: [
           { src: 'images/img-2fb20330.webp', alt: 'Tafellamp, aan in het donker' },
