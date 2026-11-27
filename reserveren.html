@@ -167,6 +167,8 @@
   .sc-package-head span { font-size: 13px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .sc-package-body p { font-size: 12.5px; line-height: 1.55; color: var(--ink-soft); }
   .rsv-alt { margin-top: 18px; font-size: 13.5px; }
+  /* Uitleg bij handgemaakte kaarten in stap 3: alleen als er kaarten gekozen zijn. */
+  .rsv-cards-note { margin-top: 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-alt); font-size: 14px; line-height: 1.5; color: var(--ink); }
   /* Tijdelijke actie (Black Friday 2026), verdwijnt na 30-11 via site.js. */
   .rsv-promo { margin-top: 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-alt); font-size: 14px; line-height: 1.5; color: var(--ink); }
 
@@ -789,6 +791,7 @@
             <p class="rsv-muted rsv-extras-intro">Helemaal optioneel. Tik op wat je erbij wilt; met het vergrootglas zie je meer foto's. Niets nodig? Dan ga je met <strong>Overslaan</strong> door naar de bezorging. Wat je op de <a href="extras.html">extra's-pagina</a> kiest, staat hier al klaar. Prijzen incl. btw.</p>
             <p class="rsv-extras-sum" id="rsvExtrasSum" aria-live="polite"><span>Jouw extra's</span><b>Nog niets gekozen</b></p>
             <div id="scXtraCatalog"></div>
+            <p class="rsv-cards-note" id="rsvCardsNote" aria-live="polite" hidden><strong>Over je handgemaakte kaarten.</strong> Het ontwerp maak ik in overleg: na je aanvraag mailen we over kleuren, stijl, de tekst en eventueel de namen van je gasten, en je ziet het ontwerp voordat ik het maak. Figuren en logo's van bekende merken kan ik niet gebruiken. Lever je zelf een logo, foto of tekening aan, dan ga ik ervan uit dat ik die mag gebruiken; zie de <a href="algemene-voorwaarden.html#kaarten" target="_blank" rel="noopener">algemene voorwaarden</a>.</p>
 
             <div class="sc-shop-category rsv-photo" role="group" aria-labelledby="rsvPhotoHead">
               <span class="sc-shop-category-label" id="rsvPhotoHead">Samen met Celeste's Visuals</span>
@@ -1828,6 +1831,13 @@
 
   var lastSummaryHtml = '';
   var lastPayHtml = '';
+  // Handgemaakte kaarten: uitleg en voorwaarden in stap 3 alleen als er
+  // kaarten gekozen zijn.
+  var cardsNoteEl = document.getElementById('rsvCardsNote');
+  var CARD_KEYS = [];
+  SC_EXTRAS_CATALOG.forEach(function (group) {
+    if (group.category === 'Handgemaakte kaarten') group.items.forEach(function (item) { CARD_KEYS.push(item.key); });
+  });
   function recalc() {
     syncDateEmpty();
     updatePeriod();
@@ -1847,6 +1857,8 @@
     }
 
     var xtraSummary = ScExtrasShop.summary();
+    var xtraCart = ScCart.read();
+    cardsNoteEl.hidden = !CARD_KEYS.some(function (key) { return xtraCart[key] && xtraCart[key].qty > 0; });
     var wantsPhoto = photoRequested();
     if (currentStep === 3) nextBtn.textContent = (xtraSummary.lines.length || wantsPhoto) ? NEXT_LABELS[3] : 'Overslaan';
     var nXtra = xtraSummary.lines.length;

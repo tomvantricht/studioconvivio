@@ -580,13 +580,14 @@
         </div>
       </div>
 
-      <section class="xt-cards" id="kaarten" aria-labelledby="xtCardsTitle">
+      <!-- Alleen zichtbaar als er kaarten zijn aangevinkt (of via de link
+           extras.html#kaarten), zie renderCards() onderaan. -->
+      <section class="xt-cards" id="kaarten" aria-labelledby="xtCardsTitle" aria-live="polite" hidden>
         <div class="xt-cards-body">
-          <h2 id="xtCardsTitle">Handgemaakte kaarten, ontworpen in overleg</h2>
+          <h2 id="xtCardsTitle">Je handgemaakte kaarten: zo werkt het</h2>
           <p>Menukaarten, naamkaartjes of bedankkaartjes: ik maak ze met de hand, passend bij jouw tafel. Voorbeelden zie je bij de foto's van de kaarten hierboven. Elk ontwerp maak ik samen in overleg met jou.</p>
           <p>Naamkaartjes en bedankkaarten kosten €1,25 per stuk, (menu)kaarten zoals een menukaart of een verjaardagskaart €2,50 per stuk. Een kwastje aan de kaart kost €0,50 extra.</p>
           <ol class="xt-cards-steps">
-            <li>Vink de kaarten aan bij de extra's en vul in welk soort en hoeveel.</li>
             <li>Na je reservering overleggen we via de mail over de sfeer: kleuren, stijl, de tekst en eventueel de namen van je gasten.</li>
             <li>Heb je een sfeerbeeld als inspiratie? Stuur het gerust mee in de mail. Ik maak er een eigen ontwerp in die stijl van, geen kopie.</li>
             <li>Je krijgt het ontwerp eerst te zien voordat ik het ga maken.</li>
@@ -759,7 +760,21 @@
     summaryResetBtn.hidden = lineCount === 0 && !delivery && !photo;
   }
 
+  // Uitleg en voorwaarden van de handgemaakte kaarten: alleen in beeld als
+  // er kaarten gekozen zijn, of als iemand via extras.html#kaarten komt.
+  var cardsSection = document.getElementById('kaarten');
+  var CARD_KEYS = [];
+  SC_EXTRAS_CATALOG.forEach(function (group) {
+    if (group.category === 'Handgemaakte kaarten') group.items.forEach(function (item) { CARD_KEYS.push(item.key); });
+  });
+  function renderCards() {
+    var cart = ScCart.read();
+    var chosen = CARD_KEYS.some(function (key) { return cart[key] && cart[key].qty > 0; });
+    cardsSection.hidden = !(chosen || location.hash === '#kaarten');
+  }
+
   function renderSummary() {
+    renderCards();
     var s = ScExtrasShop.summary();
     renderStatus(s.lines.length);
     // Iets nieuws gekozen na het wissen: dan valt er niets meer ongedaan te maken.
@@ -788,6 +803,10 @@
   ScExtrasShop.wire(root, renderSummary);
   applyPhotoToPage();
   renderSummary();
+  // Via een link naar #kaarten: het blok stond bij het laden nog verborgen,
+  // dus zelf even ernaartoe scrollen.
+  if (location.hash === '#kaarten') cardsSection.scrollIntoView();
+  window.addEventListener('hashchange', renderCards);
 
   var savedDeliveryMode = ScCart.getDeliveryMode();
   if (savedDeliveryMode) {
