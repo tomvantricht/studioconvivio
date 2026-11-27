@@ -247,6 +247,20 @@ window.ScLightbox = (function () {
   window.addEventListener('resize', setHeaderHeight);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHeaderHeight);
 
+  // Tijdelijke acties: elementen met data-until="JJJJ-MM-DD" verdwijnen na
+  // het einde van die dag (lokale tijd), zodat een actie niet blijft staan.
+  // Was het een actieve melding in de balk, dan wordt de volgende actief.
+  var todayISO = (function (d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  })(new Date());
+  document.querySelectorAll('[data-until]').forEach(function (el) {
+    if (todayISO <= el.getAttribute('data-until')) return;
+    var wasActive = el.classList.contains('is-active');
+    var next = el.nextElementSibling;
+    el.parentNode.removeChild(el);
+    if (wasActive && next) next.classList.add('is-active');
+  });
+
   // Meldingsbalk boven de header: één punt tegelijk dat vanzelf
   // doorwisselt; met de pijltjes of door te vegen blader je zelf.
   var announceBar = document.getElementById('announceBar');
