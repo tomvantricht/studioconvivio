@@ -1110,12 +1110,6 @@ a[data-lightbox]:focus-visible { outline-offset: -4px; outline-color: #fff; }
 .legal-body strong { color: var(--ink); }
 .legal-body h3 { font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-top: 32px; }
 
-/* Winactie: de drie stappen om mee te doen, genummerd als in een recept. */
-.giveaway-steps { list-style: none; counter-reset: stap; margin: 26px 0 0; padding: 0; }
-.giveaway-steps li { counter-increment: stap; position: relative; padding: 12px 0 12px 34px; border-top: 1px solid var(--line-soft); font-size: 17px; }
-.giveaway-steps li:last-child { border-bottom: 1px solid var(--line-soft); }
-.giveaway-steps li::before { content: counter(stap); position: absolute; left: 0; top: 8px; font-family: var(--serif); font-size: 22px; color: var(--mocha-dark); }
-
 .doc-table {
   width: 100%;
   margin-top: 20px;
