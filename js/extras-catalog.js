@@ -83,6 +83,36 @@ window.SC_EXTRAS_CATALOG = [
         ],
         name: 'Tafelkleed met ruches (225 × 225 cm)', tileName: 'Tafelkleed met ruches', price: 9.95, unit: 'stuk', stock: 2,
         icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M4 12c1.5 2 3 2 4 0s2.5-2 4 0 2.5 2 4 0 2.5-2 4 0M5 16c1.5 2 3 2 4 0s2.5-2 4 0 2.5 2 4 0"/>' },
+      // Groen en beige: hetzelfde model met ruches in twee maten, elk een
+      // eigen item zodat de voorraad per maat klopt.
+      { key: 'tafelkleed-groen-250',
+        photos: [
+          { src: 'images/extra-tafelkleed-groen-1.webp', alt: 'Gedekte ovale tafel met een groen tafelkleed met ruches onder een licht linnen kleed' },
+          { src: 'images/extra-tafelkleed-groen-2.webp', alt: 'Close-up van de groene ruches langs de rand van de tafel' }
+        ],
+        name: 'Groen tafelkleed (250 × 160 cm)', tileName: 'Groen tafel­kleed 250 × 160 cm', price: 9.95, unit: 'stuk', stock: 2,
+        icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M4 12c1.5 2 3 2 4 0s2.5-2 4 0 2.5 2 4 0 2.5-2 4 0"/>' },
+      { key: 'tafelkleed-groen-350',
+        photos: [
+          { src: 'images/extra-tafelkleed-groen-1.webp', alt: 'Gedekte ovale tafel met een groen tafelkleed met ruches onder een licht linnen kleed' },
+          { src: 'images/extra-tafelkleed-groen-2.webp', alt: 'Close-up van de groene ruches langs de rand van de tafel' }
+        ],
+        name: 'Groen tafelkleed (350 × 170 cm)', tileName: 'Groen tafel­kleed 350 × 170 cm', price: 12.50, unit: 'stuk', stock: 1,
+        icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M4 12c1.5 2 3 2 4 0s2.5-2 4 0 2.5 2 4 0 2.5-2 4 0"/>' },
+      { key: 'tafelkleed-beige-250',
+        photos: [
+          { src: 'images/extra-tafelkleed-beige-1.webp', alt: 'Lange gedekte tafel met een beige tafelkleed met ruches en een bruin biesje, met lichtblauwe placemats en hoge boeketten' },
+          { src: 'images/extra-tafelkleed-beige-2.webp', alt: 'Close-up van de beige ruches met bruin biesje langs de rand van de tafel' }
+        ],
+        name: 'Beige tafelkleed (250 × 160 cm)', tileName: 'Beige tafel­kleed 250 × 160 cm', price: 9.95, unit: 'stuk', stock: 2,
+        icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M5 12v7M19 12v7"/>' },
+      { key: 'tafelkleed-beige-350',
+        photos: [
+          { src: 'images/extra-tafelkleed-beige-1.webp', alt: 'Lange gedekte tafel met een beige tafelkleed met ruches en een bruin biesje, met lichtblauwe placemats en hoge boeketten' },
+          { src: 'images/extra-tafelkleed-beige-2.webp', alt: 'Close-up van de beige ruches met bruin biesje langs de rand van de tafel' }
+        ],
+        name: 'Beige tafelkleed (350 × 170 cm)', tileName: 'Beige tafel­kleed 350 × 170 cm', price: 12.50, unit: 'stuk', stock: 1,
+        icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M5 12v7M19 12v7"/>' },
       { key: 'tafellampen',
         photos: [
           { src: 'images/img-2fb20330.webp', alt: 'Tafellamp, aan in het donker' },

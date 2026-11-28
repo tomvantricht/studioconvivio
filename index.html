@@ -13,7 +13,7 @@
 <meta property="og:title" content="Tafelstyling &amp; verhuur in Wageningen | Studio Convivio">
 <meta property="og:description" content="Complete gedekte tafels huren in Wageningen en omgeving: servies, glaswerk, linnen en decoratie voor je diner of feest tot 30 personen.">
 <meta property="og:url" content="https://www.studio-convivio.nl/">
-<meta property="og:image" content="https://www.studio-convivio.nl/images/og-728b3f21.jpg">
+<meta property="og:image" content="https://www.studio-convivio.nl/images/og-lange-tafel-beige.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,8 @@
 
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=23">
-<link rel="preload" as="image" fetchpriority="high" href="images/img-728b3f21.webp" imagesrcset="images/img-728b3f21-480.webp 480w, images/img-728b3f21-800.webp 800w, images/img-728b3f21-1200.webp 1200w, images/img-728b3f21.webp 1600w" imagesizes="(min-width: 900px) 52vw, 100vw">
+<link rel="preload" as="image" fetchpriority="high" media="(min-width: 900px)" href="images/hero-lange-tafel-beige.webp" imagesrcset="images/hero-lange-tafel-beige-480.webp 480w, images/hero-lange-tafel-beige-800.webp 800w, images/hero-lange-tafel-beige.webp 1204w" imagesizes="52vw">
+<link rel="preload" as="image" fetchpriority="high" media="(max-width: 899px)" href="images/hero-lange-tafel-beige-mobiel.webp" imagesrcset="images/hero-lange-tafel-beige-mobiel-480.webp 480w, images/hero-lange-tafel-beige-mobiel-800.webp 800w, images/hero-lange-tafel-beige-mobiel.webp 1204w" imagesizes="100vw">
 
 <script type="application/ld+json">
 {
@@ -35,7 +36,7 @@
   "description": "Verhuur en styling van complete tafelsettings met servies, glaswerk, linnen en decoratie, voor intieme bijeenkomsten tot 30 personen.",
   "url": "https://www.studio-convivio.nl/",
   "email": "info@studio-convivio.nl",
-  "image": "https://www.studio-convivio.nl/images/img-728b3f21.webp",
+  "image": "https://www.studio-convivio.nl/images/hero-lange-tafel-beige.webp",
   "logo": "https://www.studio-convivio.nl/images/logo.webp",
   "priceRange": "€16,75 - €17,75 per persoon",
   "currenciesAccepted": "EUR",
@@ -217,12 +218,19 @@
   <!-- SECTIE: Hero -->
   <section class="hero hero--overlay">
     <div class="hero-media photo-tone photo-tone--moss">
-      <img src="images/img-728b3f21.webp"
-           srcset="images/img-728b3f21-480.webp 480w, images/img-728b3f21-800.webp 800w, images/img-728b3f21-1200.webp 1200w, images/img-728b3f21.webp 1600w"
-           sizes="(min-width: 900px) 52vw, 100vw"
-           width="1600" height="1066"
-           fetchpriority="high" decoding="async"
-           alt="Sfeervol gedekte tafel van Studio Convivio met glaswerk, linnen servetten en tafellampen">
+      <!-- Op mobiel ligt de tekst over de foto: daar een uitsnede zonder
+           de ramen bovenin, zodat de tafel zelf in beeld blijft. -->
+      <picture>
+        <source media="(max-width: 899px)"
+                srcset="images/hero-lange-tafel-beige-mobiel-480.webp 480w, images/hero-lange-tafel-beige-mobiel-800.webp 800w, images/hero-lange-tafel-beige-mobiel.webp 1204w"
+                sizes="100vw" width="1204" height="1129">
+        <img src="images/hero-lange-tafel-beige.webp"
+             srcset="images/hero-lange-tafel-beige-480.webp 480w, images/hero-lange-tafel-beige-800.webp 800w, images/hero-lange-tafel-beige.webp 1204w"
+             sizes="52vw"
+             width="1204" height="1599"
+             fetchpriority="high" decoding="async"
+             alt="Lange gedekte tafel van Studio Convivio met een beige tafelkleed met ruches, lichtblauwe placemats, tafellampen en hoge boeketten">
+      </picture>
     </div>
     <div class="hero-copy">
       <h1>Stijlvolle tafel&shy;aankleding voor <em>bijzondere</em> momenten</h1>
