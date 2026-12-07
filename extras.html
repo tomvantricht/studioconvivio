@@ -49,6 +49,14 @@
 .sc-shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 @media (min-width: 620px) { .sc-shop-grid { grid-template-columns: repeat(4, 1fr); } }
 .sc-shop-item { display: flex; flex-direction: column; }
+/* Alle kaarten in een rij even hoog, ook als een naam over twee regels
+   loopt: elk item beslaat twee rijen van het raster (kaart + aantalveld),
+   zodat de kaarten en de aantalvelden per rij gelijk uitlijnen. */
+@supports (grid-template-rows: subgrid) {
+  .sc-shop-grid:not(.sc-shop-grid--flat) > .sc-shop-item {
+    display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0;
+  }
+}
 .sc-shop-card {
   position: relative; display: block; cursor: pointer;
   border: 1px solid var(--sc-line); border-radius: var(--sc-radius-lg);
@@ -343,6 +351,20 @@
       <div class="xt-category sc-shop-category">
         <span class="xt-category-label sc-shop-category-label">Tafelitems</span>
         <div class="sc-shop-grid">
+          <div class="sc-shop-item" data-key="dinerborden-aardtinten">
+            <label class="sc-shop-card">
+              <input type="checkbox" class="sc-shop-check">
+              <span class="sc-shop-photo">
+                <img src="images/extra-dinerbord-aardtinten-1.webp" srcset="images/extra-dinerbord-aardtinten-1-480.webp 480w, images/extra-dinerbord-aardtinten-1-800.webp 800w, images/extra-dinerbord-aardtinten-1.webp 1200w" sizes="(min-width: 900px) 251px, 43vw" alt="Stapel dinerborden in aardtinten, van crème tot donkerbruin, op een kanten tafelkleed" loading="lazy" decoding="async">
+                <span class="sc-shop-badge">&#10003;</span>
+                <button type="button" class="sc-shop-gallery-btn" data-gallery="dinerborden-aardtinten" aria-label="Bekijk alle 4 foto's van dinerborden mix aardtinten">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>4
+                </button>
+              </span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Dinerborden mix aardtinten (Ø 26,5 cm)</span><span class="sc-shop-price">€1,50/stuk<span class="sc-shop-stock">Max. 30 per aanvraag</span></span></span>
+            </label>
+            <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="30" value="1"></div>
+          </div>
           <div class="sc-shop-item" data-key="champagneglazen">
             <label class="sc-shop-card">
               <input type="checkbox" class="sc-shop-check">
@@ -751,7 +773,7 @@
 </footer>
 
 <script src="js/site.js?v=14"></script>
-<script src="js/extras-catalog.js?v=23"></script>
+<script src="js/extras-catalog.js?v=24"></script>
 <script src="js/extras-shop.js?v=13"></script>
 <script>
 (function () {

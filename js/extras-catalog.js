@@ -26,6 +26,15 @@ window.SC_EXTRAS_CATALOG = [
   {
     category: 'Aan tafel',
     items: [
+      { key: 'dinerborden-aardtinten',
+        photos: [
+          { src: 'images/extra-dinerbord-aardtinten-1.webp', alt: 'Stapel dinerborden in aardtinten, van crème tot donkerbruin, op een kanten tafelkleed' },
+          { src: 'images/extra-dinerbord-aardtinten-2.webp', alt: 'Close-up van de gestapelde borden met hun gedraaide glazuur en bruine randjes' },
+          { src: 'images/extra-dinerbord-aardtinten-3.webp', alt: 'Beige dinerbord met bruin randje van bovenaf, met een kleiner bord erop' },
+          { src: 'images/extra-dinerbord-aardtinten-4.webp', alt: 'Close-up van de rand van het beige dinerbord met gedraaide strepen in het glazuur' }
+        ],
+        name: 'Dinerborden mix aardtinten (Ø 26,5 cm)', tileName: 'Diner­borden mix aard­tinten Ø 26,5 cm', price: 1.50, unit: 'stuk', stock: 30, perGuest: true,
+        icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>' },
       { key: 'champagneglazen',
         photos: [
           { src: 'images/extra-champagneglas-1.webp', alt: 'Champagneglas met slanke kelk op houten tafel' },
