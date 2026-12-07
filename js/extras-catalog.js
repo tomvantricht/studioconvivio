@@ -26,7 +26,7 @@
 // 'Inspiratie' bij een sfeerfoto met spullen die niet bij het item horen.
 window.SC_EXTRAS_CATALOG = [
   {
-    category: 'Aan tafel',
+    category: 'Servies',
     items: [
       { key: 'dinerborden-aardtinten',
         photos: [
@@ -118,30 +118,6 @@ window.SC_EXTRAS_CATALOG = [
         ],
         name: 'Dessertbord blauw bloemmotief (Ø 16 cm)', tileName: 'Dessert­bord blauw bloem­motief Ø 16 cm', price: 1.50, unit: 'stuk', stock: 12, perGuest: true,
         icon: '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="3"/>' },
-      { key: 'champagneglazen',
-        photos: [
-          { src: 'images/extra-champagneglas-1.webp', alt: 'Champagneglas met slanke kelk op houten tafel' },
-          { src: 'images/extra-champagneglas-2.webp', alt: 'Drie champagneglazen naast elkaar' }
-        ],
-        name: 'Champagneglazen', tileName: 'Champagne\u00ADglazen', price: 0.75, unit: 'stuk', stock: 50, perGuest: true,
-        icon: '<path d="M10.5 3h3l-.6 10a1 2.2 0 01-1.8 0L10.5 3zM12 13v6M9 21h6"/>' },
-      { key: 'strikjes',
-        photos: [
-          { src: 'images/extra-strikje-1.webp', alt: 'Ivoorkleurig satijnen strikje om de voet van een glas' },
-          { src: 'images/extra-strikje-2.webp', alt: 'Champagneglas met ivoorkleurig strikje' },
-          { src: 'images/extra-strikje-3.webp', alt: 'Rood satijnen strikje om de voet van een glas' },
-          { src: 'images/extra-strikje-4.webp', alt: 'Champagneglas met rood strikje, met een los strikje ernaast' }
-        ],
-        name: 'Strikjes (onbedrukt)', price: 0.30, unit: 'stuk', stock: null, perGuest: true,
-        icon: '<path d="M12 12L5 8v8zM12 12l7-4v8zM12 12l-2 7M12 12l2 7"/>' },
-      { key: 'strikjes-bedrukt',
-        photos: [
-          { src: 'images/extra-strikje-bedrukt-1.webp', alt: 'Ivoorkleurig strikje met een gedrukte naam om de voet van een wijnglas' },
-          { src: 'images/extra-strikje-bedrukt-2.webp', alt: 'Vijf ivoorkleurige strikjes, elk bedrukt met een naam' }
-        ],
-        name: 'Strikjes (bedrukt)', price: 0.80, unit: 'stuk', stock: null, hasType: true, perGuest: true,
-        typePlaceholder: 'Wat moet erop? Bijv. de namen van je gasten (mag ook in de opmerkingen)',
-        icon: '<path d="M12 12L5 8v8zM12 12l7-4v8zM12 12l-2 7M12 12l2 7"/>' },
       { key: 'broodmandjes',
         photos: [
           { src: 'images/extra-broodmandje-1.webp', alt: 'Metalen broodmandje met rotan hengsel' },
@@ -152,7 +128,19 @@ window.SC_EXTRAS_CATALOG = [
     ]
   },
   {
-    category: 'Decoratie & sfeer',
+    category: 'Glaswerk',
+    items: [
+      { key: 'champagneglazen',
+        photos: [
+          { src: 'images/extra-champagneglas-1.webp', alt: 'Champagneglas met slanke kelk op houten tafel' },
+          { src: 'images/extra-champagneglas-2.webp', alt: 'Drie champagneglazen naast elkaar' }
+        ],
+        name: 'Champagneglazen', tileName: 'Champagne\u00ADglazen', price: 0.75, unit: 'stuk', stock: 50, perGuest: true,
+        icon: '<path d="M10.5 3h3l-.6 10a1 2.2 0 01-1.8 0L10.5 3zM12 13v6M9 21h6"/>' }
+    ]
+  },
+  {
+    category: 'Tafellinnen',
     items: [
       { key: 'tafelloper',
         photos: [
@@ -204,7 +192,29 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-tafelkleed-beige-2.webp', alt: 'Close-up van de beige ruches met bruin biesje langs de rand van de tafel' }
         ],
         name: 'Beige tafelkleed (350 × 170 cm)', tileName: 'Beige tafel­kleed 350 × 170 cm', price: 12.50, unit: 'stuk', stock: 1,
-        icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M5 12v7M19 12v7"/>' },
+        icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M5 12v7M19 12v7"/>' }
+    ]
+  },
+  {
+    category: 'Decoratie',
+    items: [
+      { key: 'strikjes',
+        photos: [
+          { src: 'images/extra-strikje-1.webp', alt: 'Ivoorkleurig satijnen strikje om de voet van een glas' },
+          { src: 'images/extra-strikje-2.webp', alt: 'Champagneglas met ivoorkleurig strikje' },
+          { src: 'images/extra-strikje-3.webp', alt: 'Rood satijnen strikje om de voet van een glas' },
+          { src: 'images/extra-strikje-4.webp', alt: 'Champagneglas met rood strikje, met een los strikje ernaast' }
+        ],
+        name: 'Strikjes (onbedrukt)', price: 0.30, unit: 'stuk', stock: null, perGuest: true,
+        icon: '<path d="M12 12L5 8v8zM12 12l7-4v8zM12 12l-2 7M12 12l2 7"/>' },
+      { key: 'strikjes-bedrukt',
+        photos: [
+          { src: 'images/extra-strikje-bedrukt-1.webp', alt: 'Ivoorkleurig strikje met een gedrukte naam om de voet van een wijnglas' },
+          { src: 'images/extra-strikje-bedrukt-2.webp', alt: 'Vijf ivoorkleurige strikjes, elk bedrukt met een naam' }
+        ],
+        name: 'Strikjes (bedrukt)', price: 0.80, unit: 'stuk', stock: null, hasType: true, perGuest: true,
+        typePlaceholder: 'Wat moet erop? Bijv. de namen van je gasten (mag ook in de opmerkingen)',
+        icon: '<path d="M12 12L5 8v8zM12 12l7-4v8zM12 12l-2 7M12 12l2 7"/>' },
       { key: 'tafellampen',
         photos: [
           { src: 'images/img-2fb20330.webp', alt: 'Tafellamp, aan in het donker' },

@@ -41,10 +41,21 @@
 .xt-wrap * { box-sizing: border-box; }
 
 .xt-category + .xt-category { margin-top: clamp(28px, 4vw, 44px); }
+.xt-category { scroll-margin-top: 96px; }
 .xt-category-label {
-  display: block; font-family: var(--serif); font-style: italic;
-  font-size: clamp(20px, 2.2vw, 26px); color: var(--ink); margin-bottom: 16px;
+  display: block; font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; color: var(--ink); margin: 0 0 16px;
 }
+/* Snel naar een categorie: servies, glaswerk, tafellinnen, decoratie, kaarten. */
+.xt-jump { margin-top: 22px; }
+.xt-jump ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.xt-jump a {
+  display: inline-block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 13px; letter-spacing: 0.04em; color: var(--ink); text-decoration: none; background: var(--paper);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.xt-jump a:hover { border-color: var(--mocha); color: var(--mocha-dark); }
+.xt-jump a:focus-visible { outline: 2px solid var(--mocha-dark); outline-offset: 2px; }
 
 .sc-shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 @media (min-width: 620px) { .sc-shop-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -305,8 +316,17 @@
     <div class="wrap">
       <div class="kicker"><span>Maak het compleet</span></div>
       <h1>Extra's en losse verhuur</h1>
-      <p class="lede">Onze pakketten Moss &amp; Mist, Mocha Sky en Winter Glow zijn compleet, maar soms wil je net iets meer. Blader hieronder door losse tafelitems en decoratie en voeg toe wat je wilt: je keuze staat automatisch klaar zodra je verdergaat naar <a class="link" href="reserveren.html">reserveren</a>.</p>
+      <p class="lede">Onze pakketten Moss &amp; Mist, Mocha Sky en Winter Glow zijn compleet, maar soms wil je net iets meer. Blader hieronder door servies, glaswerk, tafellinnen en decoratie en voeg toe wat je wilt: je keuze staat automatisch klaar zodra je verdergaat naar <a class="link" href="reserveren.html">reserveren</a>.</p>
       <span class="vat-note" style="margin-top:14px;">Alle prijzen op deze pagina zijn incl. btw</span>
+      <nav class="xt-jump" aria-label="Naar een categorie">
+        <ul>
+          <li><a href="#servies">Servies</a></li>
+          <li><a href="#glaswerk">Glaswerk</a></li>
+          <li><a href="#tafellinnen">Tafellinnen</a></li>
+          <li><a href="#decoratie">Decoratie</a></li>
+          <li><a href="#handgemaakte-kaarten">Kaarten</a></li>
+        </ul>
+      </nav>
       <p class="xt-status" id="xtStatus" hidden><span id="xtStatusText"></span><span class="xt-status-sep" aria-hidden="true">·</span><a class="link" href="#xtSummary">Bekijk je keuze</a><span class="xt-status-sep" aria-hidden="true">·</span><button type="button" class="xt-reset" data-reset>Opnieuw beginnen</button></p>
     </div>
   </section>
@@ -315,7 +335,7 @@
     <div class="wrap xt-wrap">
 
       <div class="xt-category sc-shop-category">
-        <span class="xt-category-label sc-shop-category-label">Bezorgen &amp; styling</span>
+        <h2 class="xt-category-label sc-shop-category-label">Bezorgen &amp; styling</h2>
         <div class="sc-shop-grid sc-shop-grid--flat" style="grid-template-columns:1fr;">
           <div class="xt-delivery-item">
             <label class="sc-shop-card sc-shop-card--flat">
@@ -348,8 +368,8 @@
         <span class="vat-note" style="margin-top:6px;">Incl. btw</span>
       </div>
 
-      <div class="xt-category sc-shop-category">
-        <span class="xt-category-label sc-shop-category-label">Tafelitems</span>
+      <div class="xt-category sc-shop-category" id="servies">
+        <h2 class="xt-category-label sc-shop-category-label">Servies</h2>
         <div class="sc-shop-grid">
           <div class="sc-shop-item" data-key="dinerborden-aardtinten">
             <label class="sc-shop-card">
@@ -477,51 +497,6 @@
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="12" value="1"></div>
           </div>
-          <div class="sc-shop-item" data-key="champagneglazen">
-            <label class="sc-shop-card">
-              <input type="checkbox" class="sc-shop-check">
-              <span class="sc-shop-photo">
-                <img src="images/extra-champagneglas-1.webp" srcset="images/extra-champagneglas-1-480.webp 480w, images/extra-champagneglas-1-800.webp 800w, images/extra-champagneglas-1.webp 1200w" sizes="(min-width: 900px) 251px, 43vw" alt="Champagneglas met slanke kelk op houten tafel" loading="lazy" decoding="async">
-                <span class="sc-shop-badge">&#10003;</span>
-                <button type="button" class="sc-shop-gallery-btn" data-gallery="champagneglazen" aria-label="Bekijk alle 2 foto's van champagneglazen">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>2
-                </button>
-              </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Champagne&shy;glazen</span><span class="sc-shop-price">€0,75/stuk<span class="sc-shop-stock">Max. 50 per aanvraag</span></span></span>
-            </label>
-            <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="50" value="1"></div>
-          </div>
-          <div class="sc-shop-item" data-key="strikjes">
-            <label class="sc-shop-card">
-              <input type="checkbox" class="sc-shop-check">
-              <span class="sc-shop-photo">
-                <img src="images/extra-strikje-1.webp" srcset="images/extra-strikje-1-480.webp 480w, images/extra-strikje-1-800.webp 800w, images/extra-strikje-1.webp 1200w" sizes="(min-width: 900px) 251px, 43vw" alt="Ivoorkleurig satijnen strikje om de voet van een glas" loading="lazy" decoding="async">
-                <span class="sc-shop-badge">&#10003;</span>
-                <button type="button" class="sc-shop-gallery-btn" data-gallery="strikjes" aria-label="Bekijk alle 4 foto's van strikjes">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>4
-                </button>
-              </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Strikjes (onbedrukt)</span><span class="sc-shop-price">€0,30/stuk</span></span>
-            </label>
-            <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" value="1"></div>
-          </div>
-          <div class="sc-shop-item" data-key="strikjes-bedrukt">
-            <label class="sc-shop-card">
-              <input type="checkbox" class="sc-shop-check">
-              <span class="sc-shop-photo">
-                <img src="images/extra-strikje-bedrukt-1.webp" srcset="images/extra-strikje-bedrukt-1-480.webp 480w, images/extra-strikje-bedrukt-1-800.webp 800w, images/extra-strikje-bedrukt-1.webp 1200w" sizes="(min-width: 900px) 251px, 43vw" alt="Ivoorkleurig strikje met een gedrukte naam om de voet van een wijnglas" loading="lazy" decoding="async">
-                <span class="sc-shop-badge">&#10003;</span>
-                <button type="button" class="sc-shop-gallery-btn" data-gallery="strikjes-bedrukt" aria-label="Bekijk alle 2 foto's van bedrukte strikjes">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>2
-                </button>
-              </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Strikjes (bedrukt)</span><span class="sc-shop-price">€0,80/stuk</span></span>
-            </label>
-            <div class="sc-qty-field sc-qty-field-flat sc-shop-qty">
-              <input type="number" class="sc-shop-qty-input" min="1" value="1">
-              <input type="text" class="sc-shop-type-input" placeholder="Wat moet erop? Bijv. de namen van je gasten (mag ook in de opmerkingen)">
-            </div>
-          </div>
           <div class="sc-shop-item" data-key="broodmandjes">
             <label class="sc-shop-card">
               <input type="checkbox" class="sc-shop-check">
@@ -539,8 +514,28 @@
         </div>
       </div>
 
-      <div class="xt-category sc-shop-category">
-        <span class="xt-category-label sc-shop-category-label">Decoratie &amp; sfeer</span>
+      <div class="xt-category sc-shop-category" id="glaswerk">
+        <h2 class="xt-category-label sc-shop-category-label">Glaswerk</h2>
+        <div class="sc-shop-grid">
+          <div class="sc-shop-item" data-key="champagneglazen">
+            <label class="sc-shop-card">
+              <input type="checkbox" class="sc-shop-check">
+              <span class="sc-shop-photo">
+                <img src="images/extra-champagneglas-1.webp" srcset="images/extra-champagneglas-1-480.webp 480w, images/extra-champagneglas-1-800.webp 800w, images/extra-champagneglas-1.webp 1200w" sizes="(min-width: 900px) 251px, 43vw" alt="Champagneglas met slanke kelk op houten tafel" loading="lazy" decoding="async">
+                <span class="sc-shop-badge">&#10003;</span>
+                <button type="button" class="sc-shop-gallery-btn" data-gallery="champagneglazen" aria-label="Bekijk alle 2 foto's van champagneglazen">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>2
+                </button>
+              </span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Champagne&shy;glazen</span><span class="sc-shop-price">€0,75/stuk<span class="sc-shop-stock">Max. 50 per aanvraag</span></span></span>
+            </label>
+            <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="50" value="1"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="xt-category sc-shop-category" id="tafellinnen">
+        <h2 class="xt-category-label sc-shop-category-label">Tafellinnen</h2>
         <div class="sc-shop-grid">
           <div class="sc-shop-item" data-key="tafelloper">
             <label class="sc-shop-card">
@@ -637,6 +632,43 @@
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="1" value="1"></div>
           </div>
+        </div>
+      </div>
+
+      <div class="xt-category sc-shop-category" id="decoratie">
+        <h2 class="xt-category-label sc-shop-category-label">Decoratie</h2>
+        <div class="sc-shop-grid">
+          <div class="sc-shop-item" data-key="strikjes">
+            <label class="sc-shop-card">
+              <input type="checkbox" class="sc-shop-check">
+              <span class="sc-shop-photo">
+                <img src="images/extra-strikje-1.webp" srcset="images/extra-strikje-1-480.webp 480w, images/extra-strikje-1-800.webp 800w, images/extra-strikje-1.webp 1200w" sizes="(min-width: 900px) 251px, 43vw" alt="Ivoorkleurig satijnen strikje om de voet van een glas" loading="lazy" decoding="async">
+                <span class="sc-shop-badge">&#10003;</span>
+                <button type="button" class="sc-shop-gallery-btn" data-gallery="strikjes" aria-label="Bekijk alle 4 foto's van strikjes">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>4
+                </button>
+              </span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Strikjes (onbedrukt)</span><span class="sc-shop-price">€0,30/stuk</span></span>
+            </label>
+            <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" value="1"></div>
+          </div>
+          <div class="sc-shop-item" data-key="strikjes-bedrukt">
+            <label class="sc-shop-card">
+              <input type="checkbox" class="sc-shop-check">
+              <span class="sc-shop-photo">
+                <img src="images/extra-strikje-bedrukt-1.webp" srcset="images/extra-strikje-bedrukt-1-480.webp 480w, images/extra-strikje-bedrukt-1-800.webp 800w, images/extra-strikje-bedrukt-1.webp 1200w" sizes="(min-width: 900px) 251px, 43vw" alt="Ivoorkleurig strikje met een gedrukte naam om de voet van een wijnglas" loading="lazy" decoding="async">
+                <span class="sc-shop-badge">&#10003;</span>
+                <button type="button" class="sc-shop-gallery-btn" data-gallery="strikjes-bedrukt" aria-label="Bekijk alle 2 foto's van bedrukte strikjes">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>2
+                </button>
+              </span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Strikjes (bedrukt)</span><span class="sc-shop-price">€0,80/stuk</span></span>
+            </label>
+            <div class="sc-qty-field sc-qty-field-flat sc-shop-qty">
+              <input type="number" class="sc-shop-qty-input" min="1" value="1">
+              <input type="text" class="sc-shop-type-input" placeholder="Wat moet erop? Bijv. de namen van je gasten (mag ook in de opmerkingen)">
+            </div>
+          </div>
           <div class="sc-shop-item" data-key="tafellampen">
             <label class="sc-shop-card">
               <input type="checkbox" class="sc-shop-check">
@@ -718,6 +750,12 @@
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="4" value="1"></div>
           </div>
+        </div>
+      </div>
+
+      <div class="xt-category sc-shop-category" id="handgemaakte-kaarten">
+        <h2 class="xt-category-label sc-shop-category-label">Handgemaakte kaarten</h2>
+        <div class="sc-shop-grid">
           <div class="sc-shop-item" data-key="naamkaartjes">
             <label class="sc-shop-card">
               <input type="checkbox" class="sc-shop-check">
@@ -787,7 +825,7 @@
       </section>
 
       <div class="xt-category sc-shop-category xt-photo-section" id="fotografie">
-        <span class="xt-category-label sc-shop-category-label">Fotografie</span>
+        <h2 class="xt-category-label sc-shop-category-label">Fotografie</h2>
         <div class="xt-photo-item">
           <label class="sc-shop-card">
             <input type="checkbox" id="xtPhotoCheck" aria-describedby="xtPhotoFine">
@@ -885,7 +923,7 @@
 </footer>
 
 <script src="js/site.js?v=14"></script>
-<script src="js/extras-catalog.js?v=35"></script>
+<script src="js/extras-catalog.js?v=36"></script>
 <script src="js/extras-shop.js?v=13"></script>
 <script>
 (function () {
