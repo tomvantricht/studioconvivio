@@ -22,6 +22,8 @@
 // Per categorie: category is de kop, note (optioneel) een korte regel eronder.
 // photos: de productfoto's (de eerste is de hoofdfoto), voor de fotogalerij
 // op extras.html en het vergroten van de miniaturen op reserveren.html.
+// caption (optioneel): korte tekst onder de foto in de fotoviewer, bv.
+// 'Inspiratie' bij een sfeerfoto met spullen die niet bij het item horen.
 window.SC_EXTRAS_CATALOG = [
   {
     category: 'Aan tafel',
@@ -46,6 +48,15 @@ window.SC_EXTRAS_CATALOG = [
         ],
         name: 'Ontbijt-/voorgerechtborden mix aardtinten (Ø 19 cm)', tileName: 'Ontbijt-/voor­gerecht­borden mix aard­tinten Ø 19 cm', price: 1.00, unit: 'stuk', stock: 30, perGuest: true,
         icon: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3.5"/>' },
+      { key: 'dinerborden-groene-rand',
+        photos: [
+          { src: 'images/extra-dinerbord-groene-rand-1.webp', alt: 'Crèmewit dinerbord met golvende rand en een dunne groene lijn, op een kanten tafelkleed' },
+          { src: 'images/extra-dinerbord-groene-rand-2.webp', alt: 'Close-up van de golvende rand met de groene lijn' },
+          { src: 'images/extra-dinerbord-groene-rand-3.webp', caption: 'Inspiratie', alt: 'Inspiratie: dinerbord golvend met groene rand, met een grijsgroen bord erop' },
+          { src: 'images/extra-dinerbord-groene-rand-4.webp', caption: 'Inspiratie', alt: 'Inspiratie: borden met groene rand gestapeld, met bovenop een bord met groen bloemmotief' }
+        ],
+        name: 'Dinerborden golvend met groene rand (Ø 27,6 cm)', tileName: 'Diner­borden golvend met groene rand Ø 27,6 cm', price: 2.00, unit: 'stuk', stock: 12, perGuest: true,
+        icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/>' },
       { key: 'champagneglazen',
         photos: [
           { src: 'images/extra-champagneglas-1.webp', alt: 'Champagneglas met slanke kelk op houten tafel' },

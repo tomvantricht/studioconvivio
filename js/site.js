@@ -165,7 +165,8 @@ window.ScLightbox = (function () {
     prevBtn.hidden = nextBtn.hidden = !many;
     prevBtn.disabled = index === 0;
     nextBtn.disabled = index === photos.length - 1;
-    count.textContent = many ? (index + 1) + ' / ' + photos.length : '';
+    // Teller, met het bijschrift van de foto erachter als die er een heeft.
+    count.textContent = [many ? (index + 1) + ' / ' + photos.length : '', p.caption || ''].filter(Boolean).join(' · ');
     // De buren alvast ophalen, zodat bladeren direct is.
     [index - 1, index + 1].forEach(function (i) {
       if (photos[i]) load(new Image(), photos[i]);
