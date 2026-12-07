@@ -79,6 +79,15 @@ window.SC_EXTRAS_CATALOG = [
         ],
         name: 'Dinerbord ecru met golvende rand (Ø 27 cm)', tileName: 'Diner­bord ecru met golvende rand Ø 27 cm', price: 2.00, unit: 'stuk', stock: 12, perGuest: true,
         icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/>' },
+      { key: 'dinerborden-beige',
+        photos: [
+          { src: 'images/extra-dinerbord-beige-1.webp', alt: 'Beige dinerbord met een donker randje, op een kanten tafelkleed' },
+          { src: 'images/extra-dinerbord-beige-2.webp', alt: 'Close-up van het beige dinerbord met spikkels in het glazuur en een donker randje' },
+          { src: 'images/extra-dinerbord-beige-3.webp', caption: 'Inspiratie', alt: 'Inspiratie: beige bord op een ecru dinerbord met golvende rand en een lichtblauwe placemat met ruches' },
+          { src: 'images/extra-dinerbord-beige-4.webp', caption: 'Inspiratie', alt: 'Inspiratie: dessertbord met groen bloemmotief op beige borden met een zilverkleurig randje' }
+        ],
+        name: 'Dinerbord beige (Ø 26 cm)', tileName: 'Diner­bord beige Ø 26 cm', price: 1.75, unit: 'stuk', stock: 30, perGuest: true,
+        icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/>' },
       { key: 'dessertborden-groen',
         photos: [
           { src: 'images/extra-dessertbord-groen-1.webp', alt: 'Wit dessertbord met een groen bloemmotief langs de rand, op een kanten tafelkleed' },
