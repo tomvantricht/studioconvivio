@@ -141,7 +141,14 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-champagneglas-2.webp', alt: 'Drie champagneglazen naast elkaar' }
         ],
         name: 'Champagneglazen', tileName: 'Champagne\u00ADglazen', price: 0.75, unit: 'stuk', stock: 50, perGuest: true,
-        icon: '<path d="M10.5 3h3l-.6 10a1 2.2 0 01-1.8 0L10.5 3zM12 13v6M9 21h6"/>' }
+        icon: '<path d="M10.5 3h3l-.6 10a1 2.2 0 01-1.8 0L10.5 3zM12 13v6M9 21h6"/>' },
+      { key: 'dessertcoupes',
+        photos: [
+          { src: 'images/extra-dessertcoupe-1.webp', alt: 'Glazen dessertcoupe met een geweven structuur en een bolle voet, op een houten tafel' },
+          { src: 'images/extra-dessertcoupe-2.webp', alt: 'Twee glazen dessertcoupes naast elkaar op een houten tafel' }
+        ],
+        name: 'Glazen dessertcoupe', tileName: 'Glazen dessert­coupe', price: 2.00, unit: 'stuk', stock: 30, perGuest: true,
+        icon: '<path d="M5 6h14c0 4-3 6-7 6s-7-2-7-6zM12 12v5M8 20h8"/>' }
     ]
   },
   {
