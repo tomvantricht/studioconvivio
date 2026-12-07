@@ -88,6 +88,16 @@ window.SC_EXTRAS_CATALOG = [
         ],
         name: 'Dinerbord beige (Ø 26 cm)', tileName: 'Diner­bord beige Ø 26 cm', price: 1.75, unit: 'stuk', stock: 30, perGuest: true,
         icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/>' },
+      // Foto 3 en 4 zijn dezelfde inspiratiefoto's als bij het dinerbord met groene rand en het blauwe dessertbord.
+      { key: 'voorgerechtborden-beige',
+        photos: [
+          { src: 'images/extra-voorgerechtbord-beige-1.webp', alt: 'Beige dessert- en voorgerechtbord met een donker randje, op een kanten tafelkleed' },
+          { src: 'images/extra-voorgerechtbord-beige-2.webp', caption: 'Inspiratie', alt: 'Inspiratie: dessertbord met blauw bloemmotief op het beige bord, een ecru dinerbord en een lichtblauwe placemat met ruches' },
+          { src: 'images/extra-dinerbord-groene-rand-3.webp', caption: 'Inspiratie', alt: 'Inspiratie: beige bord op een dinerbord met golvende groene rand' },
+          { src: 'images/extra-dessertbord-inspiratie-1.webp', caption: 'Inspiratie', alt: 'Inspiratie: dessertbord met groen bloemmotief op beige borden' }
+        ],
+        name: 'Dessert-/voorgerechtbord beige (Ø 20 cm)', tileName: 'Dessert-/voor­gerecht­bord beige Ø 20 cm', price: 1.50, unit: 'stuk', stock: 30, perGuest: true,
+        icon: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="4"/>' },
       { key: 'dessertborden-groen',
         photos: [
           { src: 'images/extra-dessertbord-groen-1.webp', alt: 'Wit dessertbord met een groen bloemmotief langs de rand, op een kanten tafelkleed' },
