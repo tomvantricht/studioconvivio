@@ -50,13 +50,24 @@ window.SC_EXTRAS_CATALOG = [
         icon: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3.5"/>' },
       { key: 'dinerborden-groene-rand',
         photos: [
-          { src: 'images/extra-dinerbord-groene-rand-1.webp', alt: 'Crèmewit dinerbord met golvende rand en een dunne groene lijn, op een kanten tafelkleed' },
+          { src: 'images/extra-dinerbord-groene-rand-groot-1.webp', alt: 'Crèmewit dinerbord met golvende rand en een dunne groene lijn, op een kanten tafelkleed' },
           { src: 'images/extra-dinerbord-groene-rand-2.webp', alt: 'Close-up van de golvende rand met de groene lijn' },
           { src: 'images/extra-dinerbord-groene-rand-3.webp', caption: 'Inspiratie', alt: 'Inspiratie: dinerbord golvend met groene rand, met een grijsgroen bord erop' },
           { src: 'images/extra-dinerbord-groene-rand-4.webp', caption: 'Inspiratie', alt: 'Inspiratie: borden met groene rand gestapeld, met bovenop een bord met groen bloemmotief' }
         ],
         name: 'Dinerborden golvend met groene rand (Ø 27,6 cm)', tileName: 'Diner­borden golvend met groene rand Ø 27,6 cm', price: 2.00, unit: 'stuk', stock: 12, perGuest: true,
         icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/>' },
+      // Zelfde model als de dinerborden met groene rand, kleiner. Foto 1 is dit
+      // bord; foto 2 (close-up van de rand) staat ook bij het dinerbord.
+      { key: 'voorgerechtborden-groene-rand',
+        photos: [
+          { src: 'images/extra-dinerbord-groene-rand-1.webp', alt: 'Crèmewit bord met golvende rand en een dunne groene lijn, op een kanten tafelkleed' },
+          { src: 'images/extra-dinerbord-groene-rand-2.webp', alt: 'Close-up van de golvende rand met de groene lijn' },
+          { src: 'images/extra-voorgerechtbord-groene-rand-3.webp', caption: 'Inspiratie', alt: 'Inspiratie: golvende borden met groene rand in twee maten, met een dessertbord met groen bloemmotief erop' },
+          { src: 'images/extra-voorgerechtbord-groene-rand-4.webp', caption: 'Inspiratie', alt: 'Inspiratie: dessertbord met groen bloemmotief op golvende borden met groene rand' }
+        ],
+        name: 'Dessert-/voorgerechtborden golvend met groene rand (Ø 21,5 cm)', tileName: 'Dessert-/voor­gerecht­borden golvend met groene rand Ø 21,5 cm', price: 1.50, unit: 'stuk', stock: 12, perGuest: true,
+        icon: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="4.5"/>' },
       { key: 'dessertborden-groen',
         photos: [
           { src: 'images/extra-dessertbord-groen-1.webp', alt: 'Wit dessertbord met een groen bloemmotief langs de rand, op een kanten tafelkleed' },
