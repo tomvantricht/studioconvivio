@@ -42,6 +42,7 @@
 
 .xt-category + .xt-category { margin-top: clamp(28px, 4vw, 44px); }
 .xt-category { scroll-margin-top: 96px; }
+.xt-category-note { margin: -8px 0 16px; font-size: 14px; color: var(--ink-soft); max-width: 60ch; }
 .xt-category-label {
   display: block; font-family: var(--serif); font-style: italic; font-weight: 400;
   font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; color: var(--ink); margin: 0 0 16px;
@@ -316,11 +317,12 @@
     <div class="wrap">
       <div class="kicker"><span>Maak het compleet</span></div>
       <h1>Extra's en losse verhuur</h1>
-      <p class="lede">Onze pakketten Moss &amp; Mist, Mocha Sky en Winter Glow zijn compleet, maar soms wil je net iets meer. Blader hieronder door servies, glaswerk, tafellinnen en decoratie en voeg toe wat je wilt: je keuze staat automatisch klaar zodra je verdergaat naar <a class="link" href="reserveren.html">reserveren</a>.</p>
+      <p class="lede">Onze pakketten Moss &amp; Mist, Mocha Sky en Winter Glow zijn compleet, maar soms wil je net iets meer. Blader hieronder door servies, bestek, glaswerk, tafellinnen en decoratie en voeg toe wat je wilt: je keuze staat automatisch klaar zodra je verdergaat naar <a class="link" href="reserveren.html">reserveren</a>.</p>
       <span class="vat-note" style="margin-top:14px;">Alle prijzen op deze pagina zijn incl. btw</span>
       <nav class="xt-jump" aria-label="Naar een categorie">
         <ul>
           <li><a href="#servies">Servies</a></li>
+          <li><a href="#bestek">Bestek</a></li>
           <li><a href="#glaswerk">Glaswerk</a></li>
           <li><a href="#tafellinnen">Tafellinnen</a></li>
           <li><a href="#decoratie">Decoratie</a></li>
@@ -496,6 +498,24 @@
               <span class="sc-shop-body"><span class="sc-shop-name">Dessertbord blauw bloem&shy;motief (Ø&nbsp;16&nbsp;cm)</span><span class="sc-shop-price">€1,50/stuk<span class="sc-shop-stock">Max. 12 per aanvraag</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="12" value="1"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="xt-category sc-shop-category" id="bestek">
+        <h2 class="xt-category-label sc-shop-category-label">Bestek</h2>
+        <p class="xt-category-note">Per set: mes, vork, lepel, dessertlepel, voorgerechtmes en voorgerechtvork.</p>
+        <div class="sc-shop-grid">
+          <div class="sc-shop-item" data-key="bestekset">
+            <label class="sc-shop-card">
+              <input type="checkbox" class="sc-shop-check">
+              <span class="sc-shop-photo">
+                <img src="images/extra-bestekset-1.webp" srcset="images/extra-bestekset-1-480.webp 480w, images/extra-bestekset-1-800.webp 800w, images/extra-bestekset-1.webp 1200w" sizes="(min-width: 900px) 251px, 43vw" alt="Zesdelige bestekset van glanzend rvs met rechte stelen: lepel, dessertlepel, vork, voorgerechtvork, mes en voorgerechtmes op een houten tafel" loading="lazy" decoding="async">
+                <span class="sc-shop-badge">&#10003;</span>
+              </span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Bestek&shy;set (6&#8209;delig)</span><span class="sc-shop-price">€3,50/set<span class="sc-shop-stock">Max. 30 per aanvraag</span></span></span>
+            </label>
+            <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="30" value="1"></div>
           </div>
         </div>
       </div>
@@ -923,7 +943,7 @@
 </footer>
 
 <script src="js/site.js?v=14"></script>
-<script src="js/extras-catalog.js?v=37"></script>
+<script src="js/extras-catalog.js?v=38"></script>
 <script src="js/extras-shop.js?v=13"></script>
 <script>
 (function () {

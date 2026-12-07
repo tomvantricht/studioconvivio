@@ -121,6 +121,18 @@ window.SC_EXTRAS_CATALOG = [
     ]
   },
   {
+    category: 'Bestek',
+    note: 'Per set: mes, vork, lepel, dessertlepel, voorgerechtmes en voorgerechtvork.',
+    items: [
+      { key: 'bestekset',
+        photos: [
+          { src: 'images/extra-bestekset-1.webp', alt: 'Zesdelige bestekset van glanzend rvs met rechte stelen: lepel, dessertlepel, vork, voorgerechtvork, mes en voorgerechtmes op een houten tafel' }
+        ],
+        name: 'Bestekset (6-delig)', tileName: 'Bestek­set (6‑delig)', price: 3.50, unit: 'set', stock: 30, perGuest: true,
+        icon: '<path d="M7 3v18M4.5 3v5a2.5 2.5 0 005 0V3M16.5 3c-2 2.5-2 7.5 0 9.5V21"/>' }
+    ]
+  },
+  {
     category: 'Glaswerk',
     items: [
       { key: 'champagneglazen',
