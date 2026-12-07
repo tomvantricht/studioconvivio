@@ -117,14 +117,7 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-dessertbord-inspiratie-1.webp', caption: 'Inspiratie', alt: 'Inspiratie: dessertbord met groen bloemmotief op grijze borden met een zilveren randje' }
         ],
         name: 'Dessertbord blauw bloemmotief (Ø 16 cm)', tileName: 'Dessert­bord blauw bloem­motief Ø 16 cm', price: 1.50, unit: 'stuk', stock: 12, perGuest: true,
-        icon: '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="3"/>' },
-      { key: 'broodmandjes',
-        photos: [
-          { src: 'images/extra-broodmandje-1.webp', alt: 'Metalen broodmandje met rotan hengsel' },
-          { src: 'images/extra-broodmandje-2.webp', alt: 'Twee metalen broodmandjes op elkaar gestapeld' }
-        ],
-        name: 'Broodmandjes', tileName: 'Brood\u00ADmandjes', price: 3.50, unit: 'stuk', stock: 2,
-        icon: '<path d="M4 11h16l-2 8H6zM7 11c0-3 2-5 5-5s5 2 5 5"/>' }
+        icon: '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="3"/>' }
     ]
   },
   {
@@ -255,7 +248,14 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-cilindervaas-2.webp', alt: 'Gedekte tafel met een rij cilindervazen met drijvende kaarsen' }
         ],
         name: 'Cilindervazen', tileName: 'Cilinder\u00ADvazen', price: 5.95, unit: 'set van 4', stock: 4,
-        icon: '<rect x="4" y="9" width="4" height="11" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="16" y="11" width="4" height="9" rx="1"/>' }
+        icon: '<rect x="4" y="9" width="4" height="11" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="16" y="11" width="4" height="9" rx="1"/>' },
+      { key: 'broodmandjes',
+        photos: [
+          { src: 'images/extra-broodmandje-1.webp', alt: 'Metalen broodmandje met rotan hengsel' },
+          { src: 'images/extra-broodmandje-2.webp', alt: 'Twee metalen broodmandjes op elkaar gestapeld' }
+        ],
+        name: 'Broodmandjes', tileName: 'Brood\u00ADmandjes', price: 3.50, unit: 'stuk', stock: 2,
+        icon: '<path d="M4 11h16l-2 8H6zM7 11c0-3 2-5 5-5s5 2 5 5"/>' }
     ]
   },
   {
