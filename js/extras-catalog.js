@@ -35,7 +35,7 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-dinerbord-aardtinten-3.webp', alt: 'Beige dinerbord met bruin randje van bovenaf, met een kleiner bord erop' },
           { src: 'images/extra-dinerbord-aardtinten-4.webp', alt: 'Close-up van de rand van het beige dinerbord met gedraaide strepen in het glazuur' }
         ],
-        name: 'Dinerborden mix aardtinten (Ø 26,5 cm)', tileName: 'Diner­borden mix aard­tinten Ø 26,5 cm', price: 1.50, unit: 'stuk', stock: 30, perGuest: true,
+        name: 'Dinerbord mix aardtinten (Ø 26,5 cm)', tileName: 'Diner­bord mix aard­tinten Ø 26,5 cm', price: 1.50, unit: 'stuk', stock: 30, perGuest: true,
         icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>' },
       // Zelfde foto's als de dinerborden; hier begint de reeks met foto 3,
       // waarop het kleine bord (Ø 19 cm) op het dinerbord ligt.
@@ -46,7 +46,7 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-dinerbord-aardtinten-1.webp', alt: 'Stapel borden in aardtinten, van crème tot donkerbruin, op een kanten tafelkleed' },
           { src: 'images/extra-dinerbord-aardtinten-2.webp', alt: 'Close-up van de gestapelde borden met hun gedraaide glazuur en bruine randjes' }
         ],
-        name: 'Ontbijt-/voorgerechtborden mix aardtinten (Ø 19 cm)', tileName: 'Ontbijt-/voor­gerecht­borden mix aard­tinten Ø 19 cm', price: 1.00, unit: 'stuk', stock: 30, perGuest: true,
+        name: 'Ontbijt-/voorgerechtbord mix aardtinten (Ø 19 cm)', tileName: 'Ontbijt-/voor­gerecht­bord mix aard­tinten Ø 19 cm', price: 1.00, unit: 'stuk', stock: 30, perGuest: true,
         icon: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3.5"/>' },
       { key: 'dinerborden-groene-rand',
         photos: [
@@ -55,7 +55,7 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-dinerbord-groene-rand-3.webp', caption: 'Inspiratie', alt: 'Inspiratie: dinerbord golvend met groene rand, met een grijsgroen bord erop' },
           { src: 'images/extra-dinerbord-groene-rand-4.webp', caption: 'Inspiratie', alt: 'Inspiratie: borden met groene rand gestapeld, met bovenop een bord met groen bloemmotief' }
         ],
-        name: 'Dinerborden golvend met groene rand (Ø 27,6 cm)', tileName: 'Diner­borden golvend met groene rand Ø 27,6 cm', price: 2.00, unit: 'stuk', stock: 12, perGuest: true,
+        name: 'Dinerbord golvend met groene rand (Ø 27,6 cm)', tileName: 'Diner­bord golvend met groene rand Ø 27,6 cm', price: 2.00, unit: 'stuk', stock: 12, perGuest: true,
         icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/>' },
       // Zelfde model als de dinerborden met groene rand, kleiner. Foto 1 is dit
       // bord; foto 2 (close-up van de rand) staat ook bij het dinerbord.
@@ -66,8 +66,19 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-voorgerechtbord-groene-rand-3.webp', caption: 'Inspiratie', alt: 'Inspiratie: golvende borden met groene rand in twee maten, met een dessertbord met groen bloemmotief erop' },
           { src: 'images/extra-voorgerechtbord-groene-rand-4.webp', caption: 'Inspiratie', alt: 'Inspiratie: dessertbord met groen bloemmotief op golvende borden met groene rand' }
         ],
-        name: 'Dessert-/voorgerechtborden golvend met groene rand (Ø 21,5 cm)', tileName: 'Dessert-/voor­gerecht­borden golvend met groene rand Ø 21,5 cm', price: 1.50, unit: 'stuk', stock: 12, perGuest: true,
+        name: 'Dessert-/voorgerechtbord golvend met groene rand (Ø 21,5 cm)', tileName: 'Dessert-/voor­gerecht­bord golvend met groene rand Ø 21,5 cm', price: 1.50, unit: 'stuk', stock: 12, perGuest: true,
         icon: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="4.5"/>' },
+      // Foto 4 en 5 zijn inspiratiefoto's die ook bij andere borden staan.
+      { key: 'dinerborden-ecru',
+        photos: [
+          { src: 'images/extra-dinerbord-ecru-1.webp', alt: 'Ecru dinerbord met golvende rand, op een kanten tafelkleed' },
+          { src: 'images/extra-dinerbord-ecru-2.webp', alt: 'Close-up van de golvende rand van het ecru dinerbord' },
+          { src: 'images/extra-dinerbord-ecru-3.webp', caption: 'Inspiratie', alt: 'Inspiratie: ecru dinerbord op een lichtblauwe placemat met ruches, met een grijs bord en een dessertbord met blauw bloemmotief erop' },
+          { src: 'images/extra-voorgerechtbord-groene-rand-4.webp', caption: 'Inspiratie', alt: 'Inspiratie: dessertbord met groen bloemmotief op golvende borden met groene rand' },
+          { src: 'images/extra-dessertbord-groen-4.webp', caption: 'Inspiratie', alt: 'Inspiratie: dessertbord met blauw bloemmotief op het ecru dinerbord en een lichtblauwe placemat met ruches' }
+        ],
+        name: 'Dinerbord ecru met golvende rand (Ø 27 cm)', tileName: 'Diner­bord ecru met golvende rand Ø 27 cm', price: 2.00, unit: 'stuk', stock: 12, perGuest: true,
+        icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/>' },
       { key: 'dessertborden-groen',
         photos: [
           { src: 'images/extra-dessertbord-groen-1.webp', alt: 'Wit dessertbord met een groen bloemmotief langs de rand, op een kanten tafelkleed' },
@@ -75,7 +86,7 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-dessertbord-groen-3.webp', caption: 'Inspiratie', alt: 'Inspiratie: groen dessertbord op borden met een golvende groene rand' },
           { src: 'images/extra-dessertbord-groen-4.webp', caption: 'Inspiratie', alt: 'Inspiratie: dessertbord met bloemmotief op een golvend dinerbord en een lichtblauwe placemat met ruches' }
         ],
-        name: 'Dessertborden groen bloemmotief (Ø 16 cm)', tileName: 'Dessert­borden groen bloem­motief Ø 16 cm', price: 1.50, unit: 'stuk', stock: 12, perGuest: true,
+        name: 'Dessertbord groen bloemmotief (Ø 16 cm)', tileName: 'Dessert­bord groen bloem­motief Ø 16 cm', price: 1.50, unit: 'stuk', stock: 12, perGuest: true,
         icon: '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="3"/>' },
       // Foto 3 en 4 zijn dezelfde inspiratiefoto's als bij de groene dessertborden.
       { key: 'dessertborden-blauw',
@@ -86,7 +97,7 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-dessertbord-groen-4.webp', caption: 'Inspiratie', alt: 'Inspiratie: blauw dessertbord op een golvend dinerbord en een lichtblauwe placemat met ruches' },
           { src: 'images/extra-dessertbord-inspiratie-1.webp', caption: 'Inspiratie', alt: 'Inspiratie: dessertbord met groen bloemmotief op grijze borden met een zilveren randje' }
         ],
-        name: 'Dessertborden blauw bloemmotief (Ø 16 cm)', tileName: 'Dessert­borden blauw bloem­motief Ø 16 cm', price: 1.50, unit: 'stuk', stock: 12, perGuest: true,
+        name: 'Dessertbord blauw bloemmotief (Ø 16 cm)', tileName: 'Dessert­bord blauw bloem­motief Ø 16 cm', price: 1.50, unit: 'stuk', stock: 12, perGuest: true,
         icon: '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="3"/>' },
       { key: 'champagneglazen',
         photos: [
