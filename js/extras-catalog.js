@@ -66,6 +66,17 @@ window.SC_EXTRAS_CATALOG = [
         ],
         name: 'Dessertborden groen bloemmotief (Ø 16 cm)', tileName: 'Dessert­borden groen bloem­motief Ø 16 cm', price: 1.50, unit: 'stuk', stock: 12, perGuest: true,
         icon: '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="3"/>' },
+      // Foto 3 en 4 zijn dezelfde inspiratiefoto's als bij de groene dessertborden.
+      { key: 'dessertborden-blauw',
+        photos: [
+          { src: 'images/extra-dessertbord-blauw-1.webp', alt: 'Wit dessertbord met een blauw bloemmotief langs de rand, op een kanten tafelkleed' },
+          { src: 'images/extra-dessertbord-blauw-2.webp', alt: 'Close-up van het blauwe bloemmotief en de bewerkte rand van het dessertbord' },
+          { src: 'images/extra-dessertbord-groen-3.webp', caption: 'Inspiratie', alt: 'Inspiratie: dessertbord met groen bloemmotief op borden met een golvende groene rand' },
+          { src: 'images/extra-dessertbord-groen-4.webp', caption: 'Inspiratie', alt: 'Inspiratie: blauw dessertbord op een golvend dinerbord en een lichtblauwe placemat met ruches' },
+          { src: 'images/extra-dessertbord-inspiratie-1.webp', caption: 'Inspiratie', alt: 'Inspiratie: dessertbord met groen bloemmotief op grijze borden met een zilveren randje' }
+        ],
+        name: 'Dessertborden blauw bloemmotief (Ø 16 cm)', tileName: 'Dessert­borden blauw bloem­motief Ø 16 cm', price: 1.50, unit: 'stuk', stock: 12, perGuest: true,
+        icon: '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="3"/>' },
       { key: 'champagneglazen',
         photos: [
           { src: 'images/extra-champagneglas-1.webp', alt: 'Champagneglas met slanke kelk op houten tafel' },
