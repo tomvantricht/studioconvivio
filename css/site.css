@@ -465,7 +465,16 @@ a[data-lightbox]:focus-visible { outline-offset: -4px; outline-color: #fff; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--mocha-dark); }
 .site-nav a:hover::after, .site-nav a[aria-current="page"]::after { left: 0; right: 0; }
 /* Smalle desktop: zeven menu-items passen alleen met wat minder lucht.
+   "Extra's en losse verhuur" is lang: tot 1380px iets minder ruimte, en op
+   de smalste desktop (tot 1020px) alleen "Extra's" (.nav-mid).
    (Mobiel, hieronder, overschrijft dit weer.) */
+@media (max-width: 1380px) {
+  .site-nav ul { gap: 28px; }
+  .site-nav a, .nav-group-toggle { letter-spacing: 0.16em; white-space: nowrap; }
+}
+@media (min-width: 861px) and (max-width: 1020px) {
+  .nav-mid { display: none; }
+}
 @media (max-width: 1180px) {
   .site-nav ul { gap: 22px; }
   .site-nav a, .nav-group-toggle { letter-spacing: 0.12em; white-space: nowrap; }
