@@ -35,6 +35,17 @@ window.SC_EXTRAS_CATALOG = [
         ],
         name: 'Dinerborden mix aardtinten (Ø 26,5 cm)', tileName: 'Diner­borden mix aard­tinten Ø 26,5 cm', price: 1.50, unit: 'stuk', stock: 30, perGuest: true,
         icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>' },
+      // Zelfde foto's als de dinerborden; hier begint de reeks met foto 3,
+      // waarop het kleine bord (Ø 19 cm) op het dinerbord ligt.
+      { key: 'ontbijtborden-aardtinten',
+        photos: [
+          { src: 'images/extra-dinerbord-aardtinten-3.webp', alt: 'Beige ontbijt- of voorgerechtbord met bruin randje, op een groter dinerbord' },
+          { src: 'images/extra-dinerbord-aardtinten-4.webp', alt: 'Close-up van het beige voorgerechtbord met gedraaide strepen in het glazuur' },
+          { src: 'images/extra-dinerbord-aardtinten-1.webp', alt: 'Stapel borden in aardtinten, van crème tot donkerbruin, op een kanten tafelkleed' },
+          { src: 'images/extra-dinerbord-aardtinten-2.webp', alt: 'Close-up van de gestapelde borden met hun gedraaide glazuur en bruine randjes' }
+        ],
+        name: 'Ontbijt-/voorgerechtborden mix aardtinten (Ø 19 cm)', tileName: 'Ontbijt-/voor­gerecht­borden mix aard­tinten Ø 19 cm', price: 1.00, unit: 'stuk', stock: 30, perGuest: true,
+        icon: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3.5"/>' },
       { key: 'champagneglazen',
         photos: [
           { src: 'images/extra-champagneglas-1.webp', alt: 'Champagneglas met slanke kelk op houten tafel' },
