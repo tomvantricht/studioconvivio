@@ -57,6 +57,15 @@ window.SC_EXTRAS_CATALOG = [
         ],
         name: 'Dinerborden golvend met groene rand (Ø 27,6 cm)', tileName: 'Diner­borden golvend met groene rand Ø 27,6 cm', price: 2.00, unit: 'stuk', stock: 12, perGuest: true,
         icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/>' },
+      { key: 'dessertborden-groen',
+        photos: [
+          { src: 'images/extra-dessertbord-groen-1.webp', alt: 'Wit dessertbord met een groen bloemmotief langs de rand, op een kanten tafelkleed' },
+          { src: 'images/extra-dessertbord-groen-2.webp', alt: 'Close-up van het groene bloemmotief en de bewerkte rand van het dessertbord' },
+          { src: 'images/extra-dessertbord-groen-3.webp', caption: 'Inspiratie', alt: 'Inspiratie: groen dessertbord op borden met een golvende groene rand' },
+          { src: 'images/extra-dessertbord-groen-4.webp', caption: 'Inspiratie', alt: 'Inspiratie: dessertbord met bloemmotief op een golvend dinerbord en een lichtblauwe placemat met ruches' }
+        ],
+        name: 'Dessertborden groen bloemmotief (Ø 16 cm)', tileName: 'Dessert­borden groen bloem­motief Ø 16 cm', price: 1.50, unit: 'stuk', stock: 12, perGuest: true,
+        icon: '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="3"/>' },
       { key: 'champagneglazen',
         photos: [
           { src: 'images/extra-champagneglas-1.webp', alt: 'Champagneglas met slanke kelk op houten tafel' },
