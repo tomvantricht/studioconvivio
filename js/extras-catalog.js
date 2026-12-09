@@ -148,7 +148,14 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-dessertcoupe-2.webp', alt: 'Twee glazen dessertcoupes naast elkaar op een houten tafel' }
         ],
         name: 'Glazen dessertcoupe', tileName: 'Glazen dessert­coupe', price: 2.00, unit: 'stuk', stock: 30, perGuest: true,
-        icon: '<path d="M5 6h14c0 4-3 6-7 6s-7-2-7-6zM12 12v5M8 20h8"/>' }
+        icon: '<path d="M5 6h14c0 4-3 6-7 6s-7-2-7-6zM12 12v5M8 20h8"/>' },
+      { key: 'waterglazen',
+        photos: [
+          { src: 'images/extra-waterglas-1.webp', alt: 'Waterglas zonder voet dat naar onderen smaller wordt, op een houten tafel' },
+          { src: 'images/extra-waterglas-2.webp', caption: 'Inspiratie', alt: 'Inspiratie: tafel met een wit kanten tafelkleed, waterglazen, wijnglazen met strikjes, drijfkaarsen in cilindervazen en discoballen' }
+        ],
+        name: 'Waterglas', tileName: 'Waterglas', price: 0.75, unit: 'stuk', stock: 30, perGuest: true,
+        icon: '<path d="M6 4h12l-1.5 15a2 2 0 01-2 1.8h-5a2 2 0 01-2-1.8L6 4z"/>' }
     ]
   },
   {
