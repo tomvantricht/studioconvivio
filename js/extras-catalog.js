@@ -155,7 +155,14 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-waterglas-2.webp', caption: 'Inspiratie', alt: 'Inspiratie: tafel met een wit kanten tafelkleed, waterglazen, wijnglazen met strikjes, drijfkaarsen in cilindervazen en discoballen' }
         ],
         name: 'Waterglas', tileName: 'Waterglas', price: 0.75, unit: 'stuk', stock: 30, perGuest: true,
-        icon: '<path d="M6 4h12l-1.5 15a2 2 0 01-2 1.8h-5a2 2 0 01-2-1.8L6 4z"/>' }
+        icon: '<path d="M6 4h12l-1.5 15a2 2 0 01-2 1.8h-5a2 2 0 01-2-1.8L6 4z"/>' },
+      { key: 'wittewijnglazen',
+        photos: [
+          { src: 'images/extra-wittewijnglas-1.webp', alt: 'Wittewijnglas met een hoge, rechte kelk en een slanke steel, tegen een donkere achtergrond' },
+          { src: 'images/extra-wittewijnglas-2.webp', caption: 'Inspiratie', alt: 'Inspiratie: steel van een wijnglas met een ivoorkleurig satijnen strikje, op een wit kanten tafelkleed' }
+        ],
+        name: 'Wittewijnglas', tileName: 'Witte­wijnglas', price: 0.75, unit: 'stuk', stock: 30, perGuest: true,
+        icon: '<path d="M8 3h8l-.5 7a3.5 3.5 0 01-7 0L8 3zM12 13.5V20M9 21h6"/>' }
     ]
   },
   {
