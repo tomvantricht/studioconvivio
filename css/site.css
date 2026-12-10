@@ -950,27 +950,6 @@ a[data-lightbox]:focus-visible { outline-offset: -4px; outline-color: #fff; }
 .announce-bar-list a:hover, .announce-bar-list a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 
 
-/* Tijdelijke actie op de homepage (Black Friday 2026), direct onder de hero. */
-.promo-strip { background: var(--ink); color: var(--paper); border-top: 1px solid var(--gold); }
-.promo-strip-inner {
-  max-width: var(--maxw); margin: 0 auto; padding: 28px var(--edge);
-  display: flex; flex-direction: column; align-items: flex-start; gap: 18px;
-}
-.promo-strip-kicker {
-  margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--gold);
-}
-.promo-strip-title { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 4vw, 32px); line-height: 1.15; color: var(--paper); }
-.promo-strip-text { margin: 8px 0 0; max-width: 60ch; font-size: 15px; color: rgba(248,246,239,0.82); }
-.promo-strip-text a { color: var(--gold); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.promo-strip-text a:hover { color: var(--paper); }
-.promo-strip .promo-strip-btn { flex: none; background: var(--gold); border-color: var(--gold); color: var(--ink); }
-.promo-strip .promo-strip-btn:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
-.promo-strip .promo-strip-btn:focus-visible { outline-color: var(--gold); }
-@media (min-width: 760px) {
-  .promo-strip-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; padding-top: 32px; padding-bottom: 32px; }
-}
-
 /* ---------------------------------------------------------------------- */
 /* FAQ accordion                                                          */
 /* ---------------------------------------------------------------------- */

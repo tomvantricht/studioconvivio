@@ -169,8 +169,6 @@
   .rsv-alt { margin-top: 18px; font-size: 13.5px; }
   /* Uitleg bij handgemaakte kaarten in stap 3: alleen als er kaarten gekozen zijn. */
   .rsv-cards-note { margin-top: 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-alt); font-size: 14px; line-height: 1.5; color: var(--ink); }
-  /* Tijdelijke actie (Black Friday 2026), verdwijnt na 30-11 via site.js. */
-  .rsv-promo { margin-top: 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-alt); font-size: 14px; line-height: 1.5; color: var(--ink); }
 
   /* Maatwerk: tafelitems per stuk aanvinken */
   .sc-item-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -564,8 +562,7 @@
 <div class="announce-bar" id="announceBar">
   <button type="button" class="announce-bar-prev" aria-label="Vorige melding" aria-controls="announceList">&lsaquo;</button>
   <ul class="announce-bar-list" id="announceList" aria-label="Goed om te weten">
-    <li class="is-active" data-until="2026-11-30">Black Friday: 15% korting t/m 30/11</li>
-    <li>3 dagen in huis, dus geen haast</li>
+    <li class="is-active">3 dagen in huis, dus geen haast</li>
     <li>Nu ook fotografie bij je tafel <a href="samenwerking-celeste.html">Bekijk</a></li>
     <li>Compleet: servies, glas en linnen</li>
     <li>Binnen 2 dagen voorlopig bevestigd</li>
@@ -700,7 +697,6 @@
                   </div>
                 </label>
               </div>
-              <p class="rsv-promo" data-until="2026-11-30"><strong>Black Friday:</strong> 15% korting op je pakket bij een aanvraag t/m 30 november, voor een diner tot en met 31 januari 2027. De korting zie je onderaan in je totaal.</p>
               <p class="rsv-alt">Liever maatwerk? <button type="button" class="rsv-textlink" id="rsvToCustom">Stel je pakket per item samen</button></p>
             </div>
 
@@ -1079,18 +1075,6 @@
   var periodGrid = document.getElementById('rsvPeriodGrid');
   var MIN_LEAD_DAYS = 3;
   var EXTRA_DAY_PRICE = 35;
-
-  // Black Friday 2026: 15% korting op de pakketprijs (alle drie de
-  // collecties), te boeken t/m 30-11-2026 voor een diner t/m 31-01-2027.
-  // Niet op maatwerk, extra dagen, extra's of bezorgen. Na 30-11 rekent het
-  // formulier vanzelf niets meer (de melding in stap 1 verdwijnt via site.js).
-  var PROMO = { pct: 15, name: 'Black Friday-korting 15%', bookUntil: '2026-11-30', dinnerUntil: '2027-01-31' };
-  function promoApplies(mode) {
-    if (mode !== 'standard' || toISO(new Date()) > PROMO.bookUntil) return false;
-    var ev = readDate(dateInput);
-    return !ev || toISO(ev) <= PROMO.dinnerUntil;
-  }
-  var lastPromo = false, lastDiscount = 0;
 
   // Feestdagen (20 december t/m 2 januari): geen vaste huurperiode, de
   // ophaal- en retourdag spreken we per reservering af.
@@ -1876,8 +1860,6 @@
     var dRadio = getDeliveryMode();
     var lines = [];
     var totalText;
-    lastPromo = promoApplies(mode);
-    lastDiscount = 0;
 
     if (daysOverLimit) {
       var reasons = ['meer dan 7 huurdagen'];
@@ -1901,10 +1883,6 @@
         : 'Maatwerkpakket (' + checkedItems.length + ' tafel-items)';
 
       lines.push({ label: labelName + ' × ' + guests + (guests === 1 ? ' persoon' : ' personen') + (holidayPeriod() ? '' : ' (3 dagen)'), price: fmt(baseTableCost), step: 1 });
-      if (lastPromo) {
-        lastDiscount = Math.round(baseTableCost * PROMO.pct) / 100;
-        lines.push({ label: PROMO.name + ' op het pakket', price: '−' + fmt(lastDiscount) });
-      }
       if (extraDays > 0) {
         lines.push({ label: 'Extra huurdag' + (extraDays > 1 ? 'en' : '') + ' (' + extraDays + ' × ' + fmt(EXTRA_DAY_PRICE) + ')', price: fmt(extraDaysCost), step: 2 });
       }
@@ -1920,7 +1898,7 @@
         updateEstimate(null);
       }
 
-      var total = baseTableCost - lastDiscount + extraDaysCost + xtraSummary.subtotal + deliveryPrice;
+      var total = baseTableCost + extraDaysCost + xtraSummary.subtotal + deliveryPrice;
       totalText = (xtraSummary.hasFrom ? 'vanaf ' : '') + fmt(total);
       lastComputedTotal = total;
       summaryNote.textContent = (dRadio && dRadio.value !== 'geen')
@@ -1948,8 +1926,8 @@
     sideTotalLabelEl.textContent = navLabelEl.textContent = perPersonOnly ? 'Per persoon' : 'Totaal';
     sideTotalEl.textContent = navTotalEl.textContent = perPersonOnly ? fmt(perPerson) : totalText;
     sideNoteEl.textContent = perPersonOnly
-      ? 'Incl. btw. Het totaal zie je zodra je het aantal personen kiest.' + (lastPromo ? ' Daar gaat de Black Friday-korting van 15% vanaf.' : '')
-      : 'Indicatie incl. btw, exclusief borg' + (lastDiscount ? ', na Black Friday-korting' : '');
+      ? 'Incl. btw. Het totaal zie je zodra je het aantal personen kiest.'
+      : 'Indicatie incl. btw, exclusief borg';
 
     // Op de foto: de gekozen collectie met de prijs per persoon (het totaal staat onderin).
     if (doneEl.hidden) pricePill.textContent = (mode === 'standard' ? (pkg ? pkg.value : '') : 'Maatwerk') + ' · ' + fmt(perPerson) + ' p.p.';
@@ -2213,9 +2191,6 @@
       formData.append('afstand_bron', usingManualKm ? 'Handmatig ingevuld' : 'Automatisch berekend');
     }
 
-    if (lastPromo) {
-      formData.append('korting', 'Black Friday 15% op het pakket' + (lastDiscount ? ': −' + fmt(lastDiscount) + ' (al van het totaal af)' : ' (verrekenen in de prijs op aanvraag)'));
-    }
     formData.append('geschatte_totaalprijs', totalPriceEl.textContent);
     formData.append('geschatte_totaalprijs_numeriek', lastComputedTotal !== null ? lastComputedTotal.toFixed(2) : '');
 
