@@ -1337,9 +1337,17 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline
 .home-hero-card .hero-actions { align-items: center; }
 @media (max-width: 640px) {
   .home-hero { min-height: 0; flex-direction: column; align-items: stretch; }
-  .home-hero-media { position: relative; height: 230px; }
-  .home-hero .wrap { padding-top: 0; padding-bottom: 32px; margin-top: -60px; }
-  .home-hero-card h1 { font-size: 38px; }
+  /* Mobiel: de hele (bijna vierkante) mobiele foto tonen, met boeketten en
+     lamp in beeld, in plaats van een lage strook uit het midden. */
+  .home-hero-media { position: relative; height: 270px; }
+  .home-hero-media img { object-position: 50% 22%; }
+  .home-hero .wrap { padding-top: 0; padding-bottom: 28px; margin-top: -32px; }
+  .home-hero-card { padding: 22px 20px; gap: 12px; }
+  .home-hero-card h1 { font-size: 34px; }
+  .home-hero-card .lede { font-size: 16px; line-height: 1.55; }
+  .home-hero-card .hero-actions { gap: 10px 16px; }
+  .home-hero-card .hero-actions .btn:first-child { flex-basis: 100%; text-align: center; justify-content: center; }
+  .home-hero-card .hero-actions .script { margin-left: auto; }
 }
 
 .pk-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px; }
@@ -1767,3 +1775,37 @@ body .coll-hero-media.pat-holder .shot:has(> a.slide-poster) { aspect-ratio: 4 /
 
 /* Homepage: pakketposters als hoofdfoto in de pakketkaarten (hele poster, 4:5) */
 .pk-card-media img.pk-poster { aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* ---------------------------------------------------------------------- */
+/* Homepage op mobiel: compacter (optie A, 11-12-2026)                     */
+/* ---------------------------------------------------------------------- */
+.pk-swipe-hint { display: none; }
+@media (max-width: 640px) {
+  /* Tafelpakketten: opzij vegen in plaats van drie posters onder elkaar */
+  .pk-grid { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+             margin: 0 calc(-1 * var(--edge)); padding: 0 var(--edge) 6px; scroll-padding: 0 var(--edge); }
+  .pk-grid::-webkit-scrollbar { display: none; }
+  .pk-card { flex: 0 0 80%; scroll-snap-align: start; }
+  .pk-card-media { padding: 10px; }
+  .pk-card-body { padding: 4px 16px 16px; }
+  .pk-card h3 { font-size: 25px; }
+  .pk-swipe-hint { display: block; margin-top: 12px; font-size: 13px; color: var(--ink-soft); }
+  /* Vertrouwensstrook: alleen de koppen */
+  .trust-item span { display: none; }
+  /* Styling en extra's: lage kaarten met een kleine foto links */
+  .svc-duo { grid-template-columns: 1fr; gap: 12px; }
+  .svc-card { grid-template-columns: 112px 1fr; min-height: 0; }
+  .svc-card img { height: 100%; }
+  .svc-body { padding: 14px 16px; gap: 4px; }
+  .svc-body .kicker { display: none; }
+  .svc-title { font-size: 21px; }
+  .svc-text { font-size: 13.5px; }
+  /* Zo werkt het: twee kolommen */
+  .dot-steps { grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+  .dot-step { padding-top: 10px; }
+  .dot-step .script { font-size: 22px; }
+  .dot-step p { font-size: 13.5px; }
+  /* Instagram: kleinere tegels */
+  .ig-card { flex-basis: 44%; }
+  .ig-card span { font-size: 13.5px; }
+}
