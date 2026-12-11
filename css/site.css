@@ -1337,17 +1337,22 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline
 .home-hero-card .hero-actions { align-items: center; }
 @media (max-width: 640px) {
   .home-hero { min-height: 0; flex-direction: column; align-items: stretch; }
-  /* Mobiel: de hele (bijna vierkante) mobiele foto tonen, met boeketten en
-     lamp in beeld, in plaats van een lage strook uit het midden. */
-  .home-hero-media { position: relative; height: 270px; }
-  .home-hero-media img { object-position: 50% 22%; }
-  .home-hero .wrap { padding-top: 0; padding-bottom: 28px; margin-top: -32px; }
-  .home-hero-card { padding: 22px 20px; gap: 12px; }
-  .home-hero-card h1 { font-size: 34px; }
-  .home-hero-card .lede { font-size: 16px; line-height: 1.55; }
-  .home-hero-card .hero-actions { gap: 10px 16px; }
-  .home-hero-card .hero-actions .btn:first-child { flex-basis: 100%; text-align: center; justify-content: center; }
-  .home-hero-card .hero-actions .script { margin-left: auto; }
+  /* Mobiel: een lagere foto met de boeketten in beeld en een compact
+     tekstvak, zodat de tafelpakketten al op het eerste scherm beginnen. */
+  .home-hero-media { position: relative; height: 230px; }
+  .home-hero-media img { object-position: 50% 14%; }
+  .home-hero .wrap { padding-top: 0; padding-bottom: 8px; margin-top: -92px; }
+  .home-hero-card { padding: 18px 18px 20px; gap: 10px; }
+  .home-hero-card .hero-actions .script { display: none; }
+  .home-hero-card .kicker { font-size: 11px; }
+  .home-hero-card h1 { font-size: 30px; }
+  .home-hero-card .lede { font-size: 15.5px; line-height: 1.5; }
+  .home-hero-card .hero-actions { gap: 8px; justify-content: center; margin-top: 4px; }
+  .home-hero-card .hero-actions .btn:first-child { flex-basis: 100%; justify-content: center; min-height: 46px; }
+  /* Tweede knop in de huisstijl: stippelkader zoals de kaders op de site */
+  .home-hero-card .hero-actions .btn-outline { flex-basis: 100%; justify-content: center; min-height: 42px; padding: 8px 16px; border: 2px dotted var(--salie); background: transparent; color: var(--ink); }
+  .home-hero-card .hero-actions .btn-outline:hover { background: var(--creme); border-color: var(--ink); color: var(--ink); }
+  #pakketten { padding-top: 28px; }
 }
 
 .pk-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px; }
