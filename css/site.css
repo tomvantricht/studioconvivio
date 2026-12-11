@@ -1343,8 +1343,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline
   .home-hero-media img { object-position: 50% 14%; }
   .home-hero .wrap { padding-top: 0; padding-bottom: 8px; margin-top: -92px; }
   .home-hero-card { padding: 18px 18px 20px; gap: 10px; }
-  .home-hero-card .hero-actions .script { display: none; }
-  .home-hero-card .kicker { font-size: 11px; }
+  .home-hero-card .kicker, .home-hero-card .hero-actions .script { display: none; }
   .home-hero-card h1 { font-size: 30px; }
   .home-hero-card .lede { font-size: 15.5px; line-height: 1.5; }
   .home-hero-card .hero-actions { gap: 8px; justify-content: center; margin-top: 4px; }
