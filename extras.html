@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Extra's en losse verhuur van tafeldecoratie | Studio Convivio</title>
-<meta name="description" content="Van kandelaars en tafellampen tot handgemaakte naamkaartjes en menukaarten: kies zelf wat bij jouw gedekte tafel past. Bezorgen of laten dekken kan ook.">
+<meta name="description" content="Van kandelaars en tafellampen tot servies, glaswerk en tafellinnen: kies zelf wat bij jouw gedekte tafel past. Bezorgen of laten dekken kan ook.">
 <link rel="canonical" href="https://www.studio-convivio.nl/extras">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Studio Convivio">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:title" content="Extra's en losse verhuur van tafeldecoratie | Studio Convivio">
-<meta property="og:description" content="Van kandelaars en tafellampen tot handgemaakte naamkaartjes en menukaarten: kies zelf wat bij jouw gedekte tafel past. Bezorgen of laten dekken kan ook.">
+<meta property="og:description" content="Van kandelaars en tafellampen tot servies, glaswerk en tafellinnen: kies zelf wat bij jouw gedekte tafel past. Bezorgen of laten dekken kan ook.">
 <meta property="og:url" content="https://www.studio-convivio.nl/extras">
 <meta property="og:image" content="https://www.studio-convivio.nl/images/og-b3e40ab5.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,8 +19,9 @@
 <link rel="icon" href="images/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=19">
+<link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=36">
 <style>
 /* ---- Pagina-specifiek: Extra's ---------------------------------------- */
 
@@ -274,19 +275,32 @@
       <img class="logo-img logo-img--onlight" src="images/logo-480.webp" srcset="images/logo-240.webp 240w, images/logo-480.webp 480w, images/logo.webp 911w" sizes="168px" alt="Studio Convivio" width="911" height="369">
       <small>Tafelstyling &amp; verhuur</small>
     </a>
-    <a class="header-cta" href="reserveren.html">Reserveren</a>
-    <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdnavigatie">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header-actions">
+      <button type="button" class="header-cart" aria-label="Mandje openen" aria-controls="mandje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.5 11h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="cart-label">Mandje</span><span class="cart-count" data-cart-count>0</span></button>
+      <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdnavigatie">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
   <nav class="site-nav" id="hoofdnavigatie" aria-label="Hoofdnavigatie">
     <ul>
       <li class="nav-group">
-        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-collecties">Collecties</button>
-        <ul class="nav-sub" id="nav-collecties">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-pakketten">Tafelpakketten</button>
+        <ul class="nav-sub" id="nav-pakketten">
           <li><a href="moss-and-mist.html">Moss &amp; Mist</a></li>
           <li><a href="mocha-sky.html">Mocha Sky</a></li>
           <li><a href="winter-glow.html">Winter Glow</a></li>
+        </ul>
+      </li>
+      <li class="nav-group is-current">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-extras">Extra's</button>
+        <ul class="nav-sub" id="nav-extras">
+          <li><a href="extras.html#servies">Servies</a></li>
+          <li><a href="extras.html#bestek">Bestek</a></li>
+          <li><a href="extras.html#glaswerk">Glaswerk</a></li>
+          <li><a href="extras.html#tafellinnen">Tafellinnen</a></li>
+          <li><a href="extras.html#decoratie">Decoratie &amp; licht</a></li>
+          <li class="nav-sub-all"><a href="extras.html" aria-current="page">Alle extra's en losse verhuur</a></li>
         </ul>
       </li>
       <li class="nav-group">
@@ -301,9 +315,8 @@
         </ul>
       </li>
       <li><a href="hoe-werkt-het.html">Hoe werkt het?</a></li>
-      <li><a href="extras.html" aria-current="page">Extra's<span class="nav-mid"> en losse verhuur</span></a></li>
-      <li><a href="wie-ben-ik.html">Wie ben ik?</a></li>
-      <li><a href="faq.html"><span class="nav-long">Veelgestelde </span>vragen</a></li>
+      <li><a href="cadeaubon.html">Cadeaubon</a></li>
+      <li><a href="wie-ben-ik.html">Over mij</a></li>
       <li><a href="contact.html">Contact</a></li>
       <li class="nav-item-reserve"><a href="reserveren.html">Reserveren</a></li>
     </ul>
@@ -312,28 +325,26 @@
 
 <main id="inhoud">
 
-  <section class="xt-hero">
-    <div class="wrap">
+  <section class="xt-hero pat-stippen">
+    <div class="wrap"><div class="xt-hero-card dotframe">
       <div class="kicker"><span>Maak het compleet</span></div>
       <h1>Extra's en losse verhuur</h1>
       <p class="lede">Onze pakketten Moss &amp; Mist, Mocha Sky en Winter Glow zijn compleet, maar soms wil je net iets meer. Blader hieronder door servies, bestek, glaswerk, tafellinnen en decoratie en voeg toe wat je wilt: je keuze staat automatisch klaar zodra je verdergaat naar <a class="link" href="reserveren.html">reserveren</a>.</p>
       <span class="vat-note" style="margin-top:14px;">Alle prijzen op deze pagina zijn incl. btw</span>
-      <nav class="xt-jump" aria-label="Naar een categorie">
-        <ul>
-          <li><a href="#servies">Servies</a></li>
-          <li><a href="#bestek">Bestek</a></li>
-          <li><a href="#glaswerk">Glaswerk</a></li>
-          <li><a href="#tafellinnen">Tafellinnen</a></li>
-          <li><a href="#decoratie">Decoratie</a></li>
-          <li><a href="#handgemaakte-kaarten">Kaarten</a></li>
-        </ul>
-      </nav>
       <p class="xt-status" id="xtStatus" hidden><span id="xtStatusText"></span><span class="xt-status-sep" aria-hidden="true">·</span><a class="link" href="#xtSummary">Bekijk je keuze</a><span class="xt-status-sep" aria-hidden="true">·</span><button type="button" class="xt-reset" data-reset>Opnieuw beginnen</button></p>
-    </div>
+    </div></div>
   </section>
 
   <section class="section">
     <div class="wrap xt-wrap">
+      <div class="xt-filter" role="group" aria-label="Toon categorie">
+        <button type="button" class="xt-chip" data-cat="" aria-pressed="true">Alles</button>
+        <button type="button" class="xt-chip" data-cat="servies" aria-pressed="false">Servies</button>
+        <button type="button" class="xt-chip" data-cat="bestek" aria-pressed="false">Bestek</button>
+        <button type="button" class="xt-chip" data-cat="glaswerk" aria-pressed="false">Glaswerk</button>
+        <button type="button" class="xt-chip" data-cat="tafellinnen" aria-pressed="false">Tafellinnen</button>
+        <button type="button" class="xt-chip" data-cat="decoratie" aria-pressed="false">Decoratie &amp; licht</button>
+      </div>
 
       <div class="xt-category sc-shop-category">
         <h2 class="xt-category-label sc-shop-category-label">Bezorgen &amp; styling</h2>
@@ -382,7 +393,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>4
                 </button>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Dinerbord mix aardtinten (Ø&nbsp;26,5&nbsp;cm)</span><span class="sc-shop-price">€1,50/stuk<span class="sc-shop-stock">Max. 30 per aanvraag</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Dinerbord mix aardtinten (Ø&nbsp;26,5&nbsp;cm)</span><span class="sc-shop-price">€1,95/stuk<span class="sc-shop-stock">Max. 30 per aanvraag</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="30" value="1"></div>
           </div>
@@ -396,7 +407,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>4
                 </button>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Ontbijt-/voor&shy;gerecht&shy;bord mix aardtinten (Ø&nbsp;19&nbsp;cm)</span><span class="sc-shop-price">€1,00/stuk<span class="sc-shop-stock">Max. 30 per aanvraag</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Ontbijt-/voor&shy;gerecht&shy;bord mix aardtinten (Ø&nbsp;19&nbsp;cm)</span><span class="sc-shop-price">€1,50/stuk<span class="sc-shop-stock">Max. 30 per aanvraag</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="30" value="1"></div>
           </div>
@@ -438,7 +449,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>5
                 </button>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Dinerbord ecru met golvende rand (Ø&nbsp;27&nbsp;cm)</span><span class="sc-shop-price">€2,00/stuk<span class="sc-shop-stock">Max. 12 per aanvraag</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Dinerbord ecru met golvende rand (Ø&nbsp;27&nbsp;cm)</span><span class="sc-shop-price">€1,95/stuk<span class="sc-shop-stock">Max. 12 per aanvraag</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="12" value="1"></div>
           </div>
@@ -452,7 +463,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>4
                 </button>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Dinerbord beige (Ø&nbsp;26&nbsp;cm)</span><span class="sc-shop-price">€1,75/stuk<span class="sc-shop-stock">Max. 30 per aanvraag</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Dinerbord beige (Ø&nbsp;26&nbsp;cm)</span><span class="sc-shop-price">€1,95/stuk<span class="sc-shop-stock">Max. 30 per aanvraag</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="30" value="1"></div>
           </div>
@@ -512,7 +523,7 @@
                 <img src="images/extra-bestekset-1.webp" srcset="images/extra-bestekset-1-480.webp 480w, images/extra-bestekset-1-800.webp 800w, images/extra-bestekset-1.webp 1200w" sizes="(min-width: 900px) 251px, 43vw" alt="Zesdelige bestekset van glanzend rvs met rechte stelen: lepel, dessertlepel, vork, voorgerechtvork, mes en voorgerechtmes op een houten tafel" loading="lazy" decoding="async">
                 <span class="sc-shop-badge">&#10003;</span>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Bestek&shy;set (6&#8209;delig)</span><span class="sc-shop-price">€3,50/set<span class="sc-shop-stock">Max. 30 per aanvraag</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Bestek&shy;set (6&#8209;delig)</span><span class="sc-shop-price">€4,95/set<span class="sc-shop-stock">Max. 30 per aanvraag</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="30" value="1"></div>
           </div>
@@ -546,7 +557,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>2
                 </button>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Glazen dessert&shy;coupe</span><span class="sc-shop-price">€2,00/stuk<span class="sc-shop-stock">Max. 30 per aanvraag</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Glazen dessert&shy;coupe</span><span class="sc-shop-price">€2,50/stuk<span class="sc-shop-stock">Max. 30 per aanvraag</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="30" value="1"></div>
           </div>
@@ -560,7 +571,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>2
                 </button>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Waterglas</span><span class="sc-shop-price">€0,75/stuk<span class="sc-shop-stock">Max. 30 per aanvraag</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Waterglas</span><span class="sc-shop-price">€1,25/stuk<span class="sc-shop-stock">Max. 30 per aanvraag</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="30" value="1"></div>
           </div>
@@ -574,7 +585,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>2
                 </button>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Witte&shy;wijnglas</span><span class="sc-shop-price">€0,75/stuk<span class="sc-shop-stock">Max. 30 per aanvraag</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Witte&shy;wijnglas</span><span class="sc-shop-price">€1,25/stuk<span class="sc-shop-stock">Max. 30 per aanvraag</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="30" value="1"></div>
           </div>
@@ -608,7 +619,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>3
                 </button>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Kanten tafelkleed</span><span class="sc-shop-price">€9,95/stuk<span class="sc-shop-stock">150&nbsp;×&nbsp;300&nbsp;cm · max.&nbsp;2</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Kanten tafelkleed</span><span class="sc-shop-price">€12,95/stuk<span class="sc-shop-stock">150&nbsp;×&nbsp;300&nbsp;cm · max.&nbsp;2</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="2" value="1"></div>
           </div>
@@ -619,7 +630,7 @@
                 <img src="images/extra-tafelkleed-ruches-1.webp" srcset="images/extra-tafelkleed-ruches-1-480.webp 480w, images/extra-tafelkleed-ruches-1-800.webp 800w, images/extra-tafelkleed-ruches-1.webp 1200w" sizes="(min-width: 900px) 251px, 43vw" alt="Ronde tafel met een wit tafelkleed met ruches tot op de grond, met zilveren schalen, discoballen en een sterrenslinger" loading="lazy" decoding="async">
                 <span class="sc-shop-badge">&#10003;</span>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Tafelkleed met ruches</span><span class="sc-shop-price">€9,95/stuk<span class="sc-shop-stock">225&nbsp;×&nbsp;225&nbsp;cm · max.&nbsp;2</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Tafelkleed met ruches</span><span class="sc-shop-price">€24,95/stuk<span class="sc-shop-stock">225&nbsp;×&nbsp;225&nbsp;cm · max.&nbsp;2</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="2" value="1"></div>
           </div>
@@ -633,7 +644,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>2
                 </button>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Groen tafelkleed</span><span class="sc-shop-price">€9,95/stuk<span class="sc-shop-stock">250&nbsp;×&nbsp;160&nbsp;cm · max.&nbsp;2</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Groen tafelkleed</span><span class="sc-shop-price">€24,95/stuk<span class="sc-shop-stock">250&nbsp;×&nbsp;160&nbsp;cm · max.&nbsp;2</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="2" value="1"></div>
           </div>
@@ -647,7 +658,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>2
                 </button>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Groen tafelkleed</span><span class="sc-shop-price">€12,50/stuk<span class="sc-shop-stock">350&nbsp;×&nbsp;170&nbsp;cm · max.&nbsp;1</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Groen tafelkleed</span><span class="sc-shop-price">€34,95/stuk<span class="sc-shop-stock">350&nbsp;×&nbsp;170&nbsp;cm · max.&nbsp;1</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="1" value="1"></div>
           </div>
@@ -661,7 +672,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>2
                 </button>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Beige tafelkleed</span><span class="sc-shop-price">€9,95/stuk<span class="sc-shop-stock">250&nbsp;×&nbsp;160&nbsp;cm · max.&nbsp;2</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Beige tafelkleed</span><span class="sc-shop-price">€24,95/stuk<span class="sc-shop-stock">250&nbsp;×&nbsp;160&nbsp;cm · max.&nbsp;2</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="2" value="1"></div>
           </div>
@@ -675,7 +686,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>2
                 </button>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Beige tafelkleed</span><span class="sc-shop-price">€12,50/stuk<span class="sc-shop-stock">350&nbsp;×&nbsp;170&nbsp;cm · max.&nbsp;1</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Beige tafelkleed</span><span class="sc-shop-price">€34,95/stuk<span class="sc-shop-stock">350&nbsp;×&nbsp;170&nbsp;cm · max.&nbsp;1</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="1" value="1"></div>
           </div>
@@ -726,7 +737,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>2
                 </button>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Tafellampen</span><span class="sc-shop-price">€3,95/stuk<span class="sc-shop-stock">Max. 4 per aanvraag</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Tafellampen</span><span class="sc-shop-price">€5,95/stuk<span class="sc-shop-stock">Max. 4 per aanvraag</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="4" value="1"></div>
           </div>
@@ -737,7 +748,7 @@
                 <img src="images/extra-zijdebloemen-1.webp" srcset="images/extra-zijdebloemen-1-480.webp 480w, images/extra-zijdebloemen-1-800.webp 800w, images/extra-zijdebloemen-1.webp 1200w" sizes="(min-width: 900px) 251px, 43vw" alt="Boeket van zijdebloemen in groen, wit en lila in een glazen vaas" loading="lazy" decoding="async">
                 <span class="sc-shop-badge">&#10003;</span>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Zijdebloemen (boeket)</span><span class="sc-shop-price">€7,95/bos<span class="sc-shop-stock">Max. 2 per aanvraag</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Zijdebloemen (boeket)</span><span class="sc-shop-price">€12,95/bos<span class="sc-shop-stock">Max. 2 per aanvraag</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="2" value="1"></div>
           </div>
@@ -793,7 +804,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>2
                 </button>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Cilindervazen</span><span class="sc-shop-price">€5,95/set van 4<span class="sc-shop-stock">Max. 4 per aanvraag</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Cilindervazen</span><span class="sc-shop-price">€9,95/set van 4<span class="sc-shop-stock">Max. 4 per aanvraag</span></span></span>
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="4" value="1"></div>
           </div>
@@ -811,60 +822,27 @@
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="2" value="1"></div>
           </div>
-        </div>
-      </div>
-
-      <div class="xt-category sc-shop-category" id="handgemaakte-kaarten">
-        <h2 class="xt-category-label sc-shop-category-label">Handgemaakte kaarten</h2>
-        <div class="sc-shop-grid">
-          <div class="sc-shop-item" data-key="naamkaartjes">
+          <div class="sc-shop-item" data-key="welkomstbord">
             <label class="sc-shop-card">
               <input type="checkbox" class="sc-shop-check">
               <span class="sc-shop-photo">
-                <img src="images/extra-kaart-2-480.webp" srcset="images/extra-kaart-2-480.webp 480w, images/extra-kaart-2-800.webp 800w" sizes="(min-width: 900px) 251px, 43vw" alt="Naamkaartje met blauwe bloemen en groene takjes, op een gedekte tafel" loading="lazy" decoding="async">
+                <img src="images/extra-welkomstbord-1-800.webp" srcset="images/extra-welkomstbord-1-480.webp 480w, images/extra-welkomstbord-1-800.webp 800w" sizes="(min-width: 900px) 251px, 43vw" alt="Gouden standaard (ezel) voor een welkomstbord" loading="lazy" decoding="async">
                 <span class="sc-shop-badge">&#10003;</span>
-                <button type="button" class="sc-shop-gallery-btn" data-gallery="naamkaartjes" aria-label="Bekijk alle 4 foto's van naamkaartjes">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>4
-                </button>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Naamkaartjes</span><span class="sc-shop-price">€1,25/stuk<span class="sc-shop-stock">Ontwerp in overleg</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Welkomstbord (gouden ezel)</span><span class="sc-shop-price">€12,00/stuk<span class="sc-shop-stock">Max. 1 per aanvraag</span></span></span>
             </label>
-            <div class="sc-qty-field sc-qty-field-flat sc-shop-qty">
-              <input type="number" class="sc-shop-qty-input" min="1" value="1">
-            </div>
+            <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="1" value="1"></div>
           </div>
-          <div class="sc-shop-item" data-key="menukaarten">
+          <div class="sc-shop-item" data-key="discoballen">
             <label class="sc-shop-card">
               <input type="checkbox" class="sc-shop-check">
               <span class="sc-shop-photo">
-                <img src="images/extra-kaart-6-480.webp" srcset="images/extra-kaart-6-480.webp 480w, images/extra-kaart-6-800.webp 800w" sizes="(min-width: 900px) 251px, 43vw" alt="Menukaart in de vorm van een waaier met lelies en een kwastje" loading="lazy" decoding="async">
+                <img src="images/21-diner-discobal-800.webp" srcset="images/21-diner-discobal-480.webp 480w, images/21-diner-discobal-800.webp 800w" sizes="(min-width: 900px) 251px, 43vw" alt="Discoballen in verschillende formaten op een gedekte tafel" loading="lazy" decoding="async">
                 <span class="sc-shop-badge">&#10003;</span>
-                <button type="button" class="sc-shop-gallery-btn" data-gallery="menukaarten" aria-label="Bekijk alle 2 foto's van (menu)kaarten">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>2
-                </button>
               </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">(Menu)kaarten</span><span class="sc-shop-price">€2,50/stuk<span class="sc-shop-stock">Ontwerp in overleg</span></span></span>
+              <span class="sc-shop-body"><span class="sc-shop-name">Discoballen (set van 11, verschillende formaten)</span><span class="sc-shop-price">€8,95/set<span class="sc-shop-stock">Max. 3 per aanvraag</span></span></span>
             </label>
-            <div class="sc-qty-field sc-qty-field-flat sc-shop-qty">
-              <input type="number" class="sc-shop-qty-input" min="1" value="1">
-              <label class="sc-shop-addon"><input type="checkbox" class="sc-shop-addon-input"> Met kwastje (+€0,50/stuk)</label>
-            </div>
-          </div>
-          <div class="sc-shop-item" data-key="bedankkaarten">
-            <label class="sc-shop-card">
-              <input type="checkbox" class="sc-shop-check">
-              <span class="sc-shop-photo">
-                <img src="images/extra-bedankkaart-1.webp" srcset="images/extra-bedankkaart-1-480.webp 480w, images/extra-bedankkaart-1-800.webp 800w, images/extra-bedankkaart-1.webp 1200w" sizes="(min-width: 900px) 251px, 43vw" alt="Handgemaakte bedankkaart met bloemenrand, bordeauxrode strepen en een rond label met &quot;Bedankt&quot;" loading="lazy" decoding="async">
-                <span class="sc-shop-badge">&#10003;</span>
-                <button type="button" class="sc-shop-gallery-btn" data-gallery="bedankkaarten" aria-label="Bekijk alle 2 foto's van bedankkaarten">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>2
-                </button>
-              </span>
-              <span class="sc-shop-body"><span class="sc-shop-name">Bedankkaarten</span><span class="sc-shop-price">€1,25/stuk<span class="sc-shop-stock">Ontwerp in overleg</span></span></span>
-            </label>
-            <div class="sc-qty-field sc-qty-field-flat sc-shop-qty">
-              <input type="number" class="sc-shop-qty-input" min="1" value="1">
-            </div>
+            <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="3" value="1"></div>
           </div>
         </div>
       </div>
@@ -945,6 +923,7 @@
         <li><a href="hoe-werkt-het.html">Hoe werkt het?</a></li>
         <li><a href="reserveren.html">Reserveren</a></li>
         <li><a href="extras.html">Extra's en losse verhuur</a></li>
+        <li><a href="cadeaubon.html">Cadeaubon</a></li>
         <li><a href="samenwerking-celeste.html">Fotografie</a></li>
         <li><a href="bezorggebied.html">Bezorggebied</a></li>
         <li><a href="wie-ben-ik.html">Wie ben ik?</a></li>
@@ -983,8 +962,8 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=14"></script>
-<script src="js/extras-catalog.js?v=42"></script>
+<script src="js/site.js?v=19"></script>
+<script src="js/extras-catalog.js?v=46"></script>
 <script src="js/extras-shop.js?v=13"></script>
 <script>
 (function () {
@@ -1178,4 +1157,143 @@
 })();
 </script>
 
+<script>
+// Pijltjes op elke productfoto met meer dan één foto: blader door de
+// foto's van dat product, zonder het item aan of uit te vinken.
+(function () {
+  if (!window.ScExtrasShop) return;
+  var ICON = { prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>', next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>' };
+  document.querySelectorAll('.xt-wrap .sc-shop-item[data-key]').forEach(function (itemEl) {
+    var item = ScExtrasShop.findItem(itemEl.getAttribute('data-key'));
+    var box = itemEl.querySelector('.sc-shop-photo');
+    var img = box && box.querySelector('img');
+    if (!item || !img || !item.photos || item.photos.length < 2) return;
+    var photos = item.photos, i = 0;
+    var dots = document.createElement('span');
+    dots.className = 'xt-ph-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    dots.innerHTML = photos.map(function () { return '<i></i>'; }).join('');
+    box.appendChild(dots);
+    function btn(dir) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'xt-ph-nav xt-ph-nav--' + dir;
+      b.setAttribute('aria-label', (dir === 'prev' ? 'Vorige' : 'Volgende') + ' foto van ' + item.name.toLowerCase());
+      b.innerHTML = ICON[dir];
+      b.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        show(i + (dir === 'prev' ? -1 : 1));
+      });
+      box.appendChild(b);
+      return b;
+    }
+    var prev = btn('prev'), next = btn('next');
+    function show(n) {
+      i = Math.max(0, Math.min(photos.length - 1, n));
+      var ph = photos[i];
+      img.classList.add('is-swapping');
+      img.removeAttribute('srcset');
+      img.onload = function () { img.classList.remove('is-swapping'); };
+      img.src = ph.src;
+      img.alt = ph.alt || '';
+      prev.disabled = i === 0;
+      next.disabled = i === photos.length - 1;
+      dots.querySelectorAll('i').forEach(function (d, k) { d.classList.toggle('is-on', k === i); });
+    }
+    prev.disabled = true;
+    dots.querySelector('i').classList.add('is-on');
+    // Volgende foto alvast ophalen zodra iemand de kaart aanwijst.
+    itemEl.addEventListener('mouseenter', function () { var n = new Image(); n.src = photos[1].src; }, { once: true });
+  });
+})();
+
+// Rijen met pijltjes: elke categorie met productkaarten schuift opzij.
+(function () {
+  var wrap = document.querySelector('.xt-wrap');
+  var ARROW = { prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>', next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>' };
+  wrap.querySelectorAll('.xt-category').forEach(function (cat) {
+    var grid = cat.querySelector(':scope > .sc-shop-grid:not(.sc-shop-grid--flat)');
+    var label = cat.querySelector(':scope > .xt-category-label');
+    if (!grid || !label) return;
+    var name = label.textContent.trim();
+    var head = document.createElement('div');
+    head.className = 'xt-row-head';
+    label.parentNode.insertBefore(head, label);
+    head.appendChild(label);
+    var n = grid.querySelectorAll('.sc-shop-item').length;
+    var count = document.createElement('span');
+    count.className = 'xt-row-count';
+    count.textContent = n + (n === 1 ? ' item' : ' items');
+    head.appendChild(count);
+    var car = document.createElement('div');
+    car.className = 'xt-carousel';
+    grid.parentNode.insertBefore(car, grid);
+    car.appendChild(grid);
+    grid.setAttribute('tabindex', '0');
+    grid.setAttribute('aria-label', name + ', schuif opzij voor meer');
+    function mk(dir) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'xt-arrow xt-arrow--' + dir;
+      b.setAttribute('aria-label', (dir === 'prev' ? 'Vorige' : 'Volgende') + ' ' + name.toLowerCase());
+      b.innerHTML = ARROW[dir];
+      b.addEventListener('click', function () { step(dir === 'prev' ? -1 : 1); });
+      car.appendChild(b);
+      return b;
+    }
+    var prev = mk('prev'), next = mk('next');
+    function step(d) {
+      var item = grid.querySelector('.sc-shop-item');
+      var w = item ? item.getBoundingClientRect().width + 16 : grid.clientWidth;
+      var per = Math.max(1, Math.floor((grid.clientWidth + 16) / w));
+      grid.scrollBy({ left: d * per * w, behavior: 'smooth' });
+    }
+    function update() {
+      var photo = grid.querySelector('.sc-shop-photo');
+      if (photo) car.style.setProperty('--xt-photo-h', photo.getBoundingClientRect().height + 'px');
+      var max = grid.scrollWidth - grid.clientWidth;
+      prev.hidden = grid.scrollLeft <= 4;
+      next.hidden = grid.scrollLeft >= max - 4;
+    }
+    grid.addEventListener('scroll', update, { passive: true });
+    grid.addEventListener('keydown', function (e) {
+      if (e.target !== grid) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    });
+    window.addEventListener('resize', update);
+    if (window.ResizeObserver) new ResizeObserver(update).observe(grid);
+    update();
+  });
+})();
+
+// Categoriefilter: toont één categorie (of alles). Werkt ook met een link
+// als extras.html#glaswerk vanuit het menu.
+(function () {
+  var chips = document.querySelectorAll('.xt-chip');
+  var cats = document.querySelectorAll('.xt-wrap > .xt-category');
+  function show(cat) {
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-cat') === cat ? 'true' : 'false'); });
+    cats.forEach(function (el) { el.hidden = !!cat && el.id !== cat; });
+    document.querySelector('.xt-wrap').classList.toggle('is-filtered', !!cat);
+    window.dispatchEvent(new Event('resize'));
+    var cards = document.getElementById('kaarten');
+    if (cards && cat && cat !== 'handgemaakte-kaarten') cards.style.display = 'none'; else if (cards) cards.style.display = '';
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var cat = c.getAttribute('data-cat');
+      show(cat);
+      try { history.replaceState(null, '', cat ? '#' + cat : location.pathname); } catch (e) {}
+    });
+  });
+  function fromHash() {
+    var h = (location.hash || '').slice(1);
+    var known = Array.prototype.some.call(chips, function (c) { return c.getAttribute('data-cat') === h; });
+    show(known ? h : '');
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
 </body></html>

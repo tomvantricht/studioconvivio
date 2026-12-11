@@ -21,8 +21,9 @@
 <link rel="icon" href="images/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20">
+<link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=36">
 
 <script type="application/ld+json">
 {
@@ -203,19 +204,32 @@
       <img class="logo-img logo-img--onlight" src="images/logo-480.webp" srcset="images/logo-240.webp 240w, images/logo-480.webp 480w, images/logo.webp 911w" sizes="168px" alt="Studio Convivio" width="911" height="369">
       <small>Tafelstyling &amp; verhuur</small>
     </a>
-    <a class="header-cta" href="reserveren.html">Reserveren</a>
-    <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdnavigatie">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header-actions">
+      <button type="button" class="header-cart" aria-label="Mandje openen" aria-controls="mandje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.5 11h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="cart-label">Mandje</span><span class="cart-count" data-cart-count>0</span></button>
+      <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdnavigatie">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
   <nav class="site-nav" id="hoofdnavigatie" aria-label="Hoofdnavigatie">
     <ul>
       <li class="nav-group is-current">
-        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-collecties">Collecties</button>
-        <ul class="nav-sub" id="nav-collecties">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-pakketten">Tafelpakketten</button>
+        <ul class="nav-sub" id="nav-pakketten">
           <li><a href="moss-and-mist.html" aria-current="page">Moss &amp; Mist</a></li>
           <li><a href="mocha-sky.html">Mocha Sky</a></li>
           <li><a href="winter-glow.html">Winter Glow</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-extras">Extra's</button>
+        <ul class="nav-sub" id="nav-extras">
+          <li><a href="extras.html#servies">Servies</a></li>
+          <li><a href="extras.html#bestek">Bestek</a></li>
+          <li><a href="extras.html#glaswerk">Glaswerk</a></li>
+          <li><a href="extras.html#tafellinnen">Tafellinnen</a></li>
+          <li><a href="extras.html#decoratie">Decoratie &amp; licht</a></li>
+          <li class="nav-sub-all"><a href="extras.html">Alle extra's en losse verhuur</a></li>
         </ul>
       </li>
       <li class="nav-group">
@@ -230,9 +244,8 @@
         </ul>
       </li>
       <li><a href="hoe-werkt-het.html">Hoe werkt het?</a></li>
-      <li><a href="extras.html">Extra's<span class="nav-mid"> en losse verhuur</span></a></li>
-      <li><a href="wie-ben-ik.html">Wie ben ik?</a></li>
-      <li><a href="faq.html"><span class="nav-long">Veelgestelde </span>vragen</a></li>
+      <li><a href="cadeaubon.html">Cadeaubon</a></li>
+      <li><a href="wie-ben-ik.html">Over mij</a></li>
       <li><a href="contact.html">Contact</a></li>
       <li class="nav-item-reserve"><a href="reserveren.html">Reserveren</a></li>
     </ul>
@@ -253,35 +266,33 @@
           <span class="unit">per persoon</span>
           <span class="vat-note">Incl. btw</span>
         </div>
-        <p class="coll-example">Bijvoorbeeld: een tafel voor <strong>8 personen kost €134</strong>, voor 3 dagen. Zelf ophalen in Wageningen is gratis. De borg van €150 krijg je terug.</p>
-        <div class="hero-actions">
-          <a class="btn" href="reserveren.html?collectie=moss-mist">Ik wil deze set reserveren</a>
+        <div class="buybox card">
+          <div class="buybox-row">
+            <span style="font-weight:500">Aantal gasten</span>
+            <div class="guests" data-guests role="group" aria-label="Aantal gasten">
+              <button type="button" class="step-btn" data-step="-1" aria-label="Eén gast minder">−</button>
+              <output aria-live="polite">8</output>
+              <button type="button" class="step-btn" data-step="1" aria-label="Eén gast meer">+</button>
+            </div>
+          </div>
+          <div class="buybox-total"><span>Tafelpakket voor <span data-guests-text>8</span> gasten, 3 dagen</span><strong data-pkg-total="moss-mist">€0</strong></div>
+          <button type="button" class="btn" data-pkg-add="moss-mist" data-with-total><span data-pkg-label>In mandje</span></button>
+          <a class="link buybox-alt" href="reserveren.html?collectie=moss-mist" style="align-self:center">Of reserveer direct</a>
+          <p class="buybox-note">Er is één set Moss &amp; Mist. Je datum checken we bij je aanvraag; binnen 2 dagen hoor je of hij vrij is. Zelf ophalen in Wageningen is gratis; de borg van €150 krijg je terug.</p>
         </div>
       </div>
-      <div class="coll-hero-media">
+      <div class="coll-hero-media pat-holder pat-strepen">
         <span class="frame" aria-hidden="true"></span>
-        <div class="shot photo-tone photo-tone--moss">
-          <a href="images/img-4ea5cd48.webp" data-lightbox="moss-and-mist"><img src="images/img-4ea5cd48.webp" srcset="images/img-4ea5cd48-800.webp 800w, images/img-4ea5cd48.webp 1600w" sizes="(min-width: 900px) 40vw, 100vw" alt="Ovale tafel gedekt met de Moss &amp; Mist-collectie: linnen tafelkleed met groene volant, gedraaide kaarsen en witte bloemen" width="1600" height="1066" decoding="async" fetchpriority="high"></a>
+        <div class="shot photo-tone photo-tone--moss" data-slides>
+          <a class="is-on slide-poster" href="images/moss-and-mist-pakket-poster.webp?v=1" data-lightbox="moss-and-mist"><img src="images/moss-and-mist-pakket-poster-1200.webp?v=1" srcset="images/moss-and-mist-pakket-poster-480.webp?v=1 480w, images/moss-and-mist-pakket-poster-800.webp?v=1 800w, images/moss-and-mist-pakket-poster-1200.webp?v=1 1200w, images/moss-and-mist-pakket-poster.webp?v=1 1600w" sizes="(min-width: 900px) 600px, 100vw" alt="Overzicht van het Moss &amp; Mist-pakket: tafelkleed met groene ruches, kanten tafelkleed, diner- en voorgerechtbord, bestekset 6-delig, waterglas, wijnglas, dessertcoupe, cilindervazen met kaarslicht en zijdebloemen" width="1600" height="2000" decoding="async" fetchpriority="high"></a>
+          <a class="slide-poster" href="images/moss-and-mist-tafel.webp?v=1" data-lightbox="moss-and-mist"><img src="images/moss-and-mist-tafel-1200.webp?v=1" srcset="images/moss-and-mist-tafel-480.webp?v=1 480w, images/moss-and-mist-tafel-800.webp?v=1 800w, images/moss-and-mist-tafel-1200.webp?v=1 1200w, images/moss-and-mist-tafel.webp?v=1 1600w" sizes="(min-width: 900px) 600px, 100vw" alt="Voorbeeld van een gedekte tafel voor zes met het Moss &amp; Mist-pakket, van bovenaf: tafelkleed met groene ruches, beige borden, bestek, glazen, cilindervazen en zijdebloemen" width="1600" height="2000" decoding="async" loading="lazy"></a>
+          <a href="images/moss-and-mist-kant-detail.webp" data-lightbox="moss-and-mist"><img src="images/moss-and-mist-kant-detail.webp" srcset="images/moss-and-mist-kant-detail-480.webp 480w, images/moss-and-mist-kant-detail.webp 546w" sizes="(min-width: 900px) 600px, 100vw" alt="Kanten tafelkleed over het tafelkleed met groene ruches van Moss &amp; Mist" width="546" height="682" loading="lazy" decoding="async"></a>
+          <a href="images/img-728b3f21.webp" data-lightbox="moss-and-mist"><img src="images/img-728b3f21.webp" srcset="images/img-728b3f21-480.webp 480w, images/img-728b3f21-800.webp 800w, images/img-728b3f21-1200.webp 1200w, images/img-728b3f21.webp 1600w" sizes="(min-width: 900px) 600px, 100vw" alt="Sfeerbeeld Moss &amp; Mist" loading="lazy" width="1600" height="1066" decoding="async"></a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="coll-strip">
-        <figure>
-          <div class="shot"><a href="images/img-728b3f21.webp" data-lightbox="moss-and-mist"><img src="images/img-728b3f21.webp" srcset="images/img-728b3f21-480.webp 480w, images/img-728b3f21-800.webp 800w, images/img-728b3f21-1200.webp 1200w, images/img-728b3f21.webp 1600w" sizes="(min-width: 900px) 341px, 43vw" alt="Sfeerbeeld Moss &amp; Mist" loading="lazy" width="1600" height="1066" decoding="async"></a></div>
-        </figure>
-        <figure>
-          <div class="shot"><a href="images/img-b3e40ab5.webp" data-lightbox="moss-and-mist"><img src="images/img-b3e40ab5.webp" srcset="images/img-b3e40ab5-480.webp 480w, images/img-b3e40ab5-800.webp 800w, images/img-b3e40ab5.webp 1200w" sizes="(min-width: 900px) 341px, 43vw" alt="Sfeerbeeld Moss &amp; Mist" loading="lazy" width="1200" height="800" decoding="async"></a></div>
-        </figure>
-        <figure>
-          <div class="shot"><a href="images/img-c3046397.webp" data-lightbox="moss-and-mist"><img src="images/img-c3046397.webp" srcset="images/img-c3046397-480.webp 480w, images/img-c3046397-800.webp 800w, images/img-c3046397.webp 899w" sizes="(min-width: 900px) 341px, 43vw" alt="Gedekte tafel in de Moss &amp; Mist-collectie met drijfkaarsen, servetten met servetring en een tafelkleed met volant" loading="lazy" width="899" height="899" decoding="async"></a></div>
-        </figure>
-      </div>
-    </div>
-  </section>
 
   <section class="section section--paper-alt">
     <div class="wrap include-layout">
@@ -302,7 +313,50 @@
           <li>Katoenen servetten</li>
           <li>Tafelkleden (250 × 160 cm)</li>
         </ul>
-        <p style="margin-top:30px;"><a class="btn" href="reserveren.html?collectie=moss-mist">Ik wil deze set reserveren</a></p>
+        <p style="margin-top:30px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" data-pkg-add="moss-mist" data-with-total><span data-pkg-label>In mandje</span></button><a class="link" href="reserveren.html?collectie=moss-mist">Of reserveer direct</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Maak het compleet: een kleine selectie extra's die bij Moss &amp; Mist past. -->
+  <section class="section">
+    <div class="wrap">
+      <div class="complete-head">
+        <h2>Maak het <em>compleet</em></h2>
+        <span class="script">past bij Moss &amp; Mist</span>
+        <a class="link" href="extras.html">Alle extra's bekijken</a>
+      </div>
+      <div class="fav-grid">
+        <div class="fav-card">
+          <img src="images/img-2fb20330-480.webp" width="480" height="853" loading="lazy" decoding="async" alt="Draadloze tafellamp met zilveren kap">
+          <span class="fav-name">Draadloze tafellamp</span>
+          <span class="fav-price">€5,95 per stuk</span>
+          <button type="button" class="fav-add" data-quick-add="tafellampen" data-max="4">Toevoegen</button>
+        </div>
+        <div class="fav-card">
+          <img src="images/img-c41acedc-480.webp" width="480" height="853" loading="lazy" decoding="async" alt="Twee zilveren kandelaars met crèmekleurige gedraaide kaarsen">
+          <span class="fav-name">Kandelaar</span>
+          <span class="fav-price">€1,95 per stuk</span>
+          <button type="button" class="fav-add" data-quick-add="kandelaar" data-max="4">Toevoegen</button>
+        </div>
+        <div class="fav-card">
+          <img src="images/extra-zijdebloemen-1-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="Boeket zijdebloemen in een glazen vaasje">
+          <span class="fav-name">Zijdebloemen boeket</span>
+          <span class="fav-price">€12,95 per bos</span>
+          <button type="button" class="fav-add" data-quick-add="zijdebloemen" data-max="2">Toevoegen</button>
+        </div>
+        <div class="fav-card">
+          <img src="images/extra-champagneglas-1-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="Champagneglas op een houten tafel">
+          <span class="fav-name">Champagneglas</span>
+          <span class="fav-price">€0,75 per stuk</span>
+          <button type="button" class="fav-add" data-quick-add="champagneglazen" data-max="50">Toevoegen</button>
+        </div>
+      </div>
+      <div class="terms-frames" style="margin-top:40px">
+        <div class="dotframe "><strong>3 dagen huur</strong></div>
+        <div class="dotframe "><strong>Was en afwas inbegrepen</strong></div>
+        <div class="dotframe "><strong>Ophalen of bezorgen</strong><span>Zelf ophalen in Wageningen, of wij brengen en halen het op.</span></div>
+        <div class="dotframe "><strong>Borg €150</strong><span>Terug als alles heel retour komt</span></div>
       </div>
     </div>
   </section>
@@ -310,7 +364,7 @@
   <section class="section section--tight">
     <div class="wrap next-coll">
       <div class="shot photo-tone photo-tone--mocha">
-        <img src="images/img-beee9a1e.webp" srcset="images/img-beee9a1e-480.webp 480w, images/img-beee9a1e-800.webp 800w, images/img-beee9a1e.webp 900w" sizes="(min-width: 900px) 347px, 90vw" alt="Gedekte tafel in de Mocha Sky-collectie" loading="lazy" width="900" height="1600" decoding="async">
+        <img src="images/hero-lange-tafel-beige-800.webp" srcset="images/hero-lange-tafel-beige-480.webp 480w, images/hero-lange-tafel-beige-800.webp 800w, images/hero-lange-tafel-beige.webp 1204w" sizes="(min-width: 900px) 347px, 90vw" alt="Lange gedekte tafel in de Mocha Sky-collectie met een beige tafelkleed met ruches, lichtblauwe placemats en tafellampen" loading="lazy" width="1204" height="1599" decoding="async">
       </div>
       <div>
         <div class="kicker"><span>Liever iets warmers?</span></div>
@@ -338,6 +392,7 @@
         <li><a href="hoe-werkt-het.html">Hoe werkt het?</a></li>
         <li><a href="reserveren.html">Reserveren</a></li>
         <li><a href="extras.html">Extra's en losse verhuur</a></li>
+        <li><a href="cadeaubon.html">Cadeaubon</a></li>
         <li><a href="samenwerking-celeste.html">Fotografie</a></li>
         <li><a href="bezorggebied.html">Bezorggebied</a></li>
         <li><a href="wie-ben-ik.html">Wie ben ik?</a></li>
@@ -375,7 +430,7 @@
     </ul>
   </div>
 </footer>
-<script src="js/site.js?v=14"></script>
+<script src="js/site.js?v=19"></script>
 
 </body>
 </html>

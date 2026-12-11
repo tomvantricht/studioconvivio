@@ -21,8 +21,9 @@
 <link rel="icon" href="images/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20">
+<link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=36">
 
 <script type="application/ld+json">
 {
@@ -203,19 +204,32 @@
       <img class="logo-img logo-img--onlight" src="images/logo-480.webp" srcset="images/logo-240.webp 240w, images/logo-480.webp 480w, images/logo.webp 911w" sizes="168px" alt="Studio Convivio" width="911" height="369">
       <small>Tafelstyling &amp; verhuur</small>
     </a>
-    <a class="header-cta" href="reserveren.html">Reserveren</a>
-    <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdnavigatie">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header-actions">
+      <button type="button" class="header-cart" aria-label="Mandje openen" aria-controls="mandje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.5 11h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="cart-label">Mandje</span><span class="cart-count" data-cart-count>0</span></button>
+      <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdnavigatie">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
   <nav class="site-nav" id="hoofdnavigatie" aria-label="Hoofdnavigatie">
     <ul>
       <li class="nav-group is-current">
-        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-collecties">Collecties</button>
-        <ul class="nav-sub" id="nav-collecties">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-pakketten">Tafelpakketten</button>
+        <ul class="nav-sub" id="nav-pakketten">
           <li><a href="moss-and-mist.html">Moss &amp; Mist</a></li>
           <li><a href="mocha-sky.html" aria-current="page">Mocha Sky</a></li>
           <li><a href="winter-glow.html">Winter Glow</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-extras">Extra's</button>
+        <ul class="nav-sub" id="nav-extras">
+          <li><a href="extras.html#servies">Servies</a></li>
+          <li><a href="extras.html#bestek">Bestek</a></li>
+          <li><a href="extras.html#glaswerk">Glaswerk</a></li>
+          <li><a href="extras.html#tafellinnen">Tafellinnen</a></li>
+          <li><a href="extras.html#decoratie">Decoratie &amp; licht</a></li>
+          <li class="nav-sub-all"><a href="extras.html">Alle extra's en losse verhuur</a></li>
         </ul>
       </li>
       <li class="nav-group">
@@ -230,9 +244,8 @@
         </ul>
       </li>
       <li><a href="hoe-werkt-het.html">Hoe werkt het?</a></li>
-      <li><a href="extras.html">Extra's<span class="nav-mid"> en losse verhuur</span></a></li>
-      <li><a href="wie-ben-ik.html">Wie ben ik?</a></li>
-      <li><a href="faq.html"><span class="nav-long">Veelgestelde </span>vragen</a></li>
+      <li><a href="cadeaubon.html">Cadeaubon</a></li>
+      <li><a href="wie-ben-ik.html">Over mij</a></li>
       <li><a href="contact.html">Contact</a></li>
       <li class="nav-item-reserve"><a href="reserveren.html">Reserveren</a></li>
     </ul>
@@ -253,35 +266,32 @@
           <span class="unit">per persoon</span>
           <span class="vat-note">Incl. btw</span>
         </div>
-        <p class="coll-example">Bijvoorbeeld: een tafel voor <strong>8 personen kost €142</strong>, voor 3 dagen. Zelf ophalen in Wageningen is gratis. De borg van €150 krijg je terug.</p>
-        <div class="hero-actions">
-          <a class="btn btn-mocha" href="reserveren.html?collectie=mocha-sky">Ik wil deze set reserveren</a>
+        <div class="buybox card">
+          <div class="buybox-row">
+            <span style="font-weight:500">Aantal gasten</span>
+            <div class="guests" data-guests role="group" aria-label="Aantal gasten">
+              <button type="button" class="step-btn" data-step="-1" aria-label="Eén gast minder">−</button>
+              <output aria-live="polite">8</output>
+              <button type="button" class="step-btn" data-step="1" aria-label="Eén gast meer">+</button>
+            </div>
+          </div>
+          <div class="buybox-total"><span>Tafelpakket voor <span data-guests-text>8</span> gasten, 3 dagen</span><strong data-pkg-total="mocha-sky">€0</strong></div>
+          <button type="button" class="btn" data-pkg-add="mocha-sky" data-with-total><span data-pkg-label>In mandje</span></button>
+          <a class="link buybox-alt" href="reserveren.html?collectie=mocha-sky" style="align-self:center">Of reserveer direct</a>
+          <p class="buybox-note">Er is één set Mocha Sky. Je datum checken we bij je aanvraag; binnen 2 dagen hoor je of hij vrij is. Zelf ophalen in Wageningen is gratis; de borg van €150 krijg je terug.</p>
         </div>
       </div>
-      <div class="coll-hero-media">
+      <div class="coll-hero-media pat-holder pat-stippen-mocha">
         <span class="frame" aria-hidden="true"></span>
-        <div class="shot photo-tone photo-tone--mocha">
-          <a href="images/hero-lange-tafel-beige.webp" data-lightbox="mocha-sky"><img src="images/hero-lange-tafel-beige.webp" srcset="images/hero-lange-tafel-beige-480.webp 480w, images/hero-lange-tafel-beige-800.webp 800w, images/hero-lange-tafel-beige.webp 1204w" sizes="(min-width: 900px) 368px, 90vw" alt="Lange gedekte tafel in de Mocha Sky-collectie met een beige tafelkleed met ruches, lichtblauwe placemats, tafellampen en hoge boeketten" width="1204" height="1599" decoding="async" fetchpriority="high"></a>
+        <div class="shot photo-tone photo-tone--mocha" data-slides>
+          <a class="is-on slide-poster" href="images/mocha-sky-pakket-poster.webp?v=2" data-lightbox="mocha-sky"><img src="images/mocha-sky-pakket-poster-1200.webp?v=2" srcset="images/mocha-sky-pakket-poster-480.webp?v=2 480w, images/mocha-sky-pakket-poster-800.webp?v=2 800w, images/mocha-sky-pakket-poster-1200.webp?v=2 1200w, images/mocha-sky-pakket-poster.webp?v=2 1600w" sizes="(min-width: 900px) 600px, 100vw" alt="Overzicht van het Mocha Sky-pakket: placemat, diner- en voorgerechtbord, bestekset 6-delig, waterglas, wijnglas, dessertcoupe, tafellamp, discoballen, zijdebloemen, tafelkleed en katoenen servetten" width="1600" height="2000" decoding="async" fetchpriority="high"></a>
+          <a class="slide-poster" href="images/mocha-sky-tafel.webp?v=1" data-lightbox="mocha-sky"><img src="images/mocha-sky-tafel-1200.webp?v=1" srcset="images/mocha-sky-tafel-480.webp?v=1 480w, images/mocha-sky-tafel-800.webp?v=1 800w, images/mocha-sky-tafel-1200.webp?v=1 1200w, images/mocha-sky-tafel.webp?v=1 1600w" sizes="(min-width: 900px) 600px, 100vw" alt="Voorbeeld van een gedekte tafel voor zes met het Mocha Sky-pakket, van bovenaf: blauwe placemats, beige borden, bestek, glazen, tafellampen, zijdebloemen en discoballen" width="1600" height="2000" decoding="async" loading="lazy"></a>
+          <a href="images/hero-lange-tafel-beige.webp" data-lightbox="mocha-sky"><img src="images/hero-lange-tafel-beige.webp" srcset="images/hero-lange-tafel-beige-480.webp 480w, images/hero-lange-tafel-beige-800.webp 800w, images/hero-lange-tafel-beige.webp 1204w" sizes="(min-width: 900px) 368px, 90vw" alt="Lange gedekte tafel in de Mocha Sky-collectie met een beige tafelkleed met ruches, lichtblauwe placemats, tafellampen en hoge boeketten" width="1204" height="1599" decoding="async" loading="lazy"></a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="coll-strip">
-        <figure>
-          <div class="shot"><a href="images/img-beee9a1e.webp" data-lightbox="mocha-sky"><img src="images/img-beee9a1e.webp" srcset="images/img-beee9a1e-480.webp 480w, images/img-beee9a1e-800.webp 800w, images/img-beee9a1e.webp 900w" sizes="(min-width: 900px) 341px, 43vw" alt="Gedekte tafel in de Mocha Sky-collectie met lichtblauwe placemats, bruine servetten en een tafellamp" loading="lazy" width="900" height="1600" decoding="async"></a></div>
-        </figure>
-        <figure>
-          <div class="shot"><a href="images/img-25e2bb73.webp" data-lightbox="mocha-sky"><img src="images/img-25e2bb73.webp" srcset="images/img-25e2bb73-480.webp 480w, images/img-25e2bb73-800.webp 800w, images/img-25e2bb73.webp 1000w" sizes="(min-width: 900px) 341px, 43vw" alt="Sfeerbeeld Mocha Sky" loading="lazy" width="1000" height="667" decoding="async"></a></div>
-        </figure>
-        <figure>
-          <div class="shot"><a href="images/img-52c47e24.webp" data-lightbox="mocha-sky"><img src="images/img-52c47e24.webp" srcset="images/img-52c47e24-480.webp 480w, images/img-52c47e24-800.webp 800w, images/img-52c47e24.webp 900w" sizes="(min-width: 900px) 341px, 43vw" alt="Sfeerbeeld Mocha Sky" loading="lazy" width="900" height="1600" decoding="async"></a></div>
-        </figure>
-      </div>
-    </div>
-  </section>
 
   <section class="section section--paper-alt">
     <div class="wrap include-layout">
@@ -306,7 +316,50 @@
           <li>Zijdebloemen (verse bloemen in overleg, tegen meerprijs)</li>
           <li>Tafelkleden (250 × 160 cm)</li>
         </ul>
-        <p style="margin-top:30px;"><a class="btn btn-mocha" href="reserveren.html?collectie=mocha-sky">Ik wil deze set reserveren</a></p>
+        <p style="margin-top:30px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" data-pkg-add="mocha-sky" data-with-total><span data-pkg-label>In mandje</span></button><a class="link" href="reserveren.html?collectie=mocha-sky">Of reserveer direct</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Maak het compleet: een kleine selectie extra's die bij Mocha Sky past. -->
+  <section class="section">
+    <div class="wrap">
+      <div class="complete-head">
+        <h2>Maak het <em>compleet</em></h2>
+        <span class="script">past bij Mocha Sky</span>
+        <a class="link" href="extras.html">Alle extra's bekijken</a>
+      </div>
+      <div class="fav-grid">
+        <div class="fav-card">
+          <img src="images/extra-champagneglas-1-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="Champagneglas op een houten tafel">
+          <span class="fav-name">Champagneglas</span>
+          <span class="fav-price">€0,75 per stuk</span>
+          <button type="button" class="fav-add" data-quick-add="champagneglazen" data-max="50">Toevoegen</button>
+        </div>
+        <div class="fav-card">
+          <img src="images/extra-kaars-1-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="Drijfkaarsen">
+          <span class="fav-name">Drijfkaarsen (te koop)</span>
+          <span class="fav-price">€0,40 per stuk</span>
+          <button type="button" class="fav-add" data-quick-add="kaarsen" >Toevoegen</button>
+        </div>
+        <div class="fav-card">
+          <img src="images/img-c41acedc-480.webp" width="480" height="853" loading="lazy" decoding="async" alt="Twee zilveren kandelaars met crèmekleurige gedraaide kaarsen">
+          <span class="fav-name">Kandelaar</span>
+          <span class="fav-price">€1,95 per stuk</span>
+          <button type="button" class="fav-add" data-quick-add="kandelaar" data-max="4">Toevoegen</button>
+        </div>
+        <div class="fav-card">
+          <img src="images/extra-cilindervaas-1-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="Glazen cilindervazen">
+          <span class="fav-name">Glazen cilindervazen</span>
+          <span class="fav-price">€9,95 per set van 4</span>
+          <button type="button" class="fav-add" data-quick-add="cilindervazen" data-max="4">Toevoegen</button>
+        </div>
+      </div>
+      <div class="terms-frames" style="margin-top:40px">
+        <div class="dotframe dotframe--mocha"><strong>3 dagen huur</strong></div>
+        <div class="dotframe dotframe--mocha"><strong>Was en afwas inbegrepen</strong></div>
+        <div class="dotframe dotframe--mocha"><strong>Ophalen of bezorgen</strong><span>Zelf ophalen in Wageningen, of wij brengen en halen het op.</span></div>
+        <div class="dotframe dotframe--mocha"><strong>Borg €150</strong><span>Terug als alles heel retour komt</span></div>
       </div>
     </div>
   </section>
@@ -342,6 +395,7 @@
         <li><a href="hoe-werkt-het.html">Hoe werkt het?</a></li>
         <li><a href="reserveren.html">Reserveren</a></li>
         <li><a href="extras.html">Extra's en losse verhuur</a></li>
+        <li><a href="cadeaubon.html">Cadeaubon</a></li>
         <li><a href="samenwerking-celeste.html">Fotografie</a></li>
         <li><a href="bezorggebied.html">Bezorggebied</a></li>
         <li><a href="wie-ben-ik.html">Wie ben ik?</a></li>
@@ -379,7 +433,7 @@
     </ul>
   </div>
 </footer>
-<script src="js/site.js?v=14"></script>
+<script src="js/site.js?v=19"></script>
 
 </body>
 </html>

@@ -22,8 +22,9 @@
 <link rel="icon" href="images/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=19">
+<link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=36">
 
 <script type="application/ld+json">
 {
@@ -178,19 +179,32 @@
       <img class="logo-img logo-img--onlight" src="images/logo-480.webp" srcset="images/logo-240.webp 240w, images/logo-480.webp 480w, images/logo.webp 911w" sizes="168px" alt="Studio Convivio" width="911" height="369">
       <small>Tafelstyling &amp; verhuur</small>
     </a>
-    <a class="header-cta" href="reserveren.html">Reserveren</a>
-    <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdnavigatie">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header-actions">
+      <button type="button" class="header-cart" aria-label="Mandje openen" aria-controls="mandje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.5 11h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="cart-label">Mandje</span><span class="cart-count" data-cart-count>0</span></button>
+      <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdnavigatie">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
   <nav class="site-nav" id="hoofdnavigatie" aria-label="Hoofdnavigatie">
     <ul>
       <li class="nav-group">
-        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-collecties">Collecties</button>
-        <ul class="nav-sub" id="nav-collecties">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-pakketten">Tafelpakketten</button>
+        <ul class="nav-sub" id="nav-pakketten">
           <li><a href="moss-and-mist.html">Moss &amp; Mist</a></li>
           <li><a href="mocha-sky.html">Mocha Sky</a></li>
           <li><a href="winter-glow.html">Winter Glow</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-extras">Extra's</button>
+        <ul class="nav-sub" id="nav-extras">
+          <li><a href="extras.html#servies">Servies</a></li>
+          <li><a href="extras.html#bestek">Bestek</a></li>
+          <li><a href="extras.html#glaswerk">Glaswerk</a></li>
+          <li><a href="extras.html#tafellinnen">Tafellinnen</a></li>
+          <li><a href="extras.html#decoratie">Decoratie &amp; licht</a></li>
+          <li class="nav-sub-all"><a href="extras.html">Alle extra's en losse verhuur</a></li>
         </ul>
       </li>
       <li class="nav-group is-current">
@@ -205,9 +219,8 @@
         </ul>
       </li>
       <li><a href="hoe-werkt-het.html">Hoe werkt het?</a></li>
-      <li><a href="extras.html">Extra's<span class="nav-mid"> en losse verhuur</span></a></li>
-      <li><a href="wie-ben-ik.html">Wie ben ik?</a></li>
-      <li><a href="faq.html"><span class="nav-long">Veelgestelde </span>vragen</a></li>
+      <li><a href="cadeaubon.html">Cadeaubon</a></li>
+      <li><a href="wie-ben-ik.html">Over mij</a></li>
       <li><a href="contact.html">Contact</a></li>
       <li class="nav-item-reserve"><a href="reserveren.html">Reserveren</a></li>
     </ul>
@@ -217,8 +230,11 @@
 <main id="inhoud">
 
   <section class="hero">
-    <div class="hero-media">
-      <img src="images/kerst-tafel.webp" srcset="images/kerst-tafel-480.webp 480w, images/kerst-tafel-800.webp 800w, images/kerst-tafel-1200.webp 1200w, images/kerst-tafel.webp 1600w" sizes="(min-width: 900px) 52vw, 100vw" alt="Gedekte kersttafel met dennenslinger, gedraaide kaarsen, dessertcoupes en servetten met een zilveren ster" width="1600" height="1067" decoding="async" fetchpriority="high">
+    <div class="hero-media" data-slides>
+      <a class="is-on" href="images/kerst-tafel.webp" data-lightbox="kerst"><img src="images/kerst-tafel.webp" srcset="images/kerst-tafel-480.webp 480w, images/kerst-tafel-800.webp 800w, images/kerst-tafel-1200.webp 1200w, images/kerst-tafel.webp 1600w" sizes="(min-width: 900px) 52vw, 100vw" alt="Gedekte kersttafel met dennenslinger, gedraaide kaarsen, dessertcoupes en servetten met een zilveren ster" width="1600" height="1067" decoding="async" fetchpriority="high"></a>
+      <a href="images/kerst-champagne-dienblad.webp" data-lightbox="kerst"><img src="images/kerst-champagne-dienblad-800.webp" srcset="images/kerst-champagne-dienblad-480.webp 480w, images/kerst-champagne-dienblad-800.webp 800w, images/kerst-champagne-dienblad-1200.webp 1200w" sizes="(min-width: 900px) 52vw, 100vw" alt="Drie champagneglazen op een zilveren dienblad boven de gedekte kersttafel" width="800" height="533" decoding="async" loading="lazy"></a>
+      <a href="images/kerst-couvert-schuin.webp" data-lightbox="kerst"><img src="images/kerst-couvert-schuin-800.webp" srcset="images/kerst-couvert-schuin-480.webp 480w, images/kerst-couvert-schuin-800.webp 800w, images/kerst-couvert-schuin-1200.webp 1200w" sizes="(min-width: 900px) 52vw, 100vw" alt="Twee vorken naast een gevouwen servet met lint en zilveren ster, met de dessertcoupe op het bord" width="800" height="533" decoding="async" loading="lazy"></a>
+      <a href="images/kerst-glas-detail.webp" data-lightbox="kerst"><img src="images/kerst-glas-detail-800.webp" srcset="images/kerst-glas-detail-480.webp 480w, images/kerst-glas-detail-800.webp 800w, images/kerst-glas-detail-1200.webp 1200w" sizes="(min-width: 900px) 52vw, 100vw" alt="Close-up van een waterglas en wijnglas met strikje tussen het dennengroen" width="800" height="533" decoding="async" loading="lazy"></a>
     </div>
     <div class="hero-copy">
       <p class="eyebrow">Gelegenheid &middot; December</p>
@@ -243,24 +259,6 @@
     </div>
   </section>
 
-  <section class="section" style="padding-top:0;" aria-labelledby="kerst-sfeer">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="kicker"><span>Kerstcollectie</span></div>
-        <h2 id="kerst-sfeer">Winter Glow: zo ziet je kersttafel eruit</h2>
-        <p>Een lichtgevende dennenslinger met cadeautjes en dennenappels over het midden van de tafel, servetringen met een zilveren ster en strikjes om de wijnglazen: het zit allemaal in het pakket, voor €17,75 per persoon. Champagneglazen huur je los bij. <a class="link" href="winter-glow.html">Bekijk Winter Glow</a></p>
-      </div>
-      <div class="occasion-gallery">
-        <figure class="occasion-gallery-main"><a href="images/kerst-tafel-bovenaf.webp" data-lightbox="kerst"><img src="images/kerst-tafel-bovenaf.webp" srcset="images/kerst-tafel-bovenaf-480.webp 480w, images/kerst-tafel-bovenaf-800.webp 800w, images/kerst-tafel-bovenaf-1200.webp 1200w, images/kerst-tafel-bovenaf.webp 1600w" sizes="(min-width: 900px) 66vw, 100vw" alt="Kersttafel van bovenaf: dennenslinger met lichtjes, dennenappels en zilveren cadeautjes tussen de couverts" width="1600" height="1066" decoding="async" loading="lazy"></a></figure>
-        <figure><a href="images/kerst-couvert.webp" data-lightbox="kerst"><img src="images/kerst-couvert-800.webp" srcset="images/kerst-couvert-480.webp 480w, images/kerst-couvert-800.webp 800w, images/kerst-couvert-1200.webp 1200w" sizes="(min-width: 900px) 33vw, 50vw" alt="Couvert met dinerbord, voorgerechtbord, dessertcoupe en een katoenen servet met zilveren ster" width="800" height="533" decoding="async" loading="lazy"></a></figure>
-        <figure><a href="images/kerst-champagne-dienblad.webp" data-lightbox="kerst"><img src="images/kerst-champagne-dienblad-800.webp" srcset="images/kerst-champagne-dienblad-480.webp 480w, images/kerst-champagne-dienblad-800.webp 800w, images/kerst-champagne-dienblad-1200.webp 1200w" sizes="(min-width: 900px) 33vw, 50vw" alt="Drie champagneglazen op een zilveren dienblad boven de gedekte kersttafel" width="800" height="533" decoding="async" loading="lazy"></a></figure>
-        <figure><a href="images/kerst-wijnglas-strik-1200.webp" data-lightbox="kerst"><img src="images/kerst-wijnglas-strik-800.webp" srcset="images/kerst-wijnglas-strik-480.webp 480w, images/kerst-wijnglas-strik-800.webp 800w, images/kerst-wijnglas-strik-1200.webp 1200w" sizes="(min-width: 900px) 33vw, 50vw" alt="Wijnglas met een crèmekleurig strikje voor de dennenslinger" width="800" height="533" decoding="async" loading="lazy"></a></figure>
-        <figure><a href="images/kerst-couvert-schuin.webp" data-lightbox="kerst"><img src="images/kerst-couvert-schuin-800.webp" srcset="images/kerst-couvert-schuin-480.webp 480w, images/kerst-couvert-schuin-800.webp 800w, images/kerst-couvert-schuin-1200.webp 1200w" sizes="(min-width: 900px) 33vw, 50vw" alt="Twee vorken naast een gevouwen servet met lint en zilveren ster, met de dessertcoupe op het bord" width="800" height="533" decoding="async" loading="lazy"></a></figure>
-        <figure><a href="images/kerst-glas-detail.webp" data-lightbox="kerst"><img src="images/kerst-glas-detail-800.webp" srcset="images/kerst-glas-detail-480.webp 480w, images/kerst-glas-detail-800.webp 800w, images/kerst-glas-detail-1200.webp 1200w" sizes="(min-width: 900px) 33vw, 50vw" alt="Close-up van een waterglas en wijnglas met strikje tussen het dennengroen" width="800" height="533" decoding="async" loading="lazy"></a></figure>
-      </div>
-    </div>
-  </section>
-
   <section class="section section--paper-alt">
     <div class="wrap">
       <div class="section-head">
@@ -271,16 +269,16 @@
       <div class="mini-collections mini-collections--three">
         <div class="mini-collection">
           <div class="mini-collection-photo">
-            <img src="images/kerst-couvert-800.webp" srcset="images/kerst-couvert-480.webp 480w, images/kerst-couvert-800.webp 800w, images/kerst-couvert-1200.webp 1200w" sizes="(min-width: 1000px) 330px, (min-width: 700px) 45vw, 90vw" alt="Winter Glow: couvert met dessertcoupe en servet met zilveren ster voor een dennenslinger met lichtjes" width="800" height="533" decoding="async" loading="lazy">
+            <img src="images/kerst-tafel-800.webp" srcset="images/kerst-tafel-480.webp 480w, images/kerst-tafel-800.webp 800w, images/kerst-tafel-1200.webp 1200w, images/kerst-tafel.webp 1600w" sizes="(min-width: 1000px) 330px, (min-width: 700px) 45vw, 90vw" alt="Gedekte kersttafel in de Winter Glow-collectie met dennenslinger, gedraaide kaarsen, dessertcoupes en servetten met een zilveren ster" width="1600" height="1067" decoding="async" loading="lazy">
           </div>
           <h3>Winter Glow</h3>
-          <p class="text-muted">Onze kerstcollectie, met lichtgevende dennenslinger, servetringen en strikjes. Te boeken van november t/m januari.</p>
+          <p class="text-muted">Onze kerstcollectie, met lichtgevende dennenslinger, servetringen en strikjes.</p>
           <p class="price">€17,75 per persoon<span class="vat-note">Incl. btw</span></p>
           <a class="link" href="winter-glow.html">Ontdek Winter Glow</a>
         </div>
         <div class="mini-collection">
           <div class="mini-collection-photo photo-tone photo-tone--mocha">
-            <img src="images/img-beee9a1e-800.webp" srcset="images/img-beee9a1e-480.webp 480w, images/img-beee9a1e-800.webp 800w, images/img-beee9a1e.webp 900w" sizes="(min-width: 1000px) 330px, (min-width: 700px) 45vw, 90vw" alt="Mocha Sky: gedekte tafel in warme aardetinten" width="900" height="1600" decoding="async" loading="lazy">
+            <img src="images/hero-lange-tafel-beige-800.webp" srcset="images/hero-lange-tafel-beige-480.webp 480w, images/hero-lange-tafel-beige-800.webp 800w, images/hero-lange-tafel-beige.webp 1204w" sizes="(min-width: 1000px) 330px, (min-width: 700px) 45vw, 90vw" alt="Lange gedekte tafel in de Mocha Sky-collectie met een beige tafelkleed met ruches, lichtblauwe placemats en tafellampen" width="1204" height="1599" decoding="async" loading="lazy">
           </div>
           <h3>Mocha Sky</h3>
           <p class="text-muted">Warm, avondlijk en kaarslichtachtig. De klassieke keuze voor een kerstdiner of oudejaarsavond die doorloopt tot laat.</p>
@@ -304,7 +302,7 @@
     <div class="trust-strip-inner">
       <div class="trust-item"><strong>Ophalen in overleg</strong><span>Rond de feestdagen stemmen we de dagen samen af.</span></div>
       <div class="trust-item"><strong>Borg €150</strong><span>Volledig terug na retour in goede staat.</span></div>
-      <div class="trust-item"><strong>Ophalen of bezorgd</strong><span>Zelf ophalen in Wageningen, of wij brengen het.</span></div>
+      <div class="trust-item"><strong>Ophalen of bezorgd</strong><span>Zelf ophalen in Wageningen, of wij brengen en halen het op.</span></div>
       <div class="trust-item"><strong>Tot 30 personen</strong><span>Ook als de hele familie aanschuift.</span></div>
     </div>
   </section>
@@ -361,6 +359,7 @@
         <li><a href="hoe-werkt-het.html">Hoe werkt het?</a></li>
         <li><a href="reserveren.html">Reserveren</a></li>
         <li><a href="extras.html">Extra's en losse verhuur</a></li>
+        <li><a href="cadeaubon.html">Cadeaubon</a></li>
         <li><a href="samenwerking-celeste.html">Fotografie</a></li>
         <li><a href="bezorggebied.html">Bezorggebied</a></li>
         <li><a href="wie-ben-ik.html">Wie ben ik?</a></li>
@@ -398,7 +397,7 @@
     </ul>
   </div>
 </footer>
-<script src="js/site.js?v=14"></script>
+<script src="js/site.js?v=19"></script>
 
 </body>
 </html>

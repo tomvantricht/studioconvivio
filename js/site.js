@@ -10,6 +10,11 @@ window.ScCart = (function () {
   }
   function write(cart) {
     try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {}
+    notify();
+  }
+  // Het mandje in de header luistert hierop om het aantal bij te werken.
+  function notify() {
+    try { document.dispatchEvent(new CustomEvent('sc-cart-change')); } catch (e) {}
   }
   function setItem(itemKey, qty, extra) {
     var cart = read();
@@ -53,9 +58,10 @@ window.ScCart = (function () {
   // Na een verstuurde aanvraag: mandje, bezorgkeuze en fotografie leeg, zodat
   // oude keuzes niet ongemerkt in een volgende aanvraag terugkomen.
   function clear() {
-    try { localStorage.removeItem(KEY); localStorage.removeItem(DELIVERY_KEY); localStorage.removeItem(PHOTO_KEY); } catch (e) {}
+    try { localStorage.removeItem(KEY); localStorage.removeItem(DELIVERY_KEY); localStorage.removeItem(PHOTO_KEY); localStorage.removeItem('sc_package_v1'); } catch (e) {}
+    notify();
   }
-  return { read: read, setItem: setItem, getItem: getItem, count: count, clear: clear, setDeliveryMode: setDeliveryMode, getDeliveryMode: getDeliveryMode, setPhoto: setPhoto, getPhoto: getPhoto };
+  return { read: read, setItem: setItem, getItem: getItem, count: count, clear: clear, notify: notify, setDeliveryMode: setDeliveryMode, getDeliveryMode: getDeliveryMode, setPhoto: setPhoto, getPhoto: getPhoto };
 })();
 
 // Foto's groot bekijken (lightbox), één viewer voor de hele site.
@@ -450,4 +456,381 @@ window.ScFormSend = (function () {
   }
 
   return { send: send, message: message, report: report };
+})();
+
+// ---------------------------------------------------------------------------
+// Gekozen tafelpakket (één per aanvraag) met het aantal gasten. Staat naast
+// het extra's-mandje (ScCart) in localStorage; reserveren.html neemt het
+// over. Leeg na een verstuurde aanvraag (ScCart.clear).
+// ---------------------------------------------------------------------------
+window.ScPkg = (function () {
+  var KEY = 'sc_package_v1';
+  var PACKAGES = {
+    'moss-mist': { name: 'Moss & Mist', price: 16.75, url: 'moss-and-mist.html', photo: 'images/img-4ea5cd48-480.webp' },
+    'mocha-sky': { name: 'Mocha Sky', price: 17.75, url: 'mocha-sky.html', photo: 'images/hero-lange-tafel-beige-480.webp' },
+    'winter-glow': { name: 'Winter Glow', price: 17.75, url: 'winter-glow.html', photo: 'images/kerst-tafel-480.webp' }
+  };
+  var MIN = 1, MAX = 30, DEF = 8;
+  function clamp(n) { n = parseInt(n, 10); if (isNaN(n)) n = DEF; return Math.max(MIN, Math.min(MAX, n)); }
+  function read() {
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY));
+      if (d && PACKAGES[d.id]) return { id: d.id, guests: clamp(d.guests) };
+    } catch (e) {}
+    return null;
+  }
+  function set(id, guests) {
+    try {
+      if (id && PACKAGES[id]) localStorage.setItem(KEY, JSON.stringify({ id: id, guests: clamp(guests) }));
+      else localStorage.removeItem(KEY);
+    } catch (e) {}
+    if (window.ScCart) ScCart.notify();
+  }
+  // Het aantal gasten dat de bezoeker het laatst koos, ook zonder pakket.
+  var GUEST_KEY = 'sc_guests_v1';
+  function guests() {
+    var p = read();
+    if (p) return p.guests;
+    try { return clamp(localStorage.getItem(GUEST_KEY) || DEF); } catch (e) { return DEF; }
+  }
+  function setGuests(n) {
+    n = clamp(n);
+    try { localStorage.setItem(GUEST_KEY, String(n)); } catch (e) {}
+    var p = read();
+    if (p) set(p.id, n); else if (window.ScCart) ScCart.notify();
+    return n;
+  }
+  return { read: read, set: set, guests: guests, setGuests: setGuests, info: function (id) { return PACKAGES[id] || null; }, MIN: MIN, MAX: MAX };
+})();
+
+// ---------------------------------------------------------------------------
+// Mandje in de header en het paneel rechts. Het paneel bouwt zichzelf op;
+// de catalogus van de extra's laadt pas als het paneel opengaat (op
+// pagina's waar die nog niet geladen is).
+// ---------------------------------------------------------------------------
+window.ScCartPanel = (function () {
+  function fmt(n) { return '€' + n.toFixed(2).replace('.', ','); }
+  var panel, backdrop, opener = null;
+
+  function extrasKeys() {
+    var c = window.ScCart ? ScCart.read() : {};
+    return Object.keys(c).filter(function (k) { return c[k] && c[k].qty > 0; });
+  }
+  function count() { return (ScPkg.read() ? 1 : 0) + extrasKeys().length; }
+  function updateBadges() {
+    var n = count();
+    document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = n; });
+    document.querySelectorAll('.header-cart').forEach(function (b) {
+      b.setAttribute('aria-label', 'Mandje openen, ' + n + (n === 1 ? ' onderdeel' : ' onderdelen'));
+    });
+  }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src; s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  function ensureCatalog() {
+    if (window.ScExtrasShop && window.SC_EXTRAS_CATALOG) return Promise.resolve();
+    var chain = window.SC_EXTRAS_CATALOG ? Promise.resolve() : loadScript('js/extras-catalog.js?v=46');
+    return chain.then(function () { return window.ScExtrasShop ? null : loadScript('js/extras-shop.js?v=13'); });
+  }
+
+  // Productkaartjes op extras.html en reserveren.html bijwerken na een
+  // wijziging in het mandje, zodat vinkje en aantal op de pagina kloppen.
+  function syncTiles() {
+    var cart = ScCart.read();
+    document.querySelectorAll('.sc-shop-item[data-key]').forEach(function (el) {
+      var check = el.querySelector('.sc-shop-check');
+      var input = el.querySelector('.sc-shop-qty-input');
+      if (!check || !input || check.disabled) return;
+      var q = (cart[el.getAttribute('data-key')] || {}).qty || 0;
+      if (check.checked === q > 0 && (q === 0 || parseInt(input.value, 10) === q)) return;
+      check.checked = q > 0;
+      if (q > 0) input.value = q;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  }
+
+  function build() {
+    backdrop = document.createElement('div');
+    backdrop.className = 'cart-backdrop';
+    backdrop.hidden = true;
+    panel = document.createElement('aside');
+    panel.className = 'cart-panel';
+    panel.id = 'mandje';
+    panel.hidden = true;
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-labelledby', 'cartTitle');
+    document.body.appendChild(backdrop);
+    document.body.appendChild(panel);
+    backdrop.addEventListener('click', close);
+    panel.addEventListener('click', function (e) {
+      var t = e.target.closest('button');
+      if (!t) return;
+      if (t.hasAttribute('data-cart-close')) close();
+      if (t.hasAttribute('data-pkg-remove')) { ScPkg.set(null); render(); }
+      if (t.hasAttribute('data-x-step') || t.hasAttribute('data-x-remove')) {
+        var key = t.getAttribute('data-key');
+        var entry = ScCart.getItem(key) || { qty: 0 };
+        var item = window.ScExtrasShop ? ScExtrasShop.findItem(key) : null;
+        var max = item ? (item.stock != null ? item.stock : item.max) : null;
+        var q = t.hasAttribute('data-x-remove') ? 0 : entry.qty + parseInt(t.getAttribute('data-x-step'), 10);
+        if (max != null) q = Math.min(q, max);
+        var extra = {};
+        for (var k in entry) if (entry.hasOwnProperty(k) && k !== 'qty') extra[k] = entry[k];
+        ScCart.setItem(key, Math.max(0, q), Object.keys(extra).length ? extra : null);
+        syncTiles();
+        // Focus terug op dezelfde knop na het opnieuw opbouwen.
+        var sel = t.hasAttribute('data-x-step') ? '[data-x-step="' + t.getAttribute('data-x-step') + '"][data-key="' + key + '"]' : '.cart-close';
+        var again = panel.querySelector(sel);
+        if (again && !again.disabled) again.focus(); else { var c = panel.querySelector('.cart-close'); if (c) c.focus(); }
+      }
+      if (t.hasAttribute('data-pkg-step')) {
+        var p = ScPkg.read();
+        if (p) { ScPkg.set(p.id, p.guests + parseInt(t.getAttribute('data-pkg-step'), 10)); render(); }
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel && !panel.hidden) close();
+    });
+  }
+
+  function render() {
+    var p = ScPkg.read();
+    var html = '<div class="cart-head"><h2 id="cartTitle">Jouw <em>tafel</em></h2>' +
+      '<button type="button" class="cart-close" data-cart-close aria-label="Mandje sluiten">&times;</button></div>';
+    var total = 0;
+    if (p) {
+      var info = ScPkg.info(p.id);
+      var sum = info.price * p.guests;
+      total += sum;
+      html += '<div class="cart-pkg"><img src="' + info.photo + '" alt="" width="72" height="72">' +
+        '<div><div class="cart-pkg-name"><a href="' + info.url + '" style="text-decoration:none">' + info.name + '</a></div>' +
+        '<div class="cart-pkg-meta">Tafelpakket · ' + fmt(info.price) + ' p.p.</div>' +
+        '<div class="cart-pkg-row"><span class="cart-mini-guests">' +
+          '<button type="button" class="step-btn step-btn--sm" data-pkg-step="-1" aria-label="Eén gast minder"' + (p.guests <= ScPkg.MIN ? ' disabled' : '') + '>−</button>' +
+          '<output aria-live="polite">' + p.guests + '</output> gasten' +
+          '<button type="button" class="step-btn step-btn--sm" data-pkg-step="1" aria-label="Eén gast meer"' + (p.guests >= ScPkg.MAX ? ' disabled' : '') + '>+</button></span>' +
+          '<strong style="font-variant-numeric:tabular-nums">' + fmt(sum) + '</strong></div>' +
+        '<button type="button" class="cart-remove" data-pkg-remove>Verwijderen</button></div></div>';
+    }
+    var keys = extrasKeys();
+    if (keys.length && window.ScExtrasShop) {
+      var s = ScExtrasShop.summary();
+      total += s.subtotal;
+      var cart = ScCart.read();
+      html += '<div class="cart-sub">Extra\'s</div><div class="cart-lines">' +
+        s.lines.map(function (l) {
+          var item = ScExtrasShop.findItem(l.key);
+          var qty = (cart[l.key] || {}).qty || 0;
+          var max = item ? (item.stock != null ? item.stock : item.max) : null;
+          var atMax = max != null && qty >= max;
+          var name = item ? item.name : l.label;
+          return '<div class="cart-xline"><div class="cart-xline-top"><span>' + name + '</span><span>' + l.priceLabel + '</span></div>' +
+            '<div class="cart-xline-row"><span class="cart-mini-guests">' +
+              '<button type="button" class="step-btn step-btn--sm" data-x-step="-1" data-key="' + l.key + '" aria-label="Eén ' + name.toLowerCase() + ' minder">−</button>' +
+              '<output aria-live="polite">' + qty + '</output>' +
+              '<button type="button" class="step-btn step-btn--sm" data-x-step="1" data-key="' + l.key + '" aria-label="Eén ' + name.toLowerCase() + ' meer"' + (atMax ? ' disabled' : '') + '>+</button></span>' +
+              (max != null ? '<span class="cart-max">' + (atMax ? 'Alle ' + max + ' op voorraad gekozen' : 'max. ' + max + ' op voorraad') + '</span>' : '') +
+              '<button type="button" class="cart-remove" data-x-remove data-key="' + l.key + '">Verwijderen</button></div></div>';
+        }).join('') +
+        '</div><a class="link" href="extras.html" style="align-self:flex-start;font-size:14px">Meer extra\'s bekijken</a>';
+    } else if (keys.length) {
+      html += '<p class="cart-note">Je extra\'s worden geladen…</p>';
+    }
+    if (!p && !keys.length) {
+      html += '<p class="cart-empty">Je mandje is nog leeg. Kies eerst een tafelpakket en vul aan met extra\'s.</p>' +
+        '<div class="cart-actions"><a class="btn" href="index.html#pakketten">Kies je tafelpakket</a></div>';
+    } else {
+      var params = p ? '?collectie=' + p.id + '&personen=' + p.guests : '';
+      html += '<div class="cart-total"><span>Subtotaal</span><span>' + fmt(total) + '</span></div>' +
+        '<p class="cart-note">Incl. btw. Bezorgen of tafelstyling op locatie kies je bij het reserveren. Huurperiode 3 dagen, borg €150 apart.</p>' +
+        (p ? '' : '<p class="cart-note">Je hebt nog geen tafelpakket gekozen. Alleen losse extra\'s huren kan ook.</p>') +
+        '<div class="cart-actions"><a class="btn" href="reserveren.html' + params + '">Reservering aanvragen</a>' +
+        (p ? '' : '<a class="link" href="index.html#pakketten">Kies een tafelpakket</a>') + '</div>';
+    }
+    panel.innerHTML = html;
+  }
+
+  function open(from) {
+    if (!panel) build();
+    opener = from || document.activeElement;
+    render();
+    panel.hidden = false;
+    backdrop.hidden = false;
+    document.body.classList.add('cart-open');
+    var c = panel.querySelector('.cart-close');
+    if (c) c.focus();
+    if (extrasKeys().length && !window.ScExtrasShop) ensureCatalog().then(render, function () {});
+  }
+  function close() {
+    if (!panel) return;
+    panel.hidden = true;
+    backdrop.hidden = true;
+    document.body.classList.remove('cart-open');
+    if (opener && opener.focus) opener.focus();
+  }
+
+  document.addEventListener('sc-cart-change', function () {
+    updateBadges();
+    if (panel && !panel.hidden) render();
+  });
+  window.addEventListener('storage', updateBadges);
+  document.querySelectorAll('.header-cart').forEach(function (b) {
+    b.addEventListener('click', function () { open(b); });
+  });
+  updateBadges();
+
+  return { open: open, close: close, render: render, fmt: fmt };
+})();
+
+// ---------------------------------------------------------------------------
+// Pakketkeuze: tellers voor het aantal gasten ([data-guests]) en knoppen
+// "In mandje" ([data-pkg-add="mocha-sky"]), op de homepage en de
+// collectiepagina's. Bedragen met [data-pkg-total="id"] rekenen mee.
+// Snelle extra's: knoppen [data-quick-add="sleutel"] (één per gast als het
+// item perGuest is) voegen meteen toe aan het extra's-mandje.
+// ---------------------------------------------------------------------------
+(function () {
+  var fmt = ScCartPanel.fmt;
+  function sync() {
+    var g = ScPkg.guests(), p = ScPkg.read();
+    document.querySelectorAll('[data-guests] output').forEach(function (o) { o.textContent = g; });
+    document.querySelectorAll('[data-guests] [data-step="-1"]').forEach(function (b) { b.disabled = g <= ScPkg.MIN; });
+    document.querySelectorAll('[data-guests] [data-step="1"]').forEach(function (b) { b.disabled = g >= ScPkg.MAX; });
+    document.querySelectorAll('[data-guests-text]').forEach(function (el) { el.textContent = g; });
+    document.querySelectorAll('[data-pkg-total]').forEach(function (el) {
+      var info = ScPkg.info(el.getAttribute('data-pkg-total'));
+      if (info) el.textContent = fmt(info.price * g);
+    });
+    document.querySelectorAll('[data-pkg-add]').forEach(function (b) {
+      var id = b.getAttribute('data-pkg-add');
+      var picked = p && p.id === id;
+      b.classList.toggle('is-picked', !!picked);
+      var label = b.querySelector('[data-pkg-label]') || b;
+      var info = ScPkg.info(id);
+      label.textContent = picked ? 'In je mandje · ' + fmt(info.price * g) : (b.getAttribute('data-label') || 'In mandje') + (b.hasAttribute('data-with-total') ? ' · ' + fmt(info.price * g) : '');
+      b.setAttribute('aria-pressed', picked ? 'true' : 'false');
+    });
+    if (window.ScCart) {
+      var cart = ScCart.read();
+      document.querySelectorAll('[data-quick-add]').forEach(function (b) {
+        var e = cart[b.getAttribute('data-quick-add')];
+        b.classList.toggle('is-added', !!(e && e.qty));
+        b.textContent = e && e.qty ? 'In mandje (' + e.qty + ')' : 'Toevoegen';
+      });
+    }
+  }
+  document.querySelectorAll('[data-guests] [data-step]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      ScPkg.setGuests(ScPkg.guests() + parseInt(b.getAttribute('data-step'), 10));
+      sync();
+    });
+  });
+  document.querySelectorAll('[data-pkg-add]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.disabled) return;
+      ScPkg.set(b.getAttribute('data-pkg-add'), ScPkg.guests());
+      sync();
+      ScCartPanel.open(b);
+    });
+  });
+  document.querySelectorAll('[data-quick-add]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var key = b.getAttribute('data-quick-add');
+      var max = parseInt(b.getAttribute('data-max'), 10);
+      var per = b.hasAttribute('data-per-guest');
+      var cur = (ScCart.getItem(key) || {}).qty || 0;
+      var add = per ? ScPkg.guests() : 1;
+      var q = cur + add;
+      if (!isNaN(max)) q = Math.min(q, max);
+      ScCart.setItem(key, q);
+      sync();
+      ScCartPanel.open(b);
+    });
+  });
+  document.addEventListener('sc-cart-change', sync);
+  sync();
+})();
+
+// Slideshow in de hoofdfoto ([data-slides] met links naar de grote foto's):
+// pijltjes en bolletjes, net als de productfoto's op de extra's-pagina.
+// Klik op de foto zelf opent hem groot (ScLightbox, via data-lightbox).
+(function () {
+  var ICON = { prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>', next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>' };
+  document.querySelectorAll('[data-slides]').forEach(function (box) {
+    var slides = box.querySelectorAll(':scope > a');
+    if (slides.length < 2) return;
+    var i = 0;
+    var dots = document.createElement('span');
+    dots.className = 'slide-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    dots.innerHTML = Array.prototype.map.call(slides, function () { return '<i></i>'; }).join('');
+    box.appendChild(dots);
+    function btn(dir) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'slide-nav slide-nav--' + dir;
+      b.setAttribute('aria-label', dir === 'prev' ? 'Vorige foto' : 'Volgende foto');
+      b.innerHTML = ICON[dir];
+      b.addEventListener('click', function () { show(i + (dir === 'prev' ? -1 : 1)); });
+      box.appendChild(b);
+      return b;
+    }
+    var prev = btn('prev'), next = btn('next');
+    function show(n) {
+      i = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach(function (a, k) {
+        a.classList.toggle('is-on', k === i);
+        if (k === i) { var im = a.querySelector('img'); if (im) im.loading = 'eager'; }
+      });
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+      dots.querySelectorAll('i').forEach(function (d, k) { d.classList.toggle('is-on', k === i); });
+    }
+    var tx = null;
+    box.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (tx === null) return;
+      var dx = e.changedTouches[0].clientX - tx; tx = null;
+      if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+    });
+    show(0);
+  });
+})();
+
+// Recente Instagram-posts in de vier fotolijstjes op de homepage.
+// Werkt alleen als data-ig-feed een Behold-JSON-feed bevat; lukt het
+// ophalen niet, dan blijven de vaste foto's gewoon staan.
+(function () {
+  var box = document.querySelector('[data-ig-feed]');
+  var url = box && box.getAttribute('data-ig-feed');
+  if (!url || !window.fetch) return;
+  fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (feed) {
+    var posts = feed && feed.posts ? feed.posts.slice(0, 4) : [];
+    if (posts.length < 4) return;
+    var imgs = box.querySelectorAll('img');
+    posts.forEach(function (p, k) {
+      var size = p.sizes && (p.sizes.medium || p.sizes.small);
+      var src = (size && size.mediaUrl) || p.thumbnailUrl || p.mediaUrl;
+      var img = imgs[k];
+      if (!src || !img || !p.permalink) return;
+      var a = document.createElement('a');
+      a.href = p.permalink;
+      a.rel = 'noopener';
+      a.setAttribute('aria-label', 'Bekijk dit bericht op Instagram');
+      var n = img.cloneNode();
+      n.src = src;
+      n.removeAttribute('srcset');
+      n.alt = p.altText || p.prunedCaption || '';
+      a.appendChild(n);
+      var old = img.closest('a') || img;
+      old.parentNode.replaceChild(a, old);
+    });
+    box.removeAttribute('aria-hidden');
+  }).catch(function () {});
 })();

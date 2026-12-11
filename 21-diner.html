@@ -21,8 +21,9 @@
 <link rel="icon" href="images/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=19">
+<link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=36">
 <style>
 /* Blok "Ook vastleggen?": fotografie door Celeste's Visuals. */
 .occ-photo { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
@@ -182,19 +183,32 @@
       <img class="logo-img logo-img--onlight" src="images/logo-480.webp" srcset="images/logo-240.webp 240w, images/logo-480.webp 480w, images/logo.webp 911w" sizes="168px" alt="Studio Convivio" width="911" height="369">
       <small>Tafelstyling &amp; verhuur</small>
     </a>
-    <a class="header-cta" href="reserveren.html">Reserveren</a>
-    <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdnavigatie">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header-actions">
+      <button type="button" class="header-cart" aria-label="Mandje openen" aria-controls="mandje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.5 11h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="cart-label">Mandje</span><span class="cart-count" data-cart-count>0</span></button>
+      <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdnavigatie">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
   <nav class="site-nav" id="hoofdnavigatie" aria-label="Hoofdnavigatie">
     <ul>
       <li class="nav-group">
-        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-collecties">Collecties</button>
-        <ul class="nav-sub" id="nav-collecties">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-pakketten">Tafelpakketten</button>
+        <ul class="nav-sub" id="nav-pakketten">
           <li><a href="moss-and-mist.html">Moss &amp; Mist</a></li>
           <li><a href="mocha-sky.html">Mocha Sky</a></li>
           <li><a href="winter-glow.html">Winter Glow</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-extras">Extra's</button>
+        <ul class="nav-sub" id="nav-extras">
+          <li><a href="extras.html#servies">Servies</a></li>
+          <li><a href="extras.html#bestek">Bestek</a></li>
+          <li><a href="extras.html#glaswerk">Glaswerk</a></li>
+          <li><a href="extras.html#tafellinnen">Tafellinnen</a></li>
+          <li><a href="extras.html#decoratie">Decoratie &amp; licht</a></li>
+          <li class="nav-sub-all"><a href="extras.html">Alle extra's en losse verhuur</a></li>
         </ul>
       </li>
       <li class="nav-group is-current">
@@ -209,9 +223,8 @@
         </ul>
       </li>
       <li><a href="hoe-werkt-het.html">Hoe werkt het?</a></li>
-      <li><a href="extras.html">Extra's<span class="nav-mid"> en losse verhuur</span></a></li>
-      <li><a href="wie-ben-ik.html">Wie ben ik?</a></li>
-      <li><a href="faq.html"><span class="nav-long">Veelgestelde </span>vragen</a></li>
+      <li><a href="cadeaubon.html">Cadeaubon</a></li>
+      <li><a href="wie-ben-ik.html">Over mij</a></li>
       <li><a href="contact.html">Contact</a></li>
       <li class="nav-item-reserve"><a href="reserveren.html">Reserveren</a></li>
     </ul>
@@ -221,8 +234,8 @@
 <main id="inhoud">
 
   <section class="hero">
-    <div class="hero-media photo-tone photo-tone--mocha">
-      <img src="images/img-4d5a5b89.webp" alt="Gedekte tafel voor een 21-diner met glaswerk, servetten en tafellampen" width="800" height="533" decoding="async" fetchpriority="high">
+    <div class="hero-media">
+      <img src="images/21-diner-discobal-1200.webp" srcset="images/21-diner-discobal-480.webp 480w, images/21-diner-discobal-800.webp 800w, images/21-diner-discobal-1200.webp 1200w" sizes="(min-width: 900px) 52vw, 100vw" alt="Feestelijk gedekte tafel met discobolletjes en waxinelichtjes voor een 21-diner" width="1200" height="1593" decoding="async" fetchpriority="high">
     </div>
     <div class="hero-copy">
       <p class="eyebrow">Gelegenheid</p>
@@ -246,6 +259,27 @@
     </div>
   </section>
 
+  <section class="section" aria-labelledby="occPhotoTitle">
+    <div class="wrap occ-photo" style="max-width:980px;">
+      <div>
+        <figure class="occ-photo-media">
+          <img src="images/partners/celeste/celeste-21-diner-tafel-800.webp" srcset="images/partners/celeste/celeste-21-diner-tafel-480.webp 480w, images/partners/celeste/celeste-21-diner-tafel-800.webp 800w, images/partners/celeste/celeste-21-diner-tafel-1200.webp 1200w" sizes="(min-width: 760px) 380px, 92vw" width="1600" height="2400" alt="Lange gedekte tafel voor een 21-diner onder een overkapping, met roze servetten, rieten onderborden, lampionnen en lichtgevende cijfers 21 in de tuin" loading="lazy" decoding="async">
+        </figure>
+        <p class="occ-photo-credit">Foto: Celeste's Visuals</p>
+      </div>
+      <div>
+        <div class="kicker"><span>Fotografie</span></div>
+        <h2 id="occPhotoTitle">Ook vastleggen?</h2>
+        <p>De toost, de speeches, de lange tafel vol vrienden: laat het vastleggen, zodat jij er gewoon bij kunt zijn. Boek bij je tafel een fotograaf erbij. Celeste's Visuals fotografeert op locatie: 2 uur voor €225, elk extra uur €95, plus reiskosten.</p>
+        <p>Je vraagt het aan bij je reservering. Celeste bevestigt zelf of ze beschikbaar is en rekent rechtstreeks met je af.</p>
+        <div class="hero-actions">
+          <a class="btn" href="reserveren.html?gelegenheid=21-diner&amp;fotografie=ja">Reserveer je tafel met fotografie</a>
+          <a class="link" href="samenwerking-celeste.html">Meer over Celeste's Visuals</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--paper-alt">
     <div class="wrap">
       <div class="section-head">
@@ -256,7 +290,7 @@
       <div class="mini-collections">
         <div class="mini-collection">
           <div class="mini-collection-photo photo-tone photo-tone--mocha">
-            <img src="images/img-beee9a1e-800.webp" srcset="images/img-beee9a1e-480.webp 480w, images/img-beee9a1e-800.webp 800w, images/img-beee9a1e.webp 900w" sizes="(min-width: 900px) 502px, 90vw" alt="Mocha Sky: gedekte tafel in warme aardetinten" width="900" height="1600" decoding="async" loading="lazy">
+            <img src="images/hero-lange-tafel-beige-800.webp" srcset="images/hero-lange-tafel-beige-480.webp 480w, images/hero-lange-tafel-beige-800.webp 800w, images/hero-lange-tafel-beige.webp 1204w" sizes="(min-width: 900px) 502px, 90vw" alt="Lange gedekte tafel in de Mocha Sky-collectie met een beige tafelkleed met ruches, lichtblauwe placemats en tafellampen" width="1204" height="1599" decoding="async" loading="lazy">
           </div>
           <h3>Mocha Sky</h3>
           <p class="text-muted">Warm, avondlijk en kaarslichtachtig. Past bij een diner dat doorloopt tot laat.</p>
@@ -280,31 +314,11 @@
     <div class="trust-strip-inner">
       <div class="trust-item"><strong>3 dagen huurperiode</strong><span>Ruim voor opbouwen en opruimen.</span></div>
       <div class="trust-item"><strong>Borg €150</strong><span>Volledig terug na retour in goede staat.</span></div>
-      <div class="trust-item"><strong>Ophalen of bezorgd</strong><span>Zelf ophalen in Wageningen, of wij brengen het.</span></div>
+      <div class="trust-item"><strong>Ophalen of bezorgd</strong><span>Zelf ophalen in Wageningen, of wij brengen en halen het op.</span></div>
       <div class="trust-item"><strong>Tot 30 personen</strong><span>Precies de maat van een 21-diner.</span></div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="occPhotoTitle">
-    <div class="wrap occ-photo" style="max-width:980px;">
-      <div>
-        <figure class="occ-photo-media">
-          <img src="images/partners/celeste/celeste-glazen-detail-800.webp" srcset="images/partners/celeste/celeste-glazen-detail-480.webp 480w, images/partners/celeste/celeste-glazen-detail-800.webp 800w, images/partners/celeste/celeste-glazen-detail.webp 1000w" sizes="(min-width: 760px) 380px, 92vw" width="1000" height="1500" alt="Wijnglazen met roze en groene strikjes om de voet op een gedekte tafel voor een 21-diner" loading="lazy" decoding="async">
-        </figure>
-        <p class="occ-photo-credit">Foto: Celeste's Visuals</p>
-      </div>
-      <div>
-        <div class="kicker"><span>Fotografie</span></div>
-        <h2 id="occPhotoTitle">Ook vastleggen?</h2>
-        <p>De toost, de speeches, de lange tafel vol vrienden: laat het vastleggen, zodat jij er gewoon bij kunt zijn. Boek bij je tafel een fotograaf erbij. Celeste's Visuals fotografeert op locatie: 2 uur voor €225, elk extra uur €95, plus reiskosten.</p>
-        <p>Je vraagt het aan bij je reservering. Celeste bevestigt zelf of ze beschikbaar is en rekent rechtstreeks met je af.</p>
-        <div class="hero-actions">
-          <a class="btn" href="reserveren.html?gelegenheid=21-diner&amp;fotografie=ja">Reserveer je tafel met fotografie</a>
-          <a class="link" href="samenwerking-celeste.html">Meer over Celeste's Visuals</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="section">
     <div class="wrap" style="max-width:760px;">
@@ -354,6 +368,7 @@
         <li><a href="hoe-werkt-het.html">Hoe werkt het?</a></li>
         <li><a href="reserveren.html">Reserveren</a></li>
         <li><a href="extras.html">Extra's en losse verhuur</a></li>
+        <li><a href="cadeaubon.html">Cadeaubon</a></li>
         <li><a href="samenwerking-celeste.html">Fotografie</a></li>
         <li><a href="bezorggebied.html">Bezorggebied</a></li>
         <li><a href="wie-ben-ik.html">Wie ben ik?</a></li>
@@ -391,7 +406,7 @@
     </ul>
   </div>
 </footer>
-<script src="js/site.js?v=14"></script>
+<script src="js/site.js?v=19"></script>
 
 </body>
 </html>

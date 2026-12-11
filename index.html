@@ -22,9 +22,10 @@
 <link rel="icon" href="images/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=23">
-<link rel="preload" as="image" fetchpriority="high" media="(min-width: 900px)" href="images/hero-lange-tafel-beige.webp" imagesrcset="images/hero-lange-tafel-beige-480.webp 480w, images/hero-lange-tafel-beige-800.webp 800w, images/hero-lange-tafel-beige.webp 1204w" imagesizes="52vw">
+<link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=36">
+<link rel="preload" as="image" fetchpriority="high" media="(min-width: 900px)" href="images/hero-lange-tafel-beige.webp" imagesrcset="images/hero-lange-tafel-beige-480.webp 480w, images/hero-lange-tafel-beige-800.webp 800w, images/hero-lange-tafel-beige.webp 1204w" imagesizes="100vw">
 <link rel="preload" as="image" fetchpriority="high" media="(max-width: 899px)" href="images/hero-lange-tafel-beige-mobiel.webp" imagesrcset="images/hero-lange-tafel-beige-mobiel-480.webp 480w, images/hero-lange-tafel-beige-mobiel-800.webp 800w, images/hero-lange-tafel-beige-mobiel.webp 1204w" imagesizes="100vw">
 
 <script type="application/ld+json">
@@ -87,7 +88,7 @@
     {
       "@type": "Offer",
       "name": "Winter Glow tafelpakket",
-      "description": "De kerstcollectie, te boeken voor een diner van 1 november tot en met 31 januari.",
+      "description": "De kerstcollectie: dennengroen met lichtjes en zilver.",
       "url": "https://www.studio-convivio.nl/winter-glow",
       "price": "17.75",
       "priceCurrency": "EUR",
@@ -116,7 +117,7 @@
       "name": "Welke pakketten zijn er en wat kosten ze?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Er zijn drie complete tafelpakketten, één voor elke collectie. Moss & Mist kost €16,75 per persoon, Mocha Sky en Winter Glow €17,75 per persoon, alle inclusief btw. Alle drie bevatten dinerborden, voorgerechtborden, dessertcoupes, bestek, voorgerechtbestek, waterglazen, wijnglazen, katoenen servetten en tafelkleden van 250 × 160 cm. Bij Mocha Sky horen daar ook placemats, tafellampen, discoballen en zijdebloemen bij; verse bloemen kunnen in overleg, tegen een meerprijs. Winter Glow is de kerstcollectie, te boeken van 1 november tot en met 31 januari: zonder placemats, maar met een lichtgevende dennenslinger met cadeautjes en dennenappels, servetringen, strikjes om de wijnglazen en strikken aan het tafelkleed. Champagneglazen, tafellampen en zijdebloemen huur je los bij als extra."
+        "text": "Er zijn drie complete tafelpakketten, één voor elke collectie. Moss & Mist kost €16,75 per persoon, Mocha Sky en Winter Glow €17,75 per persoon, alle inclusief btw. Alle drie bevatten dinerborden, voorgerechtborden, dessertcoupes, bestek, voorgerechtbestek, waterglazen, wijnglazen, katoenen servetten en tafelkleden van 250 × 160 cm. Bij Mocha Sky horen daar ook placemats, tafellampen, discoballen en zijdebloemen bij; verse bloemen kunnen in overleg, tegen een meerprijs. Winter Glow is de kerstcollectie: zonder placemats, maar met een lichtgevende dennenslinger met cadeautjes en dennenappels, servetringen, strikjes om de wijnglazen en strikken aan het tafelkleed. Champagneglazen, tafellampen en zijdebloemen huur je los bij als extra."
       }
     },
     {
@@ -177,19 +178,32 @@
       <img class="logo-img logo-img--onlight" src="images/logo-480.webp" srcset="images/logo-240.webp 240w, images/logo-480.webp 480w, images/logo.webp 911w" sizes="168px" alt="Studio Convivio" width="911" height="369">
       <small>Tafelstyling &amp; verhuur</small>
     </a>
-    <a class="header-cta" href="reserveren.html">Reserveren</a>
-    <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdnavigatie">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header-actions">
+      <button type="button" class="header-cart" aria-label="Mandje openen" aria-controls="mandje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.5 11h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="cart-label">Mandje</span><span class="cart-count" data-cart-count>0</span></button>
+      <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdnavigatie">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
   <nav class="site-nav" id="hoofdnavigatie" aria-label="Hoofdnavigatie">
     <ul>
       <li class="nav-group">
-        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-collecties">Collecties</button>
-        <ul class="nav-sub" id="nav-collecties">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-pakketten">Tafelpakketten</button>
+        <ul class="nav-sub" id="nav-pakketten">
           <li><a href="moss-and-mist.html">Moss &amp; Mist</a></li>
           <li><a href="mocha-sky.html">Mocha Sky</a></li>
           <li><a href="winter-glow.html">Winter Glow</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-extras">Extra's</button>
+        <ul class="nav-sub" id="nav-extras">
+          <li><a href="extras.html#servies">Servies</a></li>
+          <li><a href="extras.html#bestek">Bestek</a></li>
+          <li><a href="extras.html#glaswerk">Glaswerk</a></li>
+          <li><a href="extras.html#tafellinnen">Tafellinnen</a></li>
+          <li><a href="extras.html#decoratie">Decoratie &amp; licht</a></li>
+          <li class="nav-sub-all"><a href="extras.html">Alle extra's en losse verhuur</a></li>
         </ul>
       </li>
       <li class="nav-group">
@@ -204,9 +218,8 @@
         </ul>
       </li>
       <li><a href="hoe-werkt-het.html">Hoe werkt het?</a></li>
-      <li><a href="extras.html">Extra's<span class="nav-mid"> en losse verhuur</span></a></li>
-      <li><a href="wie-ben-ik.html">Wie ben ik?</a></li>
-      <li><a href="faq.html"><span class="nav-long">Veelgestelde </span>vragen</a></li>
+      <li><a href="cadeaubon.html">Cadeaubon</a></li>
+      <li><a href="wie-ben-ik.html">Over mij</a></li>
       <li><a href="contact.html">Contact</a></li>
       <li class="nav-item-reserve"><a href="reserveren.html">Reserveren</a></li>
     </ul>
@@ -215,105 +228,94 @@
 
 <main id="inhoud">
 
-  <!-- SECTIE: Hero -->
-  <section class="hero hero--overlay">
-    <div class="hero-media photo-tone photo-tone--moss">
-      <!-- Op mobiel ligt de tekst over de foto: daar een uitsnede zonder
-           de ramen bovenin, zodat de tafel zelf in beeld blijft. -->
+  <!-- SECTIE: Hero. Foto over de volle breedte met de boodschap in een
+       stippelkader (huisstijl 2027). -->
+  <section class="home-hero">
+    <div class="home-hero-media">
       <picture>
-        <source media="(max-width: 899px)"
+        <source media="(max-width: 640px)"
                 srcset="images/hero-lange-tafel-beige-mobiel-480.webp 480w, images/hero-lange-tafel-beige-mobiel-800.webp 800w, images/hero-lange-tafel-beige-mobiel.webp 1204w"
                 sizes="100vw" width="1204" height="1129">
         <img src="images/hero-lange-tafel-beige.webp"
-             srcset="images/hero-lange-tafel-beige-480.webp 480w, images/hero-lange-tafel-beige-800.webp 800w, images/hero-lange-tafel-beige.webp 1204w"
-             sizes="52vw"
-             width="1204" height="1599"
-             fetchpriority="high" decoding="async"
+             srcset="images/hero-lange-tafel-beige-800.webp 800w, images/hero-lange-tafel-beige.webp 1204w"
+             sizes="100vw" width="1204" height="1599" fetchpriority="high" decoding="async"
              alt="Lange gedekte tafel van Studio Convivio met een beige tafelkleed met ruches, lichtblauwe placemats, tafellampen en hoge boeketten">
       </picture>
     </div>
-    <div class="hero-copy">
-      <h1>Stijlvolle tafel&shy;aankleding voor <em>bijzondere</em> momenten</h1>
-      <p class="lede">Servies, glaswerk, linnen en decoratie, verhuurd en gestyled voor intieme bijeenkomsten tot 30 personen.</p>
-      <div class="hero-actions">
-        <a class="btn" href="reserveren.html">Reserveer jouw tafel</a>
-        <a class="link" href="hoe-werkt-het.html">Bekijk hoe het werkt</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTIE: Collecties. Drie kaarten in de kleur van de collectie; op
-       mobiel veeg je ertussen, op desktop staan ze naast elkaar. -->
-  <section class="section">
     <div class="wrap">
-      <div class="section-head">
-        <div class="kicker"><span>Kies je sfeer</span></div>
-        <h2>Drie collecties</h2>
-        <p>Elk een compleet pakket: servies, bestek, glaswerk, katoenen servetten en tafelkleden. Winter Glow is onze kerstcollectie, te boeken van november t/m januari.</p>
-      </div>
-      <div class="collection-cards">
-        <a class="collection-card collection-card--winter" href="winter-glow.html">
-          <span class="collection-card-photo">
-            <img src="images/kerst-couvert-800.webp"
-                 srcset="images/kerst-couvert-480.webp 480w, images/kerst-couvert-800.webp 800w, images/kerst-couvert-1200.webp 1200w"
-                 sizes="(min-width: 1180px) 360px, (min-width: 768px) 30vw, 82vw"
-                 width="800" height="533" loading="lazy" decoding="async"
-                 alt="Couvert in de Winter Glow-collectie met dessertcoupe, servet met zilveren ster en dennenslinger met lichtjes">
-          </span>
-          <span class="collection-card-body">
-            <span class="collection-card-name">Winter Glow</span>
-            <span class="collection-card-mood">Kerst: dennengroen met lichtjes, nov t/m jan</span>
-            <span class="collection-card-foot">
-              <span class="collection-card-price">€17,75 <small>p.p. incl. btw</small></span>
-              <span class="collection-card-more">Bekijk collectie</span>
-            </span>
-          </span>
-        </a>
-        <a class="collection-card collection-card--moss" href="moss-and-mist.html">
-          <span class="collection-card-photo photo-tone photo-tone--moss">
-            <img src="images/img-4ea5cd48-800.webp"
-                 srcset="images/img-4ea5cd48-480.webp 480w, images/img-4ea5cd48-800.webp 800w, images/img-4ea5cd48-1200.webp 1200w, images/img-4ea5cd48.webp 1600w"
-                 sizes="(min-width: 1180px) 540px, (min-width: 768px) 45vw, 82vw"
-                 width="1600" height="1066" loading="lazy" decoding="async" style="object-position:58% 50%"
-                 alt="Ovale tafel gedekt met de Moss &amp; Mist-collectie: linnen tafelkleed met groene volant, gedraaide kaarsen en witte bloemen">
-          </span>
-          <span class="collection-card-body">
-            <span class="collection-card-name">Moss &amp; Mist</span>
-            <span class="collection-card-mood">Zachte groentinten, natuurlijke materialen</span>
-            <span class="collection-card-foot">
-              <span class="collection-card-price">€16,75 <small>p.p. incl. btw</small></span>
-              <span class="collection-card-more">Bekijk collectie</span>
-            </span>
-          </span>
-        </a>
-        <a class="collection-card collection-card--mocha" href="mocha-sky.html">
-          <span class="collection-card-photo photo-tone photo-tone--mocha">
-            <img src="images/hero-lange-tafel-beige-800.webp"
-                 srcset="images/hero-lange-tafel-beige-480.webp 480w, images/hero-lange-tafel-beige-800.webp 800w, images/hero-lange-tafel-beige.webp 1204w"
-                 sizes="(min-width: 1180px) 540px, (min-width: 768px) 45vw, 82vw"
-                 width="1204" height="1599" loading="lazy" decoding="async" style="object-position:50% 62%"
-                 alt="Lange gedekte tafel in de Mocha Sky-collectie met een beige tafelkleed met ruches, lichtblauwe placemats en tafellampen">
-          </span>
-          <span class="collection-card-body">
-            <span class="collection-card-name">Mocha Sky</span>
-            <span class="collection-card-mood">Warme aardetinten, luxe, met placemats</span>
-            <span class="collection-card-foot">
-              <span class="collection-card-price">€17,75 <small>p.p. incl. btw</small></span>
-              <span class="collection-card-more">Bekijk collectie</span>
-            </span>
-          </span>
-        </a>
+      <div class="home-hero-card dotframe">
+        <div class="kicker"><span>Studio Convivio · Wageningen</span></div>
+        <h1>Een gedekte tafel, <em>klaar</em> voor jouw gasten</h1>
+        <p class="lede">Kies een compleet tafelpakket per persoon, of <a class="lede-link" href="extras.html">stel zelf je tafel samen</a> met losse servies, glazen en decoratie. Ik bezorg alles, of je haalt het op in Wageningen. De afwas doe ik.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#pakketten">Kies je tafelpakket</a>
+          <a class="btn btn-outline" href="hoe-werkt-het.html">Hoe werkt het?</a>
+          <span class="script">tot 30 gasten</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTIE: Vertrouwensstrook. De harde afspraken stonden tot nu toe pas
-       onderaan de collectiepagina's in kleine grijze tekst. -->
+  <!-- SECTIE: Tafelpakketten. Eén teller voor het aantal gasten; elke kaart
+       rekent mee en zet het pakket met "In mandje" in het mandje. -->
+  <section class="section" id="pakketten">
+    <div class="wrap">
+      <div class="pk-head">
+        <div class="section-head">
+          <div class="kicker"><span>Tafelpakketten</span></div>
+          <h2>Kies je <em>tafel</em></h2>
+          <p>Elk pakket is compleet: servies, bestek, glaswerk, katoenen servetten en tafelkleden. Prijzen per persoon, incl. btw, voor 3 dagen.</p>
+        </div>
+        <div class="guests" data-guests role="group" aria-label="Aantal gasten">
+          <span class="guests-label">Aantal gasten</span>
+          <button type="button" class="step-btn" data-step="-1" aria-label="Eén gast minder">−</button>
+          <output aria-live="polite">8</output>
+          <button type="button" class="step-btn" data-step="1" aria-label="Eén gast meer">+</button>
+        </div>
+      </div>
+      <div class="pk-grid">
+        <article class="pk-card">
+          <div class="pk-card-media pat-strepen">
+            <img src="images/moss-and-mist-pakket-poster-800.webp?v=1" srcset="images/moss-and-mist-pakket-poster-480.webp?v=1 480w, images/moss-and-mist-pakket-poster-800.webp?v=1 800w, images/moss-and-mist-pakket-poster-1200.webp?v=1 1200w" sizes="(min-width: 1180px) 350px, (min-width: 700px) 45vw, 90vw" width="1600" height="2000" loading="lazy" decoding="async" class="pk-poster" alt="Overzicht van het Moss &amp; Mist-pakket: tafelkleed met groene ruches, kanten tafelkleed, borden, bestek, glazen, dessertcoupe, cilindervazen en zijdebloemen">
+          </div>
+          <div class="pk-card-body">
+            <h3><a href="moss-and-mist.html">Moss &amp; Mist</a></h3>
+            <p>Zachte groentinten en natuurlijke materialen.</p>
+            <div class="pk-card-price"><strong>€16,75 <small>p.p.</small></strong><span><span data-guests-text>8</span> gasten: <span data-pkg-total="moss-mist">€134,00</span></span></div>
+            <button type="button" class="pk-add" data-pkg-add="moss-mist">In mandje</button>
+          </div>
+        </article>
+        <article class="pk-card">
+          <div class="pk-card-media pat-stippen-mocha">
+            <img src="images/mocha-sky-pakket-poster-800.webp?v=2" srcset="images/mocha-sky-pakket-poster-480.webp?v=2 480w, images/mocha-sky-pakket-poster-800.webp?v=2 800w, images/mocha-sky-pakket-poster-1200.webp?v=2 1200w" sizes="(min-width: 1180px) 350px, (min-width: 700px) 45vw, 90vw" width="1600" height="2000" loading="lazy" decoding="async" class="pk-poster" alt="Overzicht van het Mocha Sky-pakket: placemat, borden, bestek, glazen, dessertcoupe, tafellamp, discoballen, zijdebloemen, tafelkleed en servetten">
+          </div>
+          <div class="pk-card-body">
+            <h3><a href="mocha-sky.html">Mocha Sky</a></h3>
+            <p>Warme aardetinten, met placemats, tafellampen en zijdebloemen.</p>
+            <div class="pk-card-price"><strong>€17,75 <small>p.p.</small></strong><span><span data-guests-text>8</span> gasten: <span data-pkg-total="mocha-sky">€142,00</span></span></div>
+            <button type="button" class="pk-add" data-pkg-add="mocha-sky">In mandje</button>
+          </div>
+        </article>
+        <article class="pk-card">
+          <div class="pk-card-media pat-ruit-winter">
+            <img src="images/winter-glow-pakket-poster-800.webp?v=4" srcset="images/winter-glow-pakket-poster-480.webp?v=4 480w, images/winter-glow-pakket-poster-800.webp?v=4 800w, images/winter-glow-pakket-poster-1200.webp?v=4 1200w" sizes="(min-width: 1180px) 350px, (min-width: 700px) 45vw, 90vw" width="1600" height="2000" loading="lazy" decoding="async" class="pk-poster" alt="Overzicht van het Winter Glow-pakket: dennenslinger, borden, bestek, glazen met strikje, dessertcoupe, tafelkleed, servetten en cilindervazen">
+          </div>
+          <div class="pk-card-body">
+            <h3><a href="winter-glow.html">Winter Glow</a></h3>
+            <p>Kersttafel met dennenslinger en lichtjes, servetringen en strikjes.</p>
+            <div class="pk-card-price"><strong>€17,75 <small>p.p.</small></strong><span><span data-guests-text>8</span> gasten: <span data-pkg-total="winter-glow">€142,00</span></span></div>
+            <button type="button" class="pk-add" data-pkg-add="winter-glow">In mandje</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTIE: Vertrouwensstrook -->
   <section class="trust-strip" aria-label="Wat je van ons kunt verwachten">
     <div class="trust-strip-inner">
       <div class="trust-item">
         <strong>3 dagen huurperiode</strong>
-        <span>Langer huren kan, voor €35 per extra dag.</span>
       </div>
       <div class="trust-item">
         <strong>Borg €150</strong>
@@ -321,72 +323,104 @@
       </div>
       <div class="trust-item">
         <strong>Ophalen of bezorgd</strong>
-        <span>Zelf ophalen in Wageningen, of wij brengen het.</span>
+        <span>Zelf ophalen in Wageningen, of wij brengen en halen het op.</span>
       </div>
       <div class="trust-item">
-        <strong>Tot 30 personen</strong>
+        <strong>Was en afwas inbegrepen</strong>
       </div>
     </div>
   </section>
 
-  <!-- SECTIE: Gelegenheden -->
-  <section class="section section--paper-alt" id="gelegenheden">
+  <!-- SECTIE: Styling op locatie en extra's: twee compacte kaarten, foto
+       links en tekst rechts (rustiger dan tekst over een grote foto). -->
+  <section class="section" style="padding-bottom:56px">
+    <div class="wrap svc-duo">
+      <a class="svc-card" href="hoe-werkt-het.html">
+        <img src="images/hero-lange-tafel-beige-480.webp" width="480" height="637" loading="lazy" decoding="async" alt="Lange gedekte tafel met een beige tafelkleed met ruches, lichtblauwe placemats en tafellampen">
+        <span class="svc-body">
+          <span class="kicker"><span>Tafelstyling op locatie</span></span>
+          <span class="svc-title">Ik dek de tafel <em>voor</em> je</span>
+          <span class="svc-text">€59 + €0,25 per km, inclusief bezorgen en ophalen.</span>
+          <span class="svc-link">Hoe werkt dit? <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+      <a class="svc-card" href="extras.html">
+        <img src="images/img-cfa2e677-480.webp" width="480" height="853" loading="lazy" decoding="async" alt="Kleine glazen vaasjes met bloemen" style="object-position:50% 60%">
+        <span class="svc-body">
+          <span class="kicker"><span>Extra's &amp; losse verhuur</span></span>
+          <span class="svc-title">Maak de tafel <em>helemaal</em> van jou</span>
+          <span class="svc-text">Servies, glaswerk, linnen, licht en decoratie, per stuk te huren.</span>
+          <span class="svc-link">Bekijk alle extra's <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- SECTIE: Gelegenheden op het streeppatroon -->
+  <section class="occ-carousel-band" id="gelegenheden" aria-roledescription="carrousel" aria-label="Gelegenheden">
     <div class="wrap">
-      <div class="section-head">
-        <div class="kicker"><span>Voor elk bijzonder moment</span></div>
-        <h2>Welk moment vier je?</h2>
+      <div class="occ-carousel-head">
+        <h2>Voor elke <em>gelegenheid</em></h2>
+        <div class="occ-carousel-arrows">
+          <button type="button" class="occ-carousel-arrow" data-occ-dir="-1" aria-label="Vorige gelegenheden"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="occ-carousel-arrow" data-occ-dir="1" aria-label="Volgende gelegenheden"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
       </div>
-      <!-- Vier kaarten met foto, tekst onder de foto. De kerstkaart is
-           seizoensgebonden: na de feestdagen vervangen door een kaart voor de
-           intieme bruiloft. De pagina kerst-en-feestdagen.html mag blijven
-           staan. Geen regel "Ook voor ..." meer onder de kaarten (Tom,
-           28-11-2026); huwelijksjubileum en intieme bruiloft staan in het
-           menu en de footer. -->
-      <div class="occasion-grid">
-        <a class="occasion-card" href="kerst-en-feestdagen.html">
-          <div class="occasion-photo">
-            <img src="images/kerst-wijnglas-strik-800.webp" srcset="images/kerst-wijnglas-strik-480.webp 480w, images/kerst-wijnglas-strik-800.webp 800w, images/kerst-wijnglas-strik-1200.webp 1200w" sizes="(min-width: 900px) 250px, 45vw" width="800" height="533" loading="lazy" decoding="async"
-                 alt="Wijnglas met strik naast een dennenslinger op een kersttafel">
-            <span class="season-tag">December</span>
-          </div>
-          <h3>Kerst &amp; oud en nieuw</h3>
-          <p>Eén complete tafel voor de feestdagen.</p>
-        </a>
-        <a class="occasion-card" href="21-diner.html">
-          <div class="occasion-photo">
-            <img src="images/21-diner-discobal-800.webp" srcset="images/21-diner-discobal-480.webp 480w, images/21-diner-discobal-800.webp 800w, images/21-diner-discobal-1200.webp 1200w" sizes="(min-width: 900px) 250px, 45vw" width="800" height="1062" loading="lazy" decoding="async"
-                 alt="Feestelijk gedekte tafel met discobolletjes en waxinelichtjes voor een 21-diner">
-          </div>
-          <h3>21-diner</h3>
-          <p>Een tafel die net zo bijzonder is als jij.</p>
-        </a>
-        <a class="occasion-card" href="verjaardagsjubileum.html">
-          <div class="occasion-photo">
-            <img src="images/verjaardag-kaarslicht-800.webp" srcset="images/verjaardag-kaarslicht-480.webp 480w, images/verjaardag-kaarslicht-800.webp 800w, images/verjaardag-kaarslicht-1200.webp 1200w" sizes="(min-width: 900px) 250px, 45vw" width="800" height="533" loading="lazy" decoding="async"
-                 alt="Gedekte tafel bij kaarslicht voor een verjaardagsjubileum">
-          </div>
-          <h3>Verjaardags&shy;jubileum</h3>
-          <p>Een rond jaar verdient een mooie tafel.</p>
-        </a>
-        <a class="occasion-card" href="babyshower.html">
-          <div class="occasion-photo">
-            <img src="images/babyshower-zwaan-800.webp" srcset="images/babyshower-zwaan-480.webp 480w, images/babyshower-zwaan-800.webp 800w, images/babyshower-zwaan-1200.webp 1200w" sizes="(min-width: 900px) 250px, 45vw" width="800" height="533" loading="lazy" decoding="async"
-                 alt="Gedekte tafel met een zwaan als naamkaartje voor een babyshower">
-          </div>
-          <h3>Babyshower</h3>
-          <p>Zacht en feestelijk gedekt.</p>
-        </a>
+      <div class="occ-track" id="occTrack">
+        <a class="occ-card" href="kerst-en-feestdagen.html"><img src="images/kerst-tafel-800.webp" srcset="images/kerst-tafel-480.webp 480w, images/kerst-tafel-800.webp 800w" sizes="(min-width: 900px) 280px, 72vw" loading="lazy" decoding="async" alt="Gedekte kersttafel met dennenslinger, gedraaide kaarsen en servetten met een zilveren ster"><span class="occ-card-text">Kerst &amp; feestdagen<small>Bekijk →</small></span></a>
+        <a class="occ-card" href="21-diner.html"><img src="images/21-diner-discobal-800.webp" srcset="images/21-diner-discobal-480.webp 480w, images/21-diner-discobal-800.webp 800w" sizes="(min-width: 900px) 280px, 72vw" loading="lazy" decoding="async" alt="Feestelijk gedekte tafel met discoballen en kaarsen"><span class="occ-card-text">21-diner<small>Bekijk →</small></span></a>
+        <a class="occ-card" href="verjaardagsjubileum.html"><img src="images/verjaardag-kaarslicht-800.webp" srcset="images/verjaardag-kaarslicht-480.webp 480w, images/verjaardag-kaarslicht-800.webp 800w" sizes="(min-width: 900px) 280px, 72vw" loading="lazy" decoding="async" alt="Gedekte tafel bij kaarslicht met bloemen"><span class="occ-card-text">Verjaardags&shy;jubileum<small>Bekijk →</small></span></a>
+        <a class="occ-card" href="huwelijksjubileum.html"><img src="images/img-4ea5cd48-800.webp" srcset="images/img-4ea5cd48-480.webp 480w, images/img-4ea5cd48-800.webp 800w" sizes="(min-width: 900px) 280px, 72vw" loading="lazy" decoding="async" alt="Ovale tafel met linnen tafelkleed, kaarsen en bloemen"><span class="occ-card-text">Huwelijks&shy;jubileum<small>Bekijk →</small></span></a>
+        <a class="occ-card" href="intieme-bruiloft.html"><img src="images/img-728b3f21-800.webp" srcset="images/img-728b3f21-480.webp 480w, images/img-728b3f21-800.webp 800w" sizes="(min-width: 900px) 280px, 72vw" loading="lazy" decoding="async" alt="Ronde tafel met wit tafelkleed en groene volant"><span class="occ-card-text">Intieme bruiloft<small>Bekijk →</small></span></a>
+        <a class="occ-card" href="babyshower.html"><img src="images/babyshower-zwaan-800.webp" srcset="images/babyshower-zwaan-480.webp 480w, images/babyshower-zwaan-800.webp 800w" sizes="(min-width: 900px) 280px, 72vw" loading="lazy" decoding="async" alt="Gedekte tafel met een zwaan als naamkaartje"><span class="occ-card-text">Babyshower<small>Bekijk →</small></span></a>
       </div>
     </div>
   </section>
 
-  <!-- SECTIE: Jouw moment, jouw manier (extra services teaser) -->
-  <section class="section section--ink" style="background-image:linear-gradient(rgba(30,22,12,0.68),rgba(30,22,12,0.82)),url('images/img-9a61a475.webp');background-size:cover;background-position:center;">
-    <div class="wrap" style="max-width:640px;">
-      <div class="kicker"><span>Op maat</span></div>
-      <h2>Jouw moment, jouw manier</h2>
-      <p style="margin-top:18px;font-size:17px;color:rgba(248,246,239,0.85);">Zet er tafellampen, kandelaars of handgemaakte naamkaartjes bij. Laat alles bezorgen, of laat de tafel op locatie voor je dekken. Wil je iets anders dan een collectie? Dan stellen we samen een pakket op maat samen.</p>
-      <p style="margin-top:28px;"><a class="btn btn-outline" style="border-color:var(--paper);color:var(--paper);" href="extras.html">Bekijk de extra's</a></p>
+  <!-- SECTIE: Zo werkt het -->
+  <section class="section">
+    <div class="wrap">
+      <div class="row-head"><h2>Zo <em>werkt</em> het</h2><a class="link" href="hoe-werkt-het.html">Het hele stappenplan</a></div>
+      <div class="dot-steps">
+        <div class="dot-step"><span class="script">1.</span><strong>Kies je pakket</strong><p>Per persoon, voor 1 tot 30 gasten.</p></div>
+        <div class="dot-step"><span class="script">2.</span><strong>Vul aan</strong><p>Extra's en eventueel styling op locatie.</p></div>
+        <div class="dot-step"><span class="script">3.</span><strong>Vraag aan</strong><p>Binnen 2 dagen voorlopig bevestigd; met 25% aanbetaling staat het vast.</p></div>
+        <div class="dot-step"><span class="script">4.</span><strong>Genieten</strong><p>3 dagen in huis en ongewassen terug. De afwas doe ik.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTIE: Cadeaubon -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="gift-band">
+        <div>
+          <div class="kicker"><span>Cadeaubon</span></div>
+          <h2>Geef een <em>gedekte</em> tafel cadeau</h2>
+          <p>Voor een jubileum, een nieuw huis of zomaar. De ontvanger kiest zelf pakket en datum.</p>
+        </div>
+        <a class="btn" href="cadeaubon.html">Stel je cadeaubon samen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTIE: Laatst op Instagram. Grote staande tegels met per post een
+       korte regel; klik opent het bericht. Op mobiel schuif je opzij. -->
+  <section class="section ig-band">
+    <div class="wrap">
+      <div class="ig-head">
+        <h2>Laatst op <em>Instagram</em></h2>
+        <div class="ig-follow">
+          <a class="link" href="https://www.instagram.com/studio.convivio" rel="noopener">Volg @studio.convivio</a>
+          <a class="link" href="https://www.tiktok.com/@studio_convivio" rel="noopener">TikTok</a>
+        </div>
+      </div>
+      <div class="ig-row">
+        <a class="ig-card" href="https://www.instagram.com/studio.convivio/reel/DgAmd1URqGx/" rel="noopener"><img src="images/insta-1-shootdag-480.webp" width="480" height="480" loading="lazy" decoding="async" alt=""><small>Reel</small><span>Achter de schermen op de shootdag</span></a>
+        <a class="ig-card" href="https://www.instagram.com/studio.convivio/p/DgLNZEgkf4o/" rel="noopener"><img src="images/insta-2-details-480.webp" width="480" height="480" loading="lazy" decoding="async" alt=""><small>Post</small><span>5 details die je tafel afmaken</span></a>
+        <a class="ig-card" href="https://www.instagram.com/studio.convivio/p/DfkjyTmEeyd/" rel="noopener"><img src="images/insta-3-wendy-480.webp" width="480" height="480" loading="lazy" decoding="async" alt=""><small>Post</small><span>Wie zit er achter Studio Convivio?</span></a>
+        <a class="ig-card" href="https://www.instagram.com/studio.convivio/reel/DgiKFf7OTpe/" rel="noopener"><img src="images/insta-4-unboxing-480.webp" width="480" height="480" loading="lazy" decoding="async" alt=""><small>Reel</small><span>Nieuwe borden uitpakken</span></a>
+      </div>
     </div>
   </section>
 
@@ -404,7 +438,7 @@
         </details>
         <details class="faq-item">
           <summary class="faq-q"><span>Welke pakketten zijn er en wat kosten ze?</span><span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq-a"><p>We hebben drie complete tafelpakketten, één voor elke collectie. <a href="moss-and-mist.html">Moss &amp; Mist</a> (€16,75 p.p.), <a href="mocha-sky.html">Mocha Sky</a> (€17,75 p.p.) en <a href="winter-glow.html">Winter Glow</a> (€17,75 p.p.) bevatten alle drie de basis voor een stijlvol gedekte tafel: dinerborden, voorgerechtborden, dessertcoupes, bestek, voorgerechtbestek, waterglazen, wijnglazen, katoenen servetten en tafelkleden van 250 × 160 cm. Bij Mocha Sky horen daar ook placemats, tafellampen, discoballen en zijdebloemen bij; verse bloemen kunnen in overleg, tegen een meerprijs. Winter Glow is de kerstcollectie, te boeken van 1 november tot en met 31 januari: zonder placemats, maar met een lichtgevende dennenslinger met cadeautjes en dennenappels, servetringen, strikjes om de wijnglazen en strikken aan het tafelkleed. Champagneglazen, tafellampen en zijdebloemen huur je los bij als <a href="extras.html">extra</a>. Alle genoemde prijzen zijn inclusief btw.</p></div>
+          <div class="faq-a"><p>We hebben drie complete tafelpakketten, één voor elke collectie. <a href="moss-and-mist.html">Moss &amp; Mist</a> (€16,75 p.p.), <a href="mocha-sky.html">Mocha Sky</a> (€17,75 p.p.) en <a href="winter-glow.html">Winter Glow</a> (€17,75 p.p.) bevatten alle drie de basis voor een stijlvol gedekte tafel: dinerborden, voorgerechtborden, dessertcoupes, bestek, voorgerechtbestek, waterglazen, wijnglazen, katoenen servetten en tafelkleden van 250 × 160 cm. Bij Mocha Sky horen daar ook placemats, tafellampen, discoballen en zijdebloemen bij; verse bloemen kunnen in overleg, tegen een meerprijs. Winter Glow is de kerstcollectie: zonder placemats, maar met een lichtgevende dennenslinger met cadeautjes en dennenappels, servetringen, strikjes om de wijnglazen en strikken aan het tafelkleed. Champagneglazen, tafellampen en zijdebloemen huur je los bij als <a href="extras.html">extra</a>. Alle genoemde prijzen zijn inclusief btw.</p></div>
         </details>
         <details class="faq-item">
           <summary class="faq-q"><span>Bezorgen jullie de tafelsetting, of moet ik zelf ophalen?</span><span class="plus" aria-hidden="true"></span></summary>
@@ -436,6 +470,7 @@
         <li><a href="hoe-werkt-het.html">Hoe werkt het?</a></li>
         <li><a href="reserveren.html">Reserveren</a></li>
         <li><a href="extras.html">Extra's en losse verhuur</a></li>
+        <li><a href="cadeaubon.html">Cadeaubon</a></li>
         <li><a href="samenwerking-celeste.html">Fotografie</a></li>
         <li><a href="bezorggebied.html">Bezorggebied</a></li>
         <li><a href="wie-ben-ik.html">Wie ben ik?</a></li>
@@ -474,7 +509,24 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=14"></script>
+<script src="js/site.js?v=19"></script>
 <script src="js/whatsapp.js?v=2"></script>
 
+<script>
+/* Voor elke gelegenheid: pijltjes schuiven de carrousel door; aan het
+   begin of eind wordt het pijltje van die kant uitgezet. */
+(function () {
+  var t = document.getElementById('occTrack'); if (!t) return;
+  var btns = document.querySelectorAll('[data-occ-dir]');
+  function update() {
+    var max = t.scrollWidth - t.clientWidth - 2;
+    btns.forEach(function (b) { b.disabled = b.getAttribute('data-occ-dir') === '-1' ? t.scrollLeft <= 2 : t.scrollLeft >= max; });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { t.scrollBy({ left: Number(b.getAttribute('data-occ-dir')) * t.clientWidth * 0.8, behavior: 'smooth' }); });
+  });
+  t.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update); update();
+})();
+</script>
 </body></html>

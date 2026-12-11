@@ -21,8 +21,9 @@
 <link rel="icon" href="images/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=19">
+<link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=36">
 
 <script type="application/ld+json">
 {
@@ -74,7 +75,7 @@
       "name": "Welke pakketten zijn er en wat kosten ze?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Drie complete tafelpakketten, één per collectie: Moss & Mist kost €16,75 per persoon, Mocha Sky en Winter Glow €17,75 per persoon, alle inclusief btw. Alle drie bevatten dinerborden, voorgerechtborden, dessertcoupes, bestek, voorgerechtbestek, waterglazen, wijnglazen, katoenen servetten en tafelkleden van 250 × 160 cm. Bij Mocha Sky horen daar ook placemats, tafellampen, discoballen en zijdebloemen bij; verse bloemen kunnen in overleg, tegen een meerprijs. Winter Glow is de kerstcollectie, te boeken van 1 november tot en met 31 januari: zonder placemats, maar met een lichtgevende dennenslinger met cadeautjes en dennenappels, servetringen, strikjes om de wijnglazen en strikken aan het tafelkleed. Champagneglazen, tafellampen en zijdebloemen huur je los bij als extra."
+        "text": "Drie complete tafelpakketten, één per collectie: Moss & Mist kost €16,75 per persoon, Mocha Sky en Winter Glow €17,75 per persoon, alle inclusief btw. Alle drie bevatten dinerborden, voorgerechtborden, dessertcoupes, bestek, voorgerechtbestek, waterglazen, wijnglazen, katoenen servetten en tafelkleden van 250 × 160 cm. Bij Mocha Sky horen daar ook placemats, tafellampen, discoballen en zijdebloemen bij; verse bloemen kunnen in overleg, tegen een meerprijs. Winter Glow is de kerstcollectie: zonder placemats, maar met een lichtgevende dennenslinger met cadeautjes en dennenappels, servetringen, strikjes om de wijnglazen en strikken aan het tafelkleed. Champagneglazen, tafellampen en zijdebloemen huur je los bij als extra."
       }
     },
     {
@@ -282,19 +283,32 @@
       <img class="logo-img logo-img--onlight" src="images/logo-480.webp" srcset="images/logo-240.webp 240w, images/logo-480.webp 480w, images/logo.webp 911w" sizes="168px" alt="Studio Convivio" width="911" height="369">
       <small>Tafelstyling &amp; verhuur</small>
     </a>
-    <a class="header-cta" href="reserveren.html">Reserveren</a>
-    <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdnavigatie">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header-actions">
+      <button type="button" class="header-cart" aria-label="Mandje openen" aria-controls="mandje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.5 11h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="cart-label">Mandje</span><span class="cart-count" data-cart-count>0</span></button>
+      <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdnavigatie">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
   <nav class="site-nav" id="hoofdnavigatie" aria-label="Hoofdnavigatie">
     <ul>
       <li class="nav-group">
-        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-collecties">Collecties</button>
-        <ul class="nav-sub" id="nav-collecties">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-pakketten">Tafelpakketten</button>
+        <ul class="nav-sub" id="nav-pakketten">
           <li><a href="moss-and-mist.html">Moss &amp; Mist</a></li>
           <li><a href="mocha-sky.html">Mocha Sky</a></li>
           <li><a href="winter-glow.html">Winter Glow</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-extras">Extra's</button>
+        <ul class="nav-sub" id="nav-extras">
+          <li><a href="extras.html#servies">Servies</a></li>
+          <li><a href="extras.html#bestek">Bestek</a></li>
+          <li><a href="extras.html#glaswerk">Glaswerk</a></li>
+          <li><a href="extras.html#tafellinnen">Tafellinnen</a></li>
+          <li><a href="extras.html#decoratie">Decoratie &amp; licht</a></li>
+          <li class="nav-sub-all"><a href="extras.html">Alle extra's en losse verhuur</a></li>
         </ul>
       </li>
       <li class="nav-group">
@@ -309,9 +323,8 @@
         </ul>
       </li>
       <li><a href="hoe-werkt-het.html">Hoe werkt het?</a></li>
-      <li><a href="extras.html">Extra's<span class="nav-mid"> en losse verhuur</span></a></li>
-      <li><a href="wie-ben-ik.html">Wie ben ik?</a></li>
-      <li><a href="faq.html" aria-current="page"><span class="nav-long">Veelgestelde </span>vragen</a></li>
+      <li><a href="cadeaubon.html">Cadeaubon</a></li>
+      <li><a href="wie-ben-ik.html">Over mij</a></li>
       <li><a href="contact.html">Contact</a></li>
       <li class="nav-item-reserve"><a href="reserveren.html">Reserveren</a></li>
     </ul>
@@ -361,7 +374,7 @@
       <div class="faq-list">
         <details class="faq-item">
           <summary class="faq-q"><span>Welke pakketten zijn er en wat kosten ze?</span><span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq-a"><p>Drie complete tafelpakketten, één per collectie: <a href="moss-and-mist.html">Moss &amp; Mist</a> kost €16,75 per persoon, <a href="mocha-sky.html">Mocha Sky</a> en <a href="winter-glow.html">Winter Glow</a> €17,75 per persoon, alle inclusief btw. Alle drie bevatten dinerborden, voorgerechtborden, dessertcoupes, bestek, voorgerechtbestek, waterglazen, wijnglazen, katoenen servetten en tafelkleden van 250 × 160 cm. Bij Mocha Sky horen daar ook placemats, tafellampen, discoballen en zijdebloemen bij; verse bloemen kunnen in overleg, tegen een meerprijs. Winter Glow is de kerstcollectie, te boeken van 1 november tot en met 31 januari: zonder placemats, maar met een lichtgevende dennenslinger met cadeautjes en dennenappels, servetringen, strikjes om de wijnglazen en strikken aan het tafelkleed. Champagneglazen, tafellampen en zijdebloemen huur je los bij als extra.</p></div>
+          <div class="faq-a"><p>Drie complete tafelpakketten, één per collectie: <a href="moss-and-mist.html">Moss &amp; Mist</a> kost €16,75 per persoon, <a href="mocha-sky.html">Mocha Sky</a> en <a href="winter-glow.html">Winter Glow</a> €17,75 per persoon, alle inclusief btw. Alle drie bevatten dinerborden, voorgerechtborden, dessertcoupes, bestek, voorgerechtbestek, waterglazen, wijnglazen, katoenen servetten en tafelkleden van 250 × 160 cm. Bij Mocha Sky horen daar ook placemats, tafellampen, discoballen en zijdebloemen bij; verse bloemen kunnen in overleg, tegen een meerprijs. Winter Glow is de kerstcollectie: zonder placemats, maar met een lichtgevende dennenslinger met cadeautjes en dennenappels, servetringen, strikjes om de wijnglazen en strikken aan het tafelkleed. Champagneglazen, tafellampen en zijdebloemen huur je los bij als extra.</p></div>
         </details>
         <details class="faq-item">
           <summary class="faq-q"><span>Voor hoeveel personen kan ik huren?</span><span class="plus" aria-hidden="true"></span></summary>
@@ -485,6 +498,7 @@
         <li><a href="hoe-werkt-het.html">Hoe werkt het?</a></li>
         <li><a href="reserveren.html">Reserveren</a></li>
         <li><a href="extras.html">Extra's en losse verhuur</a></li>
+        <li><a href="cadeaubon.html">Cadeaubon</a></li>
         <li><a href="samenwerking-celeste.html">Fotografie</a></li>
         <li><a href="bezorggebied.html">Bezorggebied</a></li>
         <li><a href="wie-ben-ik.html">Wie ben ik?</a></li>
@@ -522,7 +536,7 @@
     </ul>
   </div>
 </footer>
-<script src="js/site.js?v=14"></script>
+<script src="js/site.js?v=19"></script>
 
 </body>
 </html>

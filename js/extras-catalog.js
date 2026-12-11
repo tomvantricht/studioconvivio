@@ -35,7 +35,7 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-dinerbord-aardtinten-3.webp', alt: 'Beige dinerbord met bruin randje van bovenaf, met een kleiner bord erop' },
           { src: 'images/extra-dinerbord-aardtinten-4.webp', alt: 'Close-up van de rand van het beige dinerbord met gedraaide strepen in het glazuur' }
         ],
-        name: 'Dinerbord mix aardtinten (Ø 26,5 cm)', tileName: 'Diner­bord mix aard­tinten Ø 26,5 cm', price: 1.50, unit: 'stuk', stock: 30, perGuest: true,
+        name: 'Dinerbord mix aardtinten (Ø 26,5 cm)', tileName: 'Diner­bord mix aard­tinten Ø 26,5 cm', price: 1.95, unit: 'stuk', stock: 30, perGuest: true,
         icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>' },
       // Zelfde foto's als de dinerborden; hier begint de reeks met foto 3,
       // waarop het kleine bord (Ø 19 cm) op het dinerbord ligt.
@@ -46,7 +46,7 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-dinerbord-aardtinten-1.webp', alt: 'Stapel borden in aardtinten, van crème tot donkerbruin, op een kanten tafelkleed' },
           { src: 'images/extra-dinerbord-aardtinten-2.webp', alt: 'Close-up van de gestapelde borden met hun gedraaide glazuur en bruine randjes' }
         ],
-        name: 'Ontbijt-/voorgerechtbord mix aardtinten (Ø 19 cm)', tileName: 'Ontbijt-/voor­gerecht­bord mix aard­tinten Ø 19 cm', price: 1.00, unit: 'stuk', stock: 30, perGuest: true,
+        name: 'Ontbijt-/voorgerechtbord mix aardtinten (Ø 19 cm)', tileName: 'Ontbijt-/voor­gerecht­bord mix aard­tinten Ø 19 cm', price: 1.50, unit: 'stuk', stock: 30, perGuest: true,
         icon: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3.5"/>' },
       { key: 'dinerborden-groene-rand',
         photos: [
@@ -77,7 +77,7 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-voorgerechtbord-groene-rand-4.webp', caption: 'Inspiratie', alt: 'Inspiratie: dessertbord met groen bloemmotief op golvende borden met groene rand' },
           { src: 'images/extra-dessertbord-groen-4.webp', caption: 'Inspiratie', alt: 'Inspiratie: dessertbord met blauw bloemmotief op het ecru dinerbord en een lichtblauwe placemat met ruches' }
         ],
-        name: 'Dinerbord ecru met golvende rand (Ø 27 cm)', tileName: 'Diner­bord ecru met golvende rand Ø 27 cm', price: 2.00, unit: 'stuk', stock: 12, perGuest: true,
+        name: 'Dinerbord ecru met golvende rand (Ø 27 cm)', tileName: 'Diner­bord ecru met golvende rand Ø 27 cm', price: 1.95, unit: 'stuk', stock: 12, perGuest: true,
         icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/>' },
       { key: 'dinerborden-beige',
         photos: [
@@ -86,7 +86,7 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-dinerbord-beige-3.webp', caption: 'Inspiratie', alt: 'Inspiratie: beige bord op een ecru dinerbord met golvende rand en een lichtblauwe placemat met ruches' },
           { src: 'images/extra-dinerbord-beige-4.webp', caption: 'Inspiratie', alt: 'Inspiratie: dessertbord met groen bloemmotief op beige borden met een zilverkleurig randje' }
         ],
-        name: 'Dinerbord beige (Ø 26 cm)', tileName: 'Diner­bord beige Ø 26 cm', price: 1.75, unit: 'stuk', stock: 30, perGuest: true,
+        name: 'Dinerbord beige (Ø 26 cm)', tileName: 'Diner­bord beige Ø 26 cm', price: 1.95, unit: 'stuk', stock: 30, perGuest: true,
         icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/>' },
       // Foto 3 en 4 zijn dezelfde inspiratiefoto's als bij het dinerbord met groene rand en het blauwe dessertbord.
       { key: 'voorgerechtborden-beige',
@@ -128,7 +128,7 @@ window.SC_EXTRAS_CATALOG = [
         photos: [
           { src: 'images/extra-bestekset-1.webp', alt: 'Zesdelige bestekset van glanzend rvs met rechte stelen: lepel, dessertlepel, vork, voorgerechtvork, mes en voorgerechtmes op een houten tafel' }
         ],
-        name: 'Bestekset (6-delig)', tileName: 'Bestek­set (6‑delig)', price: 3.50, unit: 'set', stock: 30, perGuest: true,
+        name: 'Bestekset (6-delig)', tileName: 'Bestek­set (6‑delig)', price: 4.95, unit: 'set', stock: 30, perGuest: true,
         icon: '<path d="M7 3v18M4.5 3v5a2.5 2.5 0 005 0V3M16.5 3c-2 2.5-2 7.5 0 9.5V21"/>' }
     ]
   },
@@ -147,21 +147,21 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-dessertcoupe-1.webp', alt: 'Glazen dessertcoupe met een geweven structuur en een bolle voet, op een houten tafel' },
           { src: 'images/extra-dessertcoupe-2.webp', alt: 'Twee glazen dessertcoupes naast elkaar op een houten tafel' }
         ],
-        name: 'Glazen dessertcoupe', tileName: 'Glazen dessert­coupe', price: 2.00, unit: 'stuk', stock: 30, perGuest: true,
+        name: 'Glazen dessertcoupe', tileName: 'Glazen dessert­coupe', price: 2.50, unit: 'stuk', stock: 30, perGuest: true,
         icon: '<path d="M5 6h14c0 4-3 6-7 6s-7-2-7-6zM12 12v5M8 20h8"/>' },
       { key: 'waterglazen',
         photos: [
           { src: 'images/extra-waterglas-1.webp', alt: 'Waterglas zonder voet dat naar onderen smaller wordt, op een houten tafel' },
           { src: 'images/extra-waterglas-2.webp', caption: 'Inspiratie', alt: 'Inspiratie: tafel met een wit kanten tafelkleed, waterglazen, wijnglazen met strikjes, drijfkaarsen in cilindervazen en discoballen' }
         ],
-        name: 'Waterglas', tileName: 'Waterglas', price: 0.75, unit: 'stuk', stock: 30, perGuest: true,
+        name: 'Waterglas', tileName: 'Waterglas', price: 1.25, unit: 'stuk', stock: 30, perGuest: true,
         icon: '<path d="M6 4h12l-1.5 15a2 2 0 01-2 1.8h-5a2 2 0 01-2-1.8L6 4z"/>' },
       { key: 'wittewijnglazen',
         photos: [
           { src: 'images/extra-wittewijnglas-1.webp', alt: 'Wittewijnglas met een hoge, rechte kelk en een slanke steel, tegen een donkere achtergrond' },
           { src: 'images/extra-wittewijnglas-2.webp', caption: 'Inspiratie', alt: 'Inspiratie: steel van een wijnglas met een ivoorkleurig satijnen strikje, op een wit kanten tafelkleed' }
         ],
-        name: 'Wittewijnglas', tileName: 'Witte­wijnglas', price: 0.75, unit: 'stuk', stock: 30, perGuest: true,
+        name: 'Wittewijnglas', tileName: 'Witte­wijnglas', price: 1.25, unit: 'stuk', stock: 30, perGuest: true,
         icon: '<path d="M8 3h8l-.5 7a3.5 3.5 0 01-7 0L8 3zM12 13.5V20M9 21h6"/>' }
     ]
   },
@@ -181,13 +181,13 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-kanten-tafelkleed-3.webp', alt: 'Ronde tafel met een wit kanten tafelkleed, discoballen, champagneglazen, een barmenu en een boeket zijdebloemen' },
           { src: 'images/extra-kanten-tafelkleed-2.webp', alt: 'Close-up van het kanten tafelkleed met bloemmotief, dat tot op de grond valt' }
         ],
-        name: 'Kanten tafelkleed (150 × 300 cm)', tileName: 'Kanten tafel­kleed', price: 9.95, unit: 'stuk', stock: 2,
+        name: 'Kanten tafelkleed (150 × 300 cm)', tileName: 'Kanten tafel­kleed', price: 12.95, unit: 'stuk', stock: 2,
         icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M5 12v7M19 12v7M9 12v5M15 12v5"/>' },
       { key: 'tafelkleed-ruches',
         photos: [
           { src: 'images/extra-tafelkleed-ruches-1.webp', alt: 'Ronde tafel met een wit tafelkleed met ruches tot op de grond, met zilveren schalen, discoballen en een sterrenslinger' }
         ],
-        name: 'Tafelkleed met ruches (225 × 225 cm)', tileName: 'Tafelkleed met ruches', price: 9.95, unit: 'stuk', stock: 2,
+        name: 'Tafelkleed met ruches (225 × 225 cm)', tileName: 'Tafelkleed met ruches', price: 24.95, unit: 'stuk', stock: 2,
         icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M4 12c1.5 2 3 2 4 0s2.5-2 4 0 2.5 2 4 0 2.5-2 4 0M5 16c1.5 2 3 2 4 0s2.5-2 4 0 2.5 2 4 0"/>' },
       // Groen en beige: hetzelfde model met ruches in twee maten, elk een
       // eigen item zodat de voorraad per maat klopt.
@@ -196,28 +196,28 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-tafelkleed-groen-1.webp', alt: 'Gedekte ovale tafel met een groen tafelkleed met ruches onder een licht linnen kleed' },
           { src: 'images/extra-tafelkleed-groen-2.webp', alt: 'Close-up van de groene ruches langs de rand van de tafel' }
         ],
-        name: 'Groen tafelkleed (250 × 160 cm)', tileName: 'Groen tafel­kleed 250 × 160 cm', price: 9.95, unit: 'stuk', stock: 2,
+        name: 'Groen tafelkleed (250 × 160 cm)', tileName: 'Groen tafel­kleed 250 × 160 cm', price: 24.95, unit: 'stuk', stock: 2,
         icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M4 12c1.5 2 3 2 4 0s2.5-2 4 0 2.5 2 4 0 2.5-2 4 0"/>' },
       { key: 'tafelkleed-groen-350',
         photos: [
           { src: 'images/extra-tafelkleed-groen-1.webp', alt: 'Gedekte ovale tafel met een groen tafelkleed met ruches onder een licht linnen kleed' },
           { src: 'images/extra-tafelkleed-groen-2.webp', alt: 'Close-up van de groene ruches langs de rand van de tafel' }
         ],
-        name: 'Groen tafelkleed (350 × 170 cm)', tileName: 'Groen tafel­kleed 350 × 170 cm', price: 12.50, unit: 'stuk', stock: 1,
+        name: 'Groen tafelkleed (350 × 170 cm)', tileName: 'Groen tafel­kleed 350 × 170 cm', price: 34.95, unit: 'stuk', stock: 1,
         icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M4 12c1.5 2 3 2 4 0s2.5-2 4 0 2.5 2 4 0 2.5-2 4 0"/>' },
       { key: 'tafelkleed-beige-250',
         photos: [
           { src: 'images/extra-tafelkleed-beige-1.webp', alt: 'Lange gedekte tafel met een beige tafelkleed met ruches en een bruin biesje, met lichtblauwe placemats en hoge boeketten' },
           { src: 'images/extra-tafelkleed-beige-2.webp', alt: 'Close-up van de beige ruches met bruin biesje langs de rand van de tafel' }
         ],
-        name: 'Beige tafelkleed (250 × 160 cm)', tileName: 'Beige tafel­kleed 250 × 160 cm', price: 9.95, unit: 'stuk', stock: 2,
+        name: 'Beige tafelkleed (250 × 160 cm)', tileName: 'Beige tafel­kleed 250 × 160 cm', price: 24.95, unit: 'stuk', stock: 2,
         icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M5 12v7M19 12v7"/>' },
       { key: 'tafelkleed-beige-350',
         photos: [
           { src: 'images/extra-tafelkleed-beige-1.webp', alt: 'Lange gedekte tafel met een beige tafelkleed met ruches en een bruin biesje, met lichtblauwe placemats en hoge boeketten' },
           { src: 'images/extra-tafelkleed-beige-2.webp', alt: 'Close-up van de beige ruches met bruin biesje langs de rand van de tafel' }
         ],
-        name: 'Beige tafelkleed (350 × 170 cm)', tileName: 'Beige tafel­kleed 350 × 170 cm', price: 12.50, unit: 'stuk', stock: 1,
+        name: 'Beige tafelkleed (350 × 170 cm)', tileName: 'Beige tafel­kleed 350 × 170 cm', price: 34.95, unit: 'stuk', stock: 1,
         icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M5 12v7M19 12v7"/>' }
     ]
   },
@@ -246,13 +246,13 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/img-2fb20330.webp', alt: 'Tafellamp, aan in het donker' },
           { src: 'images/img-2b8e7039.webp', alt: 'Tafellamp op tafel bij daglicht' }
         ],
-        name: 'Tafellampen', tileName: 'Tafel\u00ADlampen', price: 3.95, unit: 'stuk', stock: 4,
+        name: 'Tafellampen', tileName: 'Tafel\u00ADlampen', price: 5.95, unit: 'stuk', stock: 4,
         icon: '<circle cx="12" cy="9" r="6"/><path d="M9 20h6M10 15.5l-1.5 4.5M14 15.5l1.5 4.5"/>' },
       { key: 'zijdebloemen',
         photos: [
           { src: 'images/extra-zijdebloemen-1.webp', alt: 'Boeket van zijdebloemen in groen, wit en lila in een glazen vaas' }
         ],
-        name: 'Zijdebloemen (boeket)', tileName: 'Zijde\u00ADbloemen (boeket)', price: 7.95, unit: 'bos', stock: 2,
+        name: 'Zijdebloemen (boeket)', tileName: 'Zijde\u00ADbloemen (boeket)', price: 12.95, unit: 'bos', stock: 2,
         icon: '<path d="M12 3v10M12 13c-3 0-5 2-5 5M12 13c3 0 5 2 5 5M7 18h10"/>' },
       { key: 'kandelaar',
         photos: [
@@ -280,7 +280,7 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-cilindervaas-1.webp', alt: 'Glazen cilindervazen met water en een drijvende kaars' },
           { src: 'images/extra-cilindervaas-2.webp', alt: 'Gedekte tafel met een rij cilindervazen met drijvende kaarsen' }
         ],
-        name: 'Cilindervazen', tileName: 'Cilinder\u00ADvazen', price: 5.95, unit: 'set van 4', stock: 4,
+        name: 'Cilindervazen', tileName: 'Cilinder\u00ADvazen', price: 9.95, unit: 'set van 4', stock: 4,
         icon: '<rect x="4" y="9" width="4" height="11" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="16" y="11" width="4" height="9" rx="1"/>' },
       { key: 'broodmandjes',
         photos: [
@@ -288,11 +288,27 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-broodmandje-2.webp', alt: 'Twee metalen broodmandjes op elkaar gestapeld' }
         ],
         name: 'Broodmandjes', tileName: 'Brood\u00ADmandjes', price: 3.50, unit: 'stuk', stock: 2,
-        icon: '<path d="M4 11h16l-2 8H6zM7 11c0-3 2-5 5-5s5 2 5 5"/>' }
+        icon: '<path d="M4 11h16l-2 8H6zM7 11c0-3 2-5 5-5s5 2 5 5"/>' },
+      // Toegevoegd 10-12-2026 (Tom): €8, voorraad aangenomen op 1, alleen de ezel.
+      { key: 'welkomstbord',
+        photos: [
+          { src: 'images/extra-welkomstbord-1.webp', alt: 'Gouden standaard (ezel) voor een welkomstbord' }
+        ],
+        name: 'Welkomstbord (gouden ezel)', tileName: 'Welkomst\u00ADbord (gouden ezel)', price: 12.00, unit: 'stuk', stock: 1,
+        icon: '<path d="M12 3L6 21M12 3l6 18M12 3v15M7 17h10"/>' },
+      // Toegevoegd 11-12-2026 (Tom): set van 11 discoballen, €6 per set, 3 sets.
+      { key: 'discoballen',
+        photos: [
+          { src: 'images/21-diner-discobal-800.webp', alt: 'Discoballen in verschillende formaten op een gedekte tafel' }
+        ],
+        name: 'Discoballen (set van 11, verschillende formaten)', tileName: 'Disco\u00ADballen (set van 11, verschillende formaten)', price: 8.95, unit: 'set', stock: 3,
+        icon: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4v16M6.5 6.5c3 2 8 2 11 0M6.5 17.5c3-2 8-2 11 0"/>' }
     ]
   },
   {
     category: 'Handgemaakte kaarten',
+    // Tijdelijk niet op de site (Tom, 10-12-2026): de vormgeving is nog niet af.
+    hidden: true,
     note: 'Met de hand gemaakt, speciaal voor jouw tafel.',
     items: [
       { key: 'naamkaartjes',
@@ -322,3 +338,7 @@ window.SC_EXTRAS_CATALOG = [
     ]
   }
 ];
+
+// Verborgen groepen (hidden: true) tellen nergens mee: niet op extras.html,
+// niet op reserveren.html en niet in het mandje.
+window.SC_EXTRAS_CATALOG = window.SC_EXTRAS_CATALOG.filter(function (g) { return !g.hidden; });

@@ -10,8 +10,9 @@
 <link rel="icon" href="/images/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 
-<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=19">
+<link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=36">
 <!-- Microsoft Clarity: zonder cookies (consent geweigerd), formuliervelden worden gemaskeerd.
      Pas geladen als de pagina klaar is en de browser even niets doet, zodat het
      script het opbouwen van de pagina niet vertraagt. -->
@@ -46,42 +47,54 @@
 <header class="site-header">
   <div class="site-header-inner">
     <p class="header-tagline">Tafelstyling &amp; verhuur</p>
-    <a class="brand" href="/index.html">
-      <img class="logo-img logo-img--onlight" src="/images/logo-480.webp" srcset="/images/logo-240.webp 240w, /images/logo-480.webp 480w, /images/logo.webp 911w" sizes="168px" alt="Studio Convivio" width="911" height="369">
+    <a class="brand" href="index.html">
+      <img class="logo-img logo-img--onlight" src="images/logo-480.webp" srcset="images/logo-240.webp 240w, images/logo-480.webp 480w, images/logo.webp 911w" sizes="168px" alt="Studio Convivio" width="911" height="369">
       <small>Tafelstyling &amp; verhuur</small>
     </a>
-    <a class="header-cta" href="/reserveren.html">Reserveren</a>
-    <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdnavigatie">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header-actions">
+      <button type="button" class="header-cart" aria-label="Mandje openen" aria-controls="mandje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.5 11h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="cart-label">Mandje</span><span class="cart-count" data-cart-count>0</span></button>
+      <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdnavigatie">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
   <nav class="site-nav" id="hoofdnavigatie" aria-label="Hoofdnavigatie">
     <ul>
       <li class="nav-group">
-        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-collecties">Collecties</button>
-        <ul class="nav-sub" id="nav-collecties">
-          <li><a href="/moss-and-mist.html">Moss &amp; Mist</a></li>
-          <li><a href="/mocha-sky.html">Mocha Sky</a></li>
-          <li><a href="/winter-glow.html">Winter Glow</a></li>
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-pakketten">Tafelpakketten</button>
+        <ul class="nav-sub" id="nav-pakketten">
+          <li><a href="moss-and-mist.html">Moss &amp; Mist</a></li>
+          <li><a href="mocha-sky.html">Mocha Sky</a></li>
+          <li><a href="winter-glow.html">Winter Glow</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-extras">Extra's</button>
+        <ul class="nav-sub" id="nav-extras">
+          <li><a href="extras.html#servies">Servies</a></li>
+          <li><a href="extras.html#bestek">Bestek</a></li>
+          <li><a href="extras.html#glaswerk">Glaswerk</a></li>
+          <li><a href="extras.html#tafellinnen">Tafellinnen</a></li>
+          <li><a href="extras.html#decoratie">Decoratie &amp; licht</a></li>
+          <li class="nav-sub-all"><a href="extras.html">Alle extra's en losse verhuur</a></li>
         </ul>
       </li>
       <li class="nav-group">
         <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-gelegenheden">Gelegenheden</button>
         <ul class="nav-sub" id="nav-gelegenheden">
-          <li><a href="/kerst-en-feestdagen.html">Kerst &amp; feestdagen</a></li>
-          <li><a href="/21-diner.html">21-diner</a></li>
-          <li><a href="/verjaardagsjubileum.html">Verjaardagsjubileum</a></li>
-          <li><a href="/huwelijksjubileum.html">Huwelijksjubileum</a></li>
-          <li><a href="/intieme-bruiloft.html">Intieme bruiloft</a></li>
-          <li><a href="/babyshower.html">Babyshower</a></li>
+          <li><a href="kerst-en-feestdagen.html">Kerst &amp; feestdagen</a></li>
+          <li><a href="21-diner.html">21-diner</a></li>
+          <li><a href="verjaardagsjubileum.html">Verjaardagsjubileum</a></li>
+          <li><a href="huwelijksjubileum.html">Huwelijksjubileum</a></li>
+          <li><a href="intieme-bruiloft.html">Intieme bruiloft</a></li>
+          <li><a href="babyshower.html">Babyshower</a></li>
         </ul>
       </li>
-      <li><a href="/hoe-werkt-het.html">Hoe werkt het?</a></li>
-      <li><a href="/extras.html">Extra's<span class="nav-mid"> en losse verhuur</span></a></li>
-      <li><a href="/wie-ben-ik.html">Wie ben ik?</a></li>
-      <li><a href="/faq.html"><span class="nav-long">Veelgestelde </span>vragen</a></li>
-      <li><a href="/contact.html">Contact</a></li>
-      <li class="nav-item-reserve"><a href="/reserveren.html">Reserveren</a></li>
+      <li><a href="hoe-werkt-het.html">Hoe werkt het?</a></li>
+      <li><a href="cadeaubon.html">Cadeaubon</a></li>
+      <li><a href="wie-ben-ik.html">Over mij</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li class="nav-item-reserve"><a href="reserveren.html">Reserveren</a></li>
     </ul>
   </nav>
 </header>
@@ -90,7 +103,7 @@
 
   <section class="hero">
     <div class="hero-media photo-tone photo-tone--mocha">
-      <img src="/images/img-25e2bb73.webp" alt="Gedekte tafel in de Mocha Sky-collectie" width="1000" height="667" decoding="async" fetchpriority="high">
+      <img src="/images/hero-lange-tafel-beige-800.webp" srcset="/images/hero-lange-tafel-beige-480.webp 480w, /images/hero-lange-tafel-beige-800.webp 800w, /images/hero-lange-tafel-beige.webp 1204w" alt="Lange gedekte tafel in de Mocha Sky-collectie met een beige tafelkleed met ruches, lichtblauwe placemats en tafellampen" width="1204" height="1599" decoding="async" fetchpriority="high">
     </div>
     <div class="hero-copy">
       <p class="eyebrow">Foutmelding 404</p>
@@ -162,7 +175,7 @@
     </ul>
   </div>
 </footer>
-<script src="/js/site.js?v=14"></script>
+<script src="/js/site.js?v=19"></script>
 
 </body>
 </html>
