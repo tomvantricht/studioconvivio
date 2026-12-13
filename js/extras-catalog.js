@@ -217,7 +217,7 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-tafelkleed-groen-1.webp', alt: 'Gedekte ovale tafel met een groen tafelkleed met ruches onder een licht linnen kleed' },
           { src: 'images/extra-tafelkleed-groen-2.webp', alt: 'Close-up van de groene ruches langs de rand van de tafel' }
         ],
-        name: 'Groen tafelkleed (350 × 170 cm)', tileName: 'Groen tafel­kleed 350 × 170 cm', price: 34.95, unit: 'stuk', stock: 1,
+        name: 'Groen tafelkleed L (350 × 170 cm)', tileName: 'Groen tafel­kleed L 350 × 170 cm', price: 34.95, unit: 'stuk', stock: 1,
         icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M4 12c1.5 2 3 2 4 0s2.5-2 4 0 2.5 2 4 0 2.5-2 4 0"/>' },
       { key: 'tafelkleed-beige-250',
         photos: [
@@ -233,7 +233,7 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-tafelkleed-beige-1.webp', alt: 'Lange gedekte tafel met een beige tafelkleed met ruches en een bruin biesje, met lichtblauwe placemats en hoge boeketten' },
           { src: 'images/extra-tafelkleed-beige-2.webp', alt: 'Close-up van de beige ruches met bruin biesje langs de rand van de tafel' }
         ],
-        name: 'Beige tafelkleed (350 × 170 cm)', tileName: 'Beige tafel­kleed 350 × 170 cm', price: 34.95, unit: 'stuk', stock: 1,
+        name: 'Beige tafelkleed L (350 × 170 cm)', tileName: 'Beige tafel­kleed L 350 × 170 cm', price: 34.95, unit: 'stuk', stock: 1,
         icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M5 12v7M19 12v7"/>' }
     ]
   },
@@ -317,6 +317,7 @@ window.SC_EXTRAS_CATALOG = [
       // Toegevoegd 11-12-2026 (Tom): set van 11 discoballen, €6 per set, 3 sets.
       { key: 'discoballen',
         photos: [
+          { src: 'images/extra-discoballen-wit.webp', alt: 'Discoballen in verschillende formaten, van groot tot heel klein, op een witte achtergrond' },
           { src: 'images/21-diner-discobal-800.webp', alt: 'Discoballen in verschillende formaten op een gedekte tafel' }
         ],
         name: 'Discoballen (set van 11, verschillende formaten)', tileName: 'Disco\u00ADballen (set van 11, verschillende formaten)', price: 8.95, unit: 'set', stock: 3,
