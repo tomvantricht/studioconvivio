@@ -161,7 +161,9 @@
   .sc-package-option:hover .sc-package-card { border-color: var(--ink-faint); }
   .sc-package-option input:checked + .sc-package-card { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
   .sc-package-option input:focus-visible + .sc-package-card { outline: 2px solid var(--mocha-dark); outline-offset: 3px; }
-  .sc-package-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; }
+  .sc-package-card { display: grid; grid-template-columns: 104px 1fr; align-items: center; }
+  .sc-package-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  @media (min-width: 560px) { .sc-package-card { grid-template-columns: 160px 1fr; } }
   .sc-package-body { padding: 14px 16px 16px; }
   .sc-package-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
   .sc-package-head strong { font-family: var(--serif); font-weight: 400; font-size: 20px; }
@@ -675,6 +677,7 @@
             <div class="rsv-visually-hidden" aria-hidden="true">
               <input type="radio" name="mode" value="standard" checked tabindex="-1">
               <input type="radio" name="mode" value="custom" tabindex="-1">
+              <input type="radio" name="mode" value="extras" tabindex="-1">
             </div>
 
             <div id="scStandardBlock">
@@ -682,7 +685,7 @@
                 <label class="sc-package-option">
                   <input type="radio" name="package" value="Moss &amp; Mist" data-price="16.75" data-photo="images/img-044ae929-800.webp" checked>
                   <div class="sc-package-card">
-                    <img class="sc-package-photo" src="images/img-044ae929-800.webp" alt="Gedekte tafel in de Moss &amp; Mist-collectie" width="800" height="533" loading="lazy" decoding="async">
+                    <img class="sc-package-photo" src="images/moss-and-mist-pakket-poster-480.webp?v=1" srcset="images/moss-and-mist-pakket-poster-480.webp?v=1 480w, images/moss-and-mist-pakket-poster-800.webp?v=1 800w" sizes="160px" alt="Overzicht van het Moss &amp; Mist-pakket: tafelkleed met groene ruches, kanten tafelkleed, borden, bestek, glazen, dessertcoupe, cilindervazen en zijdebloemen" width="1600" height="2000" loading="lazy" decoding="async">
                     <div class="sc-package-body">
                       <div class="sc-package-head"><strong>Moss &amp; Mist</strong><span>€16,75 p.p.</span></div>
                       <p>Dinerborden, voorgerechtborden, voorgerechtbestek, bestek, waterglazen, wijnglazen, dessertcoupe, katoenen servetten, tafelkleden (250 × 160 cm)</p>
@@ -692,7 +695,7 @@
                 <label class="sc-package-option">
                   <input type="radio" name="package" value="Mocha Sky" data-price="17.75" data-photo="images/hero-lange-tafel-beige-800.webp">
                   <div class="sc-package-card">
-                    <img class="sc-package-photo" src="images/hero-lange-tafel-beige-800.webp" srcset="images/hero-lange-tafel-beige-480.webp 480w, images/hero-lange-tafel-beige-800.webp 800w, images/hero-lange-tafel-beige.webp 1204w" alt="Lange gedekte tafel in de Mocha Sky-collectie met een beige tafelkleed met ruches, lichtblauwe placemats en tafellampen" width="1204" height="1599" loading="lazy" decoding="async">
+                    <img class="sc-package-photo" src="images/mocha-sky-pakket-poster-bogen-480.webp" srcset="images/mocha-sky-pakket-poster-bogen-480.webp 480w, images/mocha-sky-pakket-poster-bogen-800.webp 800w" sizes="160px" alt="Overzicht van het Mocha Sky-pakket: placemat, borden, bestek, glazen, dessertcoupe, tafellamp, discoballen, zijdebloemen, tafelkleed en servetten" width="1600" height="2000" loading="lazy" decoding="async">
                     <div class="sc-package-body">
                       <div class="sc-package-head"><strong>Mocha Sky</strong><span>€17,75 p.p.</span></div>
                       <p>Dinerborden, voorgerechtborden, voorgerechtbestek, bestek, waterglazen, wijnglazen, dessertcoupe, katoenen servetten, placemats, tafellampen, discoballen, zijdebloemen (verse bloemen in overleg, tegen meerprijs), tafelkleden (250 × 160 cm)</p>
@@ -702,7 +705,7 @@
                 <label class="sc-package-option">
                   <input type="radio" name="package" value="Winter Glow" data-price="17.75" data-photo="images/kerst-tafel-800.webp">
                   <div class="sc-package-card">
-                    <img class="sc-package-photo" src="images/kerst-tafel-800.webp" alt="Gedekte kersttafel in de Winter Glow-collectie met dennenslinger, gedraaide kaarsen, dessertcoupes en servetten met een zilveren ster" width="1600" height="1067" loading="lazy" decoding="async">
+                    <img class="sc-package-photo" src="images/winter-glow-pakket-poster-480.webp?v=4" srcset="images/winter-glow-pakket-poster-480.webp?v=4 480w, images/winter-glow-pakket-poster-800.webp?v=4 800w" sizes="160px" alt="Overzicht van het Winter Glow-pakket: dennenslinger, borden, bestek, glazen met strikje, dessertcoupe, tafelkleed, servetten en cilindervazen" width="1600" height="2000" loading="lazy" decoding="async">
                     <div class="sc-package-body">
                       <div class="sc-package-head"><strong>Winter Glow</strong><span>€17,75 p.p.</span></div>
                       <p>Alles van een complete tafel (zonder placemats), plus lichtgevende dennenslinger met cadeautjes en dennenappels, servetringen, strikjes om de wijnglazen en strikken aan het tafelkleed.</p>
@@ -711,6 +714,12 @@
                 </label>
               </div>
               <p class="rsv-alt">Liever maatwerk? <button type="button" class="rsv-textlink" id="rsvToCustom">Stel je pakket per item samen</button></p>
+              <p class="rsv-alt">Alleen losse spullen huren, zonder tafelpakket? <button type="button" class="rsv-textlink" id="rsvToExtras">Kies alleen losse verhuur</button></p>
+            </div>
+
+            <div id="scExtrasBlock" hidden>
+              <p class="rsv-muted" style="margin:-8px 0 16px;">Je huurt alleen losse spullen, zonder tafelpakket. Servies, glazen, bestek, tafellinnen en decoratie kies je in de stap Extra's. Heb je ze al in je mandje gedaan, dan staan ze daar klaar.</p>
+              <p class="rsv-alt">Toch een complete tafel? <button type="button" class="rsv-textlink" id="rsvExtrasToStandard">Kies een tafelpakket</button></p>
             </div>
 
             <div id="scCustomBlock" hidden>
@@ -1046,6 +1055,7 @@
   var occasionInput = document.getElementById('scOccasion');
   var standardBlock = document.getElementById('scStandardBlock');
   var customBlock = document.getElementById('scCustomBlock');
+  var extrasBlock = document.getElementById('scExtrasBlock');
   var addressField = document.getElementById('scAddressField');
   var streetInput = document.getElementById('scStreet');
   var postcodeInput = document.getElementById('scPostcode');
@@ -1355,6 +1365,9 @@
         if (ev < s || ev > e) return fail('De datum van je feest moet binnen de huurperiode vallen.', startInput);
       }
     }
+    if (n === 3 && getMode() === 'extras' && !ScExtrasShop.summary().lines.length) {
+      return fail("Kies minstens één item om te huren, of kies in stap 1 toch een tafelpakket.", form.querySelector('.sc-shop-check'));
+    }
     if (n === 4) {
       var dRadio = getDeliveryMode();
       // Bij het terugzetten van een concept loopt de adreszoektocht nog; dan telt het ingevulde adres.
@@ -1426,6 +1439,9 @@
     form.querySelector('input[name="mode"][value="' + mode + '"]').checked = true;
     standardBlock.hidden = mode !== 'standard';
     customBlock.hidden = mode !== 'custom';
+    extrasBlock.hidden = mode !== 'extras';
+    var vat = form.querySelector('[data-step="1"] .rsv-vat');
+    if (vat) vat.hidden = mode === 'extras';
     clearStatus();
     recalc();
   }
@@ -1436,6 +1452,19 @@
     if (first) first.focus();
   });
   document.getElementById('rsvToStandard').addEventListener('click', function () {
+    setMode('standard');
+    saveDraft();
+    var pkg = getSelectedPackage();
+    if (pkg) pkg.focus();
+  });
+
+  document.getElementById('rsvToExtras').addEventListener('click', function () {
+    setMode('extras');
+    saveDraft();
+    var b = document.getElementById('rsvExtrasToStandard');
+    if (b) b.focus();
+  });
+  document.getElementById('rsvExtrasToStandard').addEventListener('click', function () {
     setMode('standard');
     saveDraft();
     var pkg = getSelectedPackage();
@@ -1733,6 +1762,7 @@
     'babyshower': 'Babyshower'
   };
   var CUSTOM_PHOTO = 'images/img-728b3f21-800.webp';
+  var EXTRAS_PHOTO = 'images/extra-dinerbord-aardtinten-1-800.webp';
   var lastComputedTotal = null;
   var currentPhoto = heroImg.getAttribute('src');
   // Uitsnijpunt per foto in de brede strook bovenaan de kaart, zodat het
@@ -1850,6 +1880,8 @@
     if (mode === 'standard') {
       perPerson = pkg ? parseFloat(pkg.dataset.price) : 0;
       if (pkg && doneEl.hidden) setHeroPhoto(pkg.dataset.photo);
+    } else if (mode === 'extras') {
+      if (doneEl.hidden) setHeroPhoto(EXTRAS_PHOTO);
     } else {
       checkedItems.forEach(function (el) { perPerson += parseFloat(el.dataset.price); });
       if (doneEl.hidden) setHeroPhoto(CUSTOM_PHOTO);
@@ -1859,7 +1891,7 @@
     var xtraCart = ScCart.read();
     cardsNoteEl.hidden = !CARD_KEYS.some(function (key) { return xtraCart[key] && xtraCart[key].qty > 0; });
     var wantsPhoto = photoRequested();
-    if (currentStep === 3) nextBtn.textContent = (xtraSummary.lines.length || wantsPhoto) ? NEXT_LABELS[3] : 'Overslaan';
+    if (currentStep === 3) nextBtn.textContent = (xtraSummary.lines.length || wantsPhoto || mode === 'extras') ? NEXT_LABELS[3] : 'Overslaan';
     var nXtra = xtraSummary.lines.length;
     var xtraText = nXtra
       ? nXtra + (nXtra === 1 ? ' extra' : " extra's") + ' · ' + (xtraSummary.hasFrom ? 'vanaf ' : '') + fmt(xtraSummary.subtotal)
@@ -1897,7 +1929,11 @@
         ? (pkg ? pkg.value : '')
         : 'Maatwerkpakket (' + checkedItems.length + ' tafel-items)';
 
-      lines.push({ label: labelName + ' × ' + guests + (guests === 1 ? ' persoon' : ' personen') + (holidayPeriod() ? '' : ' (3 dagen)'), price: fmt(baseTableCost), step: 1 });
+      if (mode === 'extras') {
+        lines.push({ label: 'Alleen losse verhuur, geen tafelpakket' + (holidayPeriod() ? '' : ' (3 dagen)'), price: '', step: 1 });
+      } else {
+        lines.push({ label: labelName + ' × ' + guests + (guests === 1 ? ' persoon' : ' personen') + (holidayPeriod() ? '' : ' (3 dagen)'), price: fmt(baseTableCost), step: 1 });
+      }
       if (extraDays > 0) {
         lines.push({ label: 'Extra huurdag' + (extraDays > 1 ? 'en' : '') + ' (' + extraDays + ' × ' + fmt(EXTRA_DAY_PRICE) + ')', price: fmt(extraDaysCost), step: 2 });
       }
@@ -1931,7 +1967,7 @@
 
     // In stap 1 is het aantal personen nog niet gekozen: dan nog geen
     // totaal, alleen de prijs per persoon van de gekozen collectie.
-    var perPersonOnly = currentStep === 1 && doneEl.hidden;
+    var perPersonOnly = currentStep === 1 && doneEl.hidden && mode !== 'extras';
     if (perPersonOnly) {
       var pkgName = mode === 'standard' ? (pkg ? pkg.value : '') : 'Maatwerkpakket (' + checkedItems.length + ' tafel-items)';
       sideLinesEl.innerHTML = renderLines(meta, [{ label: pkgName, price: fmt(perPerson) + ' p.p.' }], false);
@@ -1945,7 +1981,7 @@
       : 'Indicatie incl. btw, exclusief borg';
 
     // Op de foto: de gekozen collectie met de prijs per persoon (het totaal staat onderin).
-    if (doneEl.hidden) pricePill.textContent = (mode === 'standard' ? (pkg ? pkg.value : '') : 'Maatwerk') + ' · ' + fmt(perPerson) + ' p.p.';
+    if (doneEl.hidden) pricePill.textContent = mode === 'extras' ? 'Losse verhuur · ' + totalText : (mode === 'standard' ? (pkg ? pkg.value : '') : 'Maatwerk') + ' · ' + fmt(perPerson) + ' p.p.';
   }
 
   form.addEventListener('input', function (e) {
@@ -2083,7 +2119,7 @@
 
   function restoreDraft(d) {
     var personal = d.personal || {};
-    setMode(d.mode === 'custom' ? 'custom' : 'standard');
+    setMode(d.mode === 'custom' || d.mode === 'extras' ? d.mode : 'standard');
     var pkgRadio = form.querySelector('input[name="package"][value="' + (d.pkg || '').replace(/"/g, '') + '"]');
     if (pkgRadio) pkgRadio.checked = true;
     form.querySelectorAll('.sc-item-check').forEach(function (el) { el.checked = (d.items || []).indexOf(el.value) !== -1; });
@@ -2104,12 +2140,12 @@
   }
   function hasContent(d) {
     var personal = d.personal || {};
-    return d.step > 1 || d.date || personal.name || personal.email || d.mode === 'custom' || d.photo > 0;
+    return d.step > 1 || d.date || personal.name || personal.email || d.mode === 'custom' || d.mode === 'extras' || d.photo > 0;
   }
 
   // ---------------------------------------------------------------
   // Vooraf invullen vanaf andere pagina's:
-  // ?collectie=moss-mist|mocha-sky|winter-glow|maatwerk, ?gelegenheid=21-diner enz.
+  // ?collectie=moss-mist|mocha-sky|winter-glow|maatwerk|los, ?gelegenheid=21-diner enz.
   // en ?fotografie=ja (zet fotografie door Celeste's Visuals alvast aan).
   // ---------------------------------------------------------------
   var PACKAGE_PARAMS = { 'moss-mist': 'Moss & Mist', 'moss-and-mist': 'Moss & Mist', 'mocha-sky': 'Mocha Sky', 'winter-glow': 'Winter Glow' };
@@ -2127,8 +2163,12 @@
     var pers = parseInt(params.get('personen'), 10);
     if (isNaN(pers) && stored) pers = stored.guests;
     if (!isNaN(pers)) { guestsInput.value = String(Math.min(GUESTS.max, Math.max(GUESTS.min, pers))); renderGuests(); }
+    // Alleen extra's in het mandje en geen pakket: alleen losse verhuur.
+    if (!col && !location.search && !(draft && hasContent(draft)) && window.ScPkg && !ScPkg.read() &&
+        ScExtrasShop.summary().lines.length) col = 'los';
     var picked = false;
     if (col === 'maatwerk') { setMode('custom'); picked = true; }
+    else if (col === 'los') { setMode('extras'); picked = true; }
     else if (PACKAGE_PARAMS[col]) {
       setMode('standard');
       var r = form.querySelector('input[name="package"][value="' + PACKAGE_PARAMS[col] + '"]');
@@ -2167,7 +2207,8 @@
 
     var formData = new FormData(form);
     var mode = getMode();
-    formData.append('modus', mode === 'standard' ? 'Standaardpakket' : 'Maatwerkpakket');
+    formData.append('modus', mode === 'standard' ? 'Standaardpakket' : mode === 'extras' ? 'Alleen losse verhuur (geen tafelpakket)' : 'Maatwerkpakket');
+    if (mode === 'extras') formData.set('package', 'Geen (alleen losse verhuur)');
     formData.set('date', longDate(dateInput));
     if (holidayPeriod()) {
       formData.append('days', 'In overleg (feestdagen)');
