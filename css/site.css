@@ -1327,30 +1327,35 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline
 /* ---------------------------------------------------------------------- */
 /* Homepage                                                                */
 /* ---------------------------------------------------------------------- */
-.home-hero { position: relative; min-height: clamp(400px, 56vh, 520px); display: flex; align-items: center; overflow: hidden; }
-.home-hero-media { position: absolute; inset: 0; }
+.home-hero { position: relative; }
+.home-hero-media { position: relative; height: clamp(400px, 58vh, 540px); display: flex; align-items: flex-end; overflow: hidden; }
+.home-hero-media picture { position: absolute; inset: 0; }
 .home-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
-.home-hero .wrap { position: relative; width: 100%; padding-top: 36px; padding-bottom: 36px; }
-.home-hero-card { max-width: 580px; padding: clamp(24px, 3vw, 34px) clamp(26px, 3.4vw, 40px); display: flex; flex-direction: column; gap: 14px; }
-.home-hero-card h1 { font-size: clamp(36px, 4vw, 48px); line-height: 1.03; }
-.home-hero-card .lede { font-size: 17px; line-height: 1.6; color: var(--ink); }
-.home-hero-card .hero-actions { align-items: center; }
+.home-hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(31,14,12,.55) 62%, rgba(31,14,12,.82)); }
+.home-hero-title { position: relative; z-index: 1; width: 100%; padding-bottom: 36px; }
+.home-hero-title h1 { max-width: 760px; font-size: clamp(42px, 5vw, 62px); line-height: 1.03; color: var(--papier); text-shadow: 0 1px 14px rgba(0,0,0,.35); }
+.home-hero-title h1 em { color: var(--boter); }
+.home-hero-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px 56px; padding-top: 30px; padding-bottom: 6px; }
+.home-hero-body .lede { max-width: 62ch; font-size: 17px; line-height: 1.6; color: var(--ink); }
+.home-hero-body .hero-actions { margin: 0; align-items: center; gap: 12px 16px; }
+/* Tweede knop in de huisstijl: stippelkader zoals de kaders op de site */
+.home-hero-body .btn-outline { border: 2px dotted var(--salie); background: transparent; color: var(--ink); }
+.home-hero-body .btn-outline:hover { background: var(--creme); border-color: var(--ink); color: var(--ink); }
+@media (max-width: 900px) { .home-hero-body { grid-template-columns: 1fr; } }
 @media (max-width: 640px) {
-  .home-hero { min-height: 0; flex-direction: column; align-items: stretch; }
-  /* Mobiel: een lagere foto met de boeketten in beeld en een compact
-     tekstvak, zodat de tafelpakketten al op het eerste scherm beginnen. */
-  .home-hero-media { position: relative; height: 230px; }
-  .home-hero-media img { object-position: 50% 14%; }
-  .home-hero .wrap { padding-top: 0; padding-bottom: 8px; margin-top: -92px; }
-  .home-hero-card { padding: 18px 18px 20px; gap: 10px; }
-  .home-hero-card .kicker, .home-hero-card .hero-actions .script { display: none; }
-  .home-hero-card h1 { font-size: 30px; }
-  .home-hero-card .lede { font-size: 15.5px; line-height: 1.5; }
-  .home-hero-card .hero-actions { gap: 8px; justify-content: center; margin-top: 4px; }
-  .home-hero-card .hero-actions .btn:first-child { flex-basis: 100%; justify-content: center; min-height: 46px; }
-  /* Tweede knop in de huisstijl: stippelkader zoals de kaders op de site */
-  .home-hero-card .hero-actions .btn-outline { flex-basis: 100%; justify-content: center; min-height: 42px; padding: 8px 16px; border: 2px dotted var(--salie); background: transparent; color: var(--ink); }
-  .home-hero-card .hero-actions .btn-outline:hover { background: var(--creme); border-color: var(--ink); color: var(--ink); }
+  /* Mobiel: lagere foto met de boeketten in beeld; tafelpakketten beginnen
+     dan al op het eerste scherm. */
+  .home-hero-media { height: 300px; }
+  .home-hero-media img { object-position: 50% 10%; }
+  .home-hero-title { padding-bottom: 18px; }
+  .home-hero-body .script { display: none; }
+  .home-hero-title h1 { font-size: 31px; }
+  .home-hero-body { gap: 12px; padding-top: 16px; padding-bottom: 4px; }
+  .home-hero-body .lede { font-size: 15.5px; line-height: 1.5; }
+  .home-hero-body .hero-actions { gap: 8px; justify-content: center; padding-top: 14px; border-top: 3px dotted var(--salie); }
+  .home-hero-body .hero-actions .btn { flex-basis: 100%; justify-content: center; }
+  .home-hero-body .btn:first-child { min-height: 46px; }
+  .home-hero-body .btn-outline { min-height: 42px; padding: 8px 16px; }
   #pakketten { padding-top: 28px; }
 }
 
