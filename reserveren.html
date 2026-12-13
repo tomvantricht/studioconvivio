@@ -2295,7 +2295,7 @@
     var body = 'Mijn reserveringsaanvraag bij Studio Convivio\n\n' + summaryAsText(document.getElementById('rsvDoneSummary')) +
       '\n\n' + contactLines.join('\n') +
       '\n\nStudio Convivio bevestigt de aanvraag binnen 2 dagen voorlopig. Vragen? Mail naar info@studio-convivio.nl.';
-    document.getElementById('rsvMailCopy').href = 'mailto:' + encodeURIComponent(email) +
+    document.getElementById('rsvMailCopy').href = 'mailto:' + encodeURIComponent(email).replace(/%40/g, '@') +
       '?subject=' + encodeURIComponent('Mijn reserveringsaanvraag bij Studio Convivio') +
       '&body=' + encodeURIComponent(body);
     resetAll();

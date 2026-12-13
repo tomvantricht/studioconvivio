@@ -350,15 +350,38 @@
     });
     document.getElementById('gfDoneNext').textContent = 'Je krijgt zo snel mogelijk een betaalverzoek per mail' + (email ? ' naar ' + email : '') + '. ' +
       (byPost() ? 'Is het betaald, dan gaat de handgemaakte kaart zo snel mogelijk op de post.' : 'Is het betaald, dan heb je de bon binnen 24 uur in je mail.');
-    // Kopie per e-mail: opent het mailprogramma van de koper met de samenvatting,
-    // gericht aan het eigen adres. (Een automatische bevestiging vanuit
-    // Web3Forms vraagt een betaald abonnement.)
+    // Kopie per e-mail aan het eigen adres. (Een automatische bevestiging
+    // vanuit Web3Forms vraagt een betaald abonnement.)
     var body = 'Mijn aanvraag voor een cadeaubon bij Studio Convivio\n\n' + summaryText() +
       '\n\n' + name + '\n' + email +
       '\n\nStudio Convivio stuurt je een betaalverzoek per mail. De bon is 2 jaar geldig. Vragen? Mail naar info@studio-convivio.nl.';
-    document.getElementById('gfMailCopy').href = 'mailto:' + encodeURIComponent(email) +
-      '?subject=' + encodeURIComponent('Mijn aanvraag cadeaubon bij Studio Convivio') +
-      '&body=' + encodeURIComponent(body);
+    var link = document.getElementById('gfMailCopy');
+    var web = webmailLink(email, 'Mijn aanvraag cadeaubon bij Studio Convivio', body);
+    link.href = web || mailtoLink(email, 'Mijn aanvraag cadeaubon bij Studio Convivio', body);
+    if (web) { link.target = '_blank'; link.rel = 'noopener'; }
+    else { link.removeAttribute('target'); link.removeAttribute('rel'); }
+  }
+
+  // Een mailto-link doet niets als er geen mailprogramma is ingesteld, en
+  // veel mensen mailen in de browser. Voor de grote webmaildiensten openen we
+  // daarom direct een nieuw bericht in die webmail; anders mailto.
+  function webmailLink(email, subject, body) {
+    var e = encodeURIComponent, domain = (email.split('@')[1] || '').toLowerCase();
+    if (/^(gmail|googlemail)\.com$/.test(domain)) {
+      return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + e(email) + '&su=' + e(subject) + '&body=' + e(body);
+    }
+    if (/^(outlook|hotmail|live|msn)\.(com|nl|be)$/.test(domain)) {
+      return 'https://outlook.live.com/mail/0/deeplink/compose?to=' + e(email) + '&subject=' + e(subject) + '&body=' + e(body);
+    }
+    if (/^(yahoo\.(com|nl|be)|ymail\.com)$/.test(domain)) {
+      return 'https://compose.mail.yahoo.com/?to=' + e(email) + '&subject=' + e(subject) + '&body=' + e(body);
+    }
+    return '';
+  }
+  // Het @ niet coderen: sommige mailprogramma's openen een adres met %40 niet.
+  function mailtoLink(email, subject, body) {
+    return 'mailto:' + encodeURIComponent(email).replace(/%40/g, '@') +
+      '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
   function showFallback() {
