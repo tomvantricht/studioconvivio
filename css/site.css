@@ -1818,3 +1818,23 @@ body .coll-hero-media.pat-holder .shot:has(> a.slide-poster) { aspect-ratio: 4 /
   .ig-card { flex-basis: 44%; }
   .ig-card span { font-size: 13.5px; }
 }
+
+/* ---------------------------------------------------------------------- */
+/* Collectiekaarten op andere pagina's: pakketposters zoals op de homepage */
+/* (13-12-2026). Op mobiel opzij vegen, net als de tafelpakketten.         */
+/* ---------------------------------------------------------------------- */
+body .mini-collection-photo.coll-poster,
+body .hw-coll-heads .shot.coll-poster { aspect-ratio: auto; padding: 14px; border-radius: var(--r-frame); overflow: hidden; margin-bottom: 18px; }
+body .mini-collection-photo.coll-poster img,
+body .hw-coll-heads .shot.coll-poster img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; }
+@media (max-width: 640px) {
+  body .mini-collections,
+  body .hw-coll-heads { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 0 calc(-1 * var(--edge)); padding: 0 var(--edge) 6px; scroll-padding: 0 var(--edge); }
+  body .mini-collections::-webkit-scrollbar,
+  body .hw-coll-heads::-webkit-scrollbar { display: none; }
+  body .mini-collections > *,
+  body .hw-coll-heads > * { flex: 0 0 78%; scroll-snap-align: start; }
+  body .mini-collection-photo.coll-poster,
+  body .hw-coll-heads .shot.coll-poster { padding: 10px; }
+}
