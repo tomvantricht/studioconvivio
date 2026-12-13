@@ -1548,6 +1548,9 @@ body.cart-open { overflow: hidden; }
 .gift-status { font-size: 14.5px; }
 .gift-done { padding: 28px; display: flex; flex-direction: column; gap: 10px; }
 .gift-done[hidden] { display: none; }
+.gift-done-summary { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 6px 0 4px; padding: 14px 0; border-top: 2px dotted var(--salie); border-bottom: 2px dotted var(--salie); font-size: 15px; }
+.gift-done-summary dt { font-weight: 600; }
+.gift-done-summary dd { margin: 0; overflow-wrap: anywhere; }
 
 .faq-q { font-size: 21px; font-weight: 500; }
 .pk-card-media img, .fav-card img, .occ-tile img, .polaroids img, .promo > img { height: auto; }

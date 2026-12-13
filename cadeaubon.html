@@ -218,8 +218,15 @@
         </form>
 
         <div class="gift-done dotframe" id="gfDone" hidden tabindex="-1">
-          <h2 style="font-size:32px">Dank je wel!</h2>
-          <p>Je aanvraag voor de cadeaubon is binnen. Je krijgt zo snel mogelijk een betaalverzoek per mail.</p>
+          <h2 style="font-size:32px" id="gfDoneTitle">Dank je wel!</h2>
+          <p>Je aanvraag voor de cadeaubon is binnen. Hieronder zie je wat we hebben ontvangen.</p>
+          <dl class="gift-done-summary" id="gfDoneSummary"></dl>
+          <p class="gift-steps" id="gfDoneNext">Je krijgt zo snel mogelijk een betaalverzoek per mail. Is het betaald, dan heb je de bon binnen 24 uur in je mail.</p>
+          <p class="gift-steps">Je krijgt geen automatische bevestigingsmail. Wil je dit bewaren? Mail jezelf een kopie.</p>
+          <div class="hero-actions" style="margin-top:6px;align-items:center;gap:12px 20px">
+            <a class="btn btn-outline" id="gfMailCopy" href="#">Mail mezelf een kopie</a>
+            <a class="link" href="index.html">Terug naar home</a>
+          </div>
         </div>
       </div>
     </div>
@@ -319,10 +326,43 @@
   form.querySelectorAll('input[name="bezorging"]').forEach(function (r) { r.addEventListener('change', render); });
   render();
 
+  // Samenvatting van de aanvraag: voor de mail-terugval en het eindscherm.
+  function summary() {
+    var rows = [['Bedrag', fmt(amount())],
+      ['Ontvangen', byPost() ? 'Handgemaakte kaart per post (+ €4,55)' : 'Per e-mail (pdf)'],
+      ['Totaal', fmt(amount() + (byPost() ? POST : 0))],
+      ['Voor', to.value.trim()], ['Van', from.value.trim()], ['Boodschap', msg.value.trim() || '–']];
+    if (byPost()) rows.push(['Adres', ['gfStreet', 'gfPostcode', 'gfCity'].map(function (id) { return document.getElementById(id).value.trim(); }).join(', ')]);
+    return rows;
+  }
+  function summaryText() { return summary().map(function (r) { return r[0] + ': ' + r[1]; }).join('\n'); }
+
+  function showDone() {
+    var name = document.getElementById('gfName').value.trim();
+    var email = document.getElementById('gfEmail').value.trim();
+    document.getElementById('gfDoneTitle').textContent = name ? 'Dank je wel, ' + name.split(' ')[0] + '!' : 'Dank je wel!';
+    var dl = document.getElementById('gfDoneSummary');
+    dl.textContent = '';
+    summary().forEach(function (r) {
+      var dt = document.createElement('dt'); dt.textContent = r[0];
+      var dd = document.createElement('dd'); dd.textContent = r[1];
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+    document.getElementById('gfDoneNext').textContent = 'Je krijgt zo snel mogelijk een betaalverzoek per mail' + (email ? ' naar ' + email : '') + '. ' +
+      (byPost() ? 'Is het betaald, dan gaat de handgemaakte kaart zo snel mogelijk op de post.' : 'Is het betaald, dan heb je de bon binnen 24 uur in je mail.');
+    // Kopie per e-mail: opent het mailprogramma van de koper met de samenvatting,
+    // gericht aan het eigen adres. (Een automatische bevestiging vanuit
+    // Web3Forms vraagt een betaald abonnement.)
+    var body = 'Mijn aanvraag voor een cadeaubon bij Studio Convivio\n\n' + summaryText() +
+      '\n\n' + name + '\n' + email +
+      '\n\nStudio Convivio stuurt je een betaalverzoek per mail. De bon is 2 jaar geldig. Vragen? Mail naar info@studio-convivio.nl.';
+    document.getElementById('gfMailCopy').href = 'mailto:' + encodeURIComponent(email) +
+      '?subject=' + encodeURIComponent('Mijn aanvraag cadeaubon bij Studio Convivio') +
+      '&body=' + encodeURIComponent(body);
+  }
+
   function showFallback() {
-    var lines = ['Aanvraag cadeaubon', 'Bedrag: ' + fmt(amount()), 'Ontvangen: ' + (byPost() ? 'handgemaakte kaart per post (+ €4,55)' : 'per e-mail'),
-      'Voor: ' + to.value.trim(), 'Van: ' + from.value.trim(), 'Boodschap: ' + msg.value.trim()];
-    if (byPost()) lines.push('Adres: ' + ['gfStreet', 'gfPostcode', 'gfCity'].map(function (id) { return document.getElementById(id).value.trim(); }).join(', '));
+    var lines = ['Aanvraag cadeaubon', summaryText()];
     lines.push('', document.getElementById('gfName').value.trim(), document.getElementById('gfEmail').value.trim());
     document.getElementById('gfMailFallbackLink').href = 'mailto:info@studio-convivio.nl?subject=' + encodeURIComponent('Aanvraag cadeaubon') + '&body=' + encodeURIComponent(lines.join('\n'));
     fallback.hidden = false;
@@ -339,6 +379,7 @@
     var data = new FormData(form);
     data.set('bezorging', byPost() ? 'Handgemaakte kaart per post (+ €4,55)' : 'Per e-mail (pdf)');
     ScFormSend.send(data).then(function () {
+      showDone();
       form.hidden = true;
       var done = document.getElementById('gfDone');
       done.hidden = false;
