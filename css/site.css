@@ -1841,3 +1841,11 @@ body .hw-coll-heads .shot.coll-poster img { width: 100%; height: auto; aspect-ra
   body .mini-collection-photo.coll-poster,
   body .hw-coll-heads .shot.coll-poster { padding: 10px; }
 }
+
+/* "Liever iets lichters/warmers?" op de collectiepagina's: pakketposter   */
+/* zoals op de homepage (18-12-2026).                                      */
+body .next-coll .shot.coll-poster { display: block; aspect-ratio: auto; max-height: none; width: 100%; max-width: 300px; padding: 14px; border-radius: var(--r-frame); overflow: hidden; }
+body .next-coll .shot.coll-poster.pat-strepen { background: var(--pal-blauw); }
+body .next-coll .shot.coll-poster.pat-stippen-mocha { background: var(--pal-espresso); }
+body .next-coll .shot.coll-poster img { height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; }
+@media (max-width: 640px) { body .next-coll .shot.coll-poster { padding: 10px; max-width: 260px; } }
