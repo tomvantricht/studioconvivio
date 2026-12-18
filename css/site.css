@@ -1849,3 +1849,7 @@ body .next-coll .shot.coll-poster.pat-strepen { background: var(--pal-blauw); }
 body .next-coll .shot.coll-poster.pat-stippen-mocha { background: var(--pal-espresso); }
 body .next-coll .shot.coll-poster img { height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; }
 @media (max-width: 640px) { body .next-coll .shot.coll-poster { padding: 10px; max-width: 260px; } }
+
+/* Hero kersttafel (18-12-2026): staande foto, op desktop de strook met de */
+/* dennenslinger en de coupes. Mobiel gebruikt een eigen uitsnede.          */
+@media (min-width: 641px) { .home-hero-media img.hero-img--kerst { object-position: 50% 45%; } }
