@@ -126,8 +126,7 @@ window.SC_EXTRAS_CATALOG = [
     items: [
       { key: 'bestekset',
         photos: [
-          { src: 'images/extra-bestekset-wit.webp', alt: 'Zesdelige bestekset van glanzend rvs met rechte stelen: lepel, dessertlepel, vork, voorgerechtvork, mes en voorgerechtmes, op een witte achtergrond' },
-          { src: 'images/extra-bestekset-1.webp', alt: 'Zesdelige bestekset van glanzend rvs met rechte stelen: lepel, dessertlepel, vork, voorgerechtvork, mes en voorgerechtmes op een houten tafel' }
+          { src: 'images/extra-bestekset-wit.webp', alt: 'Zesdelige bestekset van glanzend rvs met rechte stelen: lepel, dessertlepel, vork, voorgerechtvork, mes en voorgerechtmes, op een witte achtergrond' }
         ],
         name: 'Bestekset (6-delig)', tileName: 'Bestek­set (6‑delig)', price: 4.95, unit: 'set', stock: 30, perGuest: true,
         icon: '<path d="M7 3v18M4.5 3v5a2.5 2.5 0 005 0V3M16.5 3c-2 2.5-2 7.5 0 9.5V21"/>' }
@@ -138,24 +137,19 @@ window.SC_EXTRAS_CATALOG = [
     items: [
       { key: 'champagneglazen',
         photos: [
-          { src: 'images/extra-champagneglas-wit.webp', alt: 'Champagneglas met een slanke, rechte kelk, op een witte achtergrond' },
-          { src: 'images/extra-champagneglas-1.webp', alt: 'Champagneglas met slanke kelk op houten tafel' },
-          { src: 'images/extra-champagneglas-2.webp', alt: 'Drie champagneglazen naast elkaar' }
+          { src: 'images/extra-champagneglas-wit.webp', alt: 'Champagneglas met een slanke, rechte kelk, op een witte achtergrond' }
         ],
         name: 'Champagneglazen', tileName: 'Champagne\u00ADglazen', price: 0.75, unit: 'stuk', stock: 50, perGuest: true,
         icon: '<path d="M10.5 3h3l-.6 10a1 2.2 0 01-1.8 0L10.5 3zM12 13v6M9 21h6"/>' },
       { key: 'dessertcoupes',
         photos: [
-          { src: 'images/extra-dessertcoupe-wit.webp', alt: 'Glazen dessertcoupe met een geweven structuur en een bolle voet, op een witte achtergrond' },
-          { src: 'images/extra-dessertcoupe-1.webp', alt: 'Glazen dessertcoupe met een geweven structuur en een bolle voet, op een houten tafel' },
-          { src: 'images/extra-dessertcoupe-2.webp', alt: 'Twee glazen dessertcoupes naast elkaar op een houten tafel' }
+          { src: 'images/extra-dessertcoupe-wit.webp', alt: 'Glazen dessertcoupe met een geweven structuur en een bolle voet, op een witte achtergrond' }
         ],
         name: 'Glazen dessertcoupe', tileName: 'Glazen dessert­coupe', price: 2.50, unit: 'stuk', stock: 30, perGuest: true,
         icon: '<path d="M5 6h14c0 4-3 6-7 6s-7-2-7-6zM12 12v5M8 20h8"/>' },
       { key: 'waterglazen',
         photos: [
           { src: 'images/extra-waterglas-wit.webp', alt: 'Waterglas zonder voet dat naar onderen smaller wordt, op een witte achtergrond' },
-          { src: 'images/extra-waterglas-1.webp', alt: 'Waterglas zonder voet dat naar onderen smaller wordt, op een houten tafel' },
           { src: 'images/extra-waterglas-2.webp', caption: 'Inspiratie', alt: 'Inspiratie: tafel met een wit kanten tafelkleed, waterglazen, wijnglazen met strikjes, drijfkaarsen in cilindervazen en discoballen' }
         ],
         name: 'Waterglas', tileName: 'Waterglas', price: 1.25, unit: 'stuk', stock: 30, perGuest: true,
@@ -163,7 +157,6 @@ window.SC_EXTRAS_CATALOG = [
       { key: 'wittewijnglazen',
         photos: [
           { src: 'images/extra-wittewijnglas-wit.webp', alt: 'Wittewijnglas met een hoge, rechte kelk en een slanke steel, op een witte achtergrond' },
-          { src: 'images/extra-wittewijnglas-1.webp', alt: 'Wittewijnglas met een hoge, rechte kelk en een slanke steel, tegen een donkere achtergrond' },
           { src: 'images/extra-wittewijnglas-2.webp', caption: 'Inspiratie', alt: 'Inspiratie: steel van een wijnglas met een ivoorkleurig satijnen strikje, op een wit kanten tafelkleed' }
         ],
         name: 'Wittewijnglas', tileName: 'Witte­wijnglas', price: 1.25, unit: 'stuk', stock: 30, perGuest: true,
@@ -205,17 +198,13 @@ window.SC_EXTRAS_CATALOG = [
       // eigen item zodat de voorraad per maat klopt.
       { key: 'tafelkleed-groen-250',
         photos: [
-          { src: 'images/extra-tafelkleed-groen-wit.webp', alt: 'Groen tafelkleed met ruches en een bruin biesje, opgevouwen, op een witte achtergrond' },
-          { src: 'images/extra-tafelkleed-groen-1.webp', alt: 'Gedekte ovale tafel met een groen tafelkleed met ruches onder een licht linnen kleed' },
-          { src: 'images/extra-tafelkleed-groen-2.webp', alt: 'Close-up van de groene ruches langs de rand van de tafel' }
+          { src: 'images/extra-tafelkleed-groen-wit.webp', alt: 'Groen tafelkleed met ruches en een bruin biesje, opgevouwen, op een witte achtergrond' }
         ],
         name: 'Groen tafelkleed (250 × 160 cm)', tileName: 'Groen tafel­kleed 250 × 160 cm', price: 24.95, unit: 'stuk', stock: 2,
         icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M4 12c1.5 2 3 2 4 0s2.5-2 4 0 2.5 2 4 0 2.5-2 4 0"/>' },
       { key: 'tafelkleed-groen-350',
         photos: [
-          { src: 'images/extra-tafelkleed-groen-wit.webp', alt: 'Groen tafelkleed met ruches en een bruin biesje, opgevouwen, op een witte achtergrond' },
-          { src: 'images/extra-tafelkleed-groen-1.webp', alt: 'Gedekte ovale tafel met een groen tafelkleed met ruches onder een licht linnen kleed' },
-          { src: 'images/extra-tafelkleed-groen-2.webp', alt: 'Close-up van de groene ruches langs de rand van de tafel' }
+          { src: 'images/extra-tafelkleed-groen-wit.webp', alt: 'Groen tafelkleed met ruches en een bruin biesje, opgevouwen, op een witte achtergrond' }
         ],
         name: 'Groen tafelkleed L (350 × 170 cm)', tileName: 'Groen tafel­kleed L 350 × 170 cm', price: 34.95, unit: 'stuk', stock: 1,
         icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M4 12c1.5 2 3 2 4 0s2.5-2 4 0 2.5 2 4 0 2.5-2 4 0"/>' },
@@ -259,16 +248,13 @@ window.SC_EXTRAS_CATALOG = [
         icon: '<path d="M12 12L5 8v8zM12 12l7-4v8zM12 12l-2 7M12 12l2 7"/>' },
       { key: 'tafellampen',
         photos: [
-          { src: 'images/extra-tafellamp-wit.webp', alt: 'Tafellamp van geborsteld metaal met een ronde kap, op een witte achtergrond' },
-          { src: 'images/img-2fb20330.webp', alt: 'Tafellamp, aan in het donker' },
-          { src: 'images/img-2b8e7039.webp', alt: 'Tafellamp op tafel bij daglicht' }
+          { src: 'images/extra-tafellamp-wit.webp', alt: 'Tafellamp van geborsteld metaal met een ronde kap, op een witte achtergrond' }
         ],
         name: 'Tafellampen', tileName: 'Tafel\u00ADlampen', price: 5.95, unit: 'stuk', stock: 4,
         icon: '<circle cx="12" cy="9" r="6"/><path d="M9 20h6M10 15.5l-1.5 4.5M14 15.5l1.5 4.5"/>' },
       { key: 'zijdebloemen',
         photos: [
-          { src: 'images/extra-zijdebloemen-wit.webp', alt: 'Boeket van zijdebloemen in groen, wit en lila in een glazen vaas, op een witte achtergrond' },
-          { src: 'images/extra-zijdebloemen-1.webp', alt: 'Boeket van zijdebloemen in groen, wit en lila in een glazen vaas' }
+          { src: 'images/extra-zijdebloemen-wit.webp', alt: 'Boeket van zijdebloemen in groen, wit en lila in een glazen vaas, op een witte achtergrond' }
         ],
         name: 'Zijdebloemen (boeket)', tileName: 'Zijde\u00ADbloemen (boeket)', price: 12.95, unit: 'bos', stock: 2,
         icon: '<path d="M12 3v10M12 13c-3 0-5 2-5 5M12 13c3 0 5 2 5 5M7 18h10"/>' },
