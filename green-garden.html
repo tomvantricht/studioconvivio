@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Garden Collectie | Tafelstyling | Studio Convivio</title>
+<meta name="description" content="Green Garden: romantisch gedekt in wit en varengroen. Borden met een golvende groene rand, een wit kleed met ruches, bloemen en tafellampen. €17,75 p.p.">
+<link rel="canonical" href="https://www.studio-convivio.nl/green-garden">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Studio Convivio">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Green Garden Collectie | Tafelstyling | Studio Convivio">
+<meta property="og:description" content="Green Garden: romantisch gedekt in wit en varengroen. Borden met een golvende groene rand, een wit kleed met ruches, bloemen en tafellampen. €17,75 p.p.">
+<meta property="og:url" content="https://www.studio-convivio.nl/green-garden">
+<meta property="og:image" content="https://www.studio-convivio.nl/images/og-green-garden.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="images/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+<link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=40">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Green Garden tafelpakket",
+  "description": "Green Garden: romantisch gedekt in wit en varengroen. Borden met een golvende groene rand, een wit kleed met ruches, bloemen en tafellampen. €17,75 p.p.",
+  "image": "https://www.studio-convivio.nl/images/green-garden-pakket-poster-1200.webp",
+  "brand": {
+    "@type": "Brand",
+    "name": "Studio Convivio"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://www.studio-convivio.nl/green-garden",
+    "price": "17.75",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock",
+    "eligibleQuantity": {
+      "@type": "QuantitativeValue",
+      "unitText": "per persoon"
+    },
+    "seller": {
+      "@type": "LocalBusiness",
+      "name": "Studio Convivio",
+      "@id": "https://www.studio-convivio.nl/#studio-convivio"
+    }
+  }
+}
+</script>
+<style>
+/* ---- Pagina-specifiek: Green Garden ---------------------------------- */
+
+.coll-hero { padding: clamp(40px, 6vw, 72px) 0 clamp(36px, 5vw, 56px); }
+.coll-hero-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .coll-hero-inner { grid-template-columns: 0.82fr 1.05fr; }
+}
+.coll-hero h1 { font-size: clamp(36px, 4.4vw, 54px); margin-top: 12px; }
+.coll-hero .sub {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--moss-dark);
+}
+.coll-hero .lede { margin-top: 22px; font-size: 17px; color: var(--ink-soft); max-width: 48ch; }
+.coll-hero .body { margin-top: 14px; color: var(--ink-soft); max-width: 48ch; }
+
+.coll-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  max-width: 48ch;
+}
+.coll-price .amount { font-family: var(--serif); font-size: 28px; color: var(--ink); }
+.coll-price .unit { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+.coll-price .vat-note { flex-basis: 100%; margin-top: 0; }
+.coll-hero .hero-actions { margin-top: 24px; }
+
+.coll-hero-media { position: relative; order: -1; }
+@media (min-width: 900px) { .coll-hero-media { order: 0; } }
+.coll-hero-media .frame {
+  position: absolute;
+  top: -14px; left: -14px;
+  width: 100%; height: 100%;
+  border: 1px solid var(--moss);
+  z-index: 0;
+}
+.coll-hero-media .shot {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 4 / 5;
+  max-height: 460px;
+  margin-right: auto;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+.coll-hero-media .shot img { width: 100%; height: 100%; object-fit: cover; }
+
+.coll-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.coll-strip figure { margin: 0; }
+.coll-strip .shot { aspect-ratio: 1 / 1; overflow: hidden; background: var(--paper-deep); }
+.coll-strip img { width: 100%; height: 100%; object-fit: cover; }
+.coll-strip figcaption {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+@media (max-width: 620px) { .coll-strip { grid-template-columns: repeat(2, 1fr); } .coll-strip figure:last-child { display: none; } }
+
+.include-layout { display: grid; grid-template-columns: 1fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
+@media (min-width: 860px) { .include-layout { grid-template-columns: 0.8fr 1fr; } }
+.include-note { font-size: 16px; color: var(--ink-soft); }
+.include-note h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 14px; }
+.include-cols li::before {
+  content: "";
+  display: inline-block;
+  width: 4px; height: 4px;
+  margin-right: 12px;
+  vertical-align: middle;
+  background: var(--moss);
+  transform: rotate(45deg);
+}
+.fineprint { margin-top: 28px; color: var(--ink-faint); font-size: 13px; max-width: 60ch; }
+
+.next-coll { display: grid; grid-template-columns: 1fr; gap: clamp(24px, 4vw, 48px); align-items: center; }
+@media (min-width: 860px) { .next-coll { grid-template-columns: 0.7fr 1fr; } }
+.next-coll .shot { aspect-ratio: 4 / 3; max-height: 260px; overflow: hidden; background: var(--paper-deep); }
+.next-coll .shot img { width: 100%; height: 100%; object-fit: cover; }
+</style>
+<!-- Microsoft Clarity: zonder cookies (consent geweigerd), formuliervelden worden gemaskeerd.
+     Pas geladen als de pagina klaar is en de browser even niets doet, zodat het
+     script het opbouwen van de pagina niet vertraagt. -->
+<script>
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    function load(){
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    }
+    function idle(){ if (c.requestIdleCallback) c.requestIdleCallback(load, { timeout: 3000 }); else setTimeout(load, 1500); }
+    if (l.readyState === "complete") idle(); else c.addEventListener("load", idle);
+  })(window, document, "clarity", "script", "z36smzb7r6");
+  clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" });
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.studio-convivio.nl/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Green Garden",
+      "item": "https://www.studio-convivio.nl/green-garden"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#inhoud">Naar de inhoud</a>
+
+<div class="announce-bar" id="announceBar">
+  <button type="button" class="announce-bar-prev" aria-label="Vorige melding" aria-controls="announceList">&lsaquo;</button>
+  <ul class="announce-bar-list" id="announceList" aria-label="Goed om te weten">
+    <li class="is-active">3 dagen in huis, dus geen haast</li>
+    <li>Nu ook fotografie bij je tafel <a href="samenwerking-celeste.html">Bekijk</a></li>
+    <li>Compleet: servies, glas en linnen</li>
+    <li>Binnen 2 dagen voorlopig bevestigd</li>
+  </ul>
+  <button type="button" class="announce-bar-next" aria-label="Volgende melding" aria-controls="announceList">&rsaquo;</button>
+</div>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <p class="header-tagline">Tafelstyling &amp; verhuur</p>
+    <a class="brand" href="index.html">
+      <img class="logo-img logo-img--onlight" src="images/logo-480.webp" srcset="images/logo-240.webp 240w, images/logo-480.webp 480w, images/logo.webp 911w" sizes="168px" alt="Studio Convivio" width="911" height="369">
+      <small>Tafelstyling &amp; verhuur</small>
+    </a>
+    <div class="header-actions">
+      <button type="button" class="header-cart" aria-label="Mandje openen" aria-controls="mandje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.5 11h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="cart-label">Mandje</span><span class="cart-count" data-cart-count>0</span></button>
+      <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdnavigatie">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="site-nav" id="hoofdnavigatie" aria-label="Hoofdnavigatie">
+    <ul>
+      <li class="nav-group is-current">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-pakketten">Tafelpakketten</button>
+        <ul class="nav-sub" id="nav-pakketten">
+          <li><a href="moss-and-mist.html">Moss &amp; Mist</a></li>
+          <li><a href="mocha-sky.html">Mocha Sky</a></li>
+          <li><a href="winter-glow.html">Winter Glow</a></li>
+          <li><a href="green-garden.html" aria-current="page">Green Garden</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-extras"><span>Extra's<span class="nav-mid"> en losse verhuur</span></span></button>
+        <ul class="nav-sub" id="nav-extras">
+          <li><a href="extras.html#servies">Servies</a></li>
+          <li><a href="extras.html#bestek">Bestek</a></li>
+          <li><a href="extras.html#glaswerk">Glaswerk</a></li>
+          <li><a href="extras.html#tafellinnen">Tafellinnen</a></li>
+          <li><a href="extras.html#decoratie">Decoratie &amp; licht</a></li>
+          <li class="nav-sub-all"><a href="extras.html">Alle extra's en losse verhuur</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-gelegenheden">Gelegenheden</button>
+        <ul class="nav-sub" id="nav-gelegenheden">
+          <li><a href="kerst-en-feestdagen.html">Kerst &amp; feestdagen</a></li>
+          <li><a href="21-diner.html">21-diner</a></li>
+          <li><a href="verjaardagsjubileum.html">Verjaardagsjubileum</a></li>
+          <li><a href="huwelijksjubileum.html">Huwelijksjubileum</a></li>
+          <li><a href="intieme-bruiloft.html">Intieme bruiloft</a></li>
+          <li><a href="babyshower.html">Babyshower</a></li>
+        </ul>
+      </li>
+      <li><a href="hoe-werkt-het.html">Hoe werkt het?</a></li>
+      <li><a href="cadeaubon.html">Cadeaubon</a></li>
+      <li><a href="wie-ben-ik.html">Over mij</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li class="nav-item-reserve"><a href="reserveren.html">Reserveren</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="inhoud">
+
+  <section class="coll-hero">
+    <div class="wrap coll-hero-inner">
+      <div>
+        <h1>Green Garden</h1>
+        <p class="sub">Romantisch gedekt in wit en varengroen</p>
+        <p class="lede">Crèmewitte borden met een golvende groene rand, daarop een dessertbord met een groen bloemmotief. Eronder een wit tafelkleed met ruches, en in het midden zijdebloemen en tafellampen.</p>
+        <p class="body">Green Garden past bij een lentediner, een babyshower, een 21-diner of een jubileum thuis. Het pakket is er voor maximaal 12 personen.</p>
+        <div class="coll-price">
+          <span class="amount">€17,75</span>
+          <span class="unit">per persoon</span>
+          <span class="vat-note">Incl. btw</span>
+        </div>
+        <div class="buybox card">
+          <div class="buybox-row">
+            <span style="font-weight:500">Aantal gasten</span>
+            <div class="guests" data-guests data-max="12" role="group" aria-label="Aantal gasten">
+              <button type="button" class="step-btn" data-step="-1" aria-label="Eén gast minder">−</button>
+              <output aria-live="polite">8</output>
+              <button type="button" class="step-btn" data-step="1" aria-label="Eén gast meer">+</button>
+            </div>
+          </div>
+          <div class="buybox-total"><span>Tafelpakket voor <span data-guests-text>8</span> gasten, 3 dagen</span><strong data-pkg-total="green-garden">€0</strong></div>
+          <button type="button" class="btn" data-pkg-add="green-garden" data-with-total><span data-pkg-label>In mandje</span></button>
+          <a class="link buybox-alt" href="reserveren.html?collectie=green-garden" style="align-self:center">Of reserveer direct</a>
+          <p class="buybox-note">Er is één set Green Garden, voor maximaal 12 personen. Je datum checken we bij je aanvraag; binnen 2 dagen hoor je of hij vrij is. Zelf ophalen in Wageningen is gratis; de borg van €150 krijg je terug.</p>
+        </div>
+      </div>
+      <div class="coll-hero-media pat-holder pat-varen">
+        <span class="frame" aria-hidden="true"></span>
+        <div class="shot" data-slides>
+          <a class="is-on slide-poster" href="images/green-garden-pakket-poster.webp" data-lightbox="green-garden"><img src="images/green-garden-pakket-poster-1200.webp" srcset="images/green-garden-pakket-poster-480.webp 480w, images/green-garden-pakket-poster-800.webp 800w, images/green-garden-pakket-poster-1200.webp 1200w, images/green-garden-pakket-poster.webp 1600w" sizes="(min-width: 900px) 600px, 100vw" alt="Overzicht van het Green Garden-pakket: dinerbord en voorgerechtbord met golvende groene rand, dessertbord met groen bloemmotief, bestekset 6-delig, waterglas, wijnglas, wit tafelkleed met ruches, zijdebloemen en tafellamp" width="1600" height="2000" decoding="async" fetchpriority="high"></a>
+          <a class="slide-poster" href="images/green-garden-tafel.webp" data-lightbox="green-garden"><img src="images/green-garden-tafel-1200.webp" srcset="images/green-garden-tafel-480.webp 480w, images/green-garden-tafel-800.webp 800w, images/green-garden-tafel-1200.webp 1200w, images/green-garden-tafel.webp 1600w" sizes="(min-width: 900px) 600px, 100vw" alt="Voorbeeld van een gedekte tafel voor zes met het Green Garden-pakket, van bovenaf: wit tafelkleed met ruches, borden met groene rand, bestek, glazen, twee boeketten zijdebloemen en twee tafellampen" width="1600" height="2000" decoding="async" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section section--paper-alt">
+    <div class="wrap include-layout">
+      <div class="include-note">
+        <h2>Wat zit er in het pakket?</h2>
+        <p>Alles wat je op de poster ziet. Servetten en dessertcoupes horen niet bij deze collectie; glazen dessertcoupes huur je los bij.</p>
+        <p class="fineprint">Standaard huurperiode van 3 dagen (elke extra dag €35), zelf ophalen en terugbrengen in Wageningen. Liever bezorgd of gestyled op locatie? Bekijk de <a class="link" href="extras.html">extra's</a>.</p>
+      </div>
+      <div>
+        <ul class="include-cols">
+          <li>Dinerborden met groene rand (Ø 27,6 cm)</li>
+          <li>Voorgerechtborden met groene rand (Ø 21,5 cm)</li>
+          <li>Dessertborden met groen bloemmotief (Ø 16 cm)</li>
+          <li>Bestekset (6-delig)</li>
+          <li>Waterglazen</li>
+          <li>Wijnglazen</li>
+          <li>Wit tafelkleed met ruches</li>
+          <li>Zijdebloemen</li>
+          <li>Tafellampen</li>
+        </ul>
+        <p style="margin-top:30px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" data-pkg-add="green-garden" data-with-total><span data-pkg-label>In mandje</span></button><a class="link" href="reserveren.html?collectie=green-garden">Of reserveer direct</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Maak het compleet: een kleine selectie extra's die bij Green Garden past. -->
+  <section class="section">
+    <div class="wrap">
+      <div class="complete-head">
+        <h2>Maak het <em>compleet</em></h2>
+        <span class="script">past bij Green Garden</span>
+        <a class="link" href="extras.html">Alle extra's bekijken</a>
+      </div>
+      <div class="fav-grid">
+        <div class="fav-card">
+          <img src="images/extra-dessertcoupe-wit-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="Glazen dessertcoupe met een geweven structuur, op een witte achtergrond">
+          <span class="fav-name">Glazen dessertcoupe</span>
+          <span class="fav-price">€2,50 per stuk</span>
+          <button type="button" class="fav-add" data-quick-add="dessertcoupes" data-max="30">Toevoegen</button>
+        </div>
+        <div class="fav-card">
+          <img src="images/img-c41acedc-480.webp" width="480" height="853" loading="lazy" decoding="async" alt="Twee zilveren kandelaars met crèmekleurige gedraaide kaarsen">
+          <span class="fav-name">Kandelaar</span>
+          <span class="fav-price">€1,95 per stuk</span>
+          <button type="button" class="fav-add" data-quick-add="kandelaar" data-max="4">Toevoegen</button>
+        </div>
+        <div class="fav-card">
+          <img src="images/extra-cilindervaas-1-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="Glazen cilindervazen met water en een drijvende kaars">
+          <span class="fav-name">Cilindervazen</span>
+          <span class="fav-price">€9,95 per set van 4</span>
+          <button type="button" class="fav-add" data-quick-add="cilindervazen" data-max="4">Toevoegen</button>
+        </div>
+        <div class="fav-card">
+          <img src="images/extra-champagneglas-wit-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="Champagneglas met een slanke, rechte kelk, op een witte achtergrond">
+          <span class="fav-name">Champagneglas</span>
+          <span class="fav-price">€0,75 per stuk</span>
+          <button type="button" class="fav-add" data-quick-add="champagneglazen" data-max="50">Toevoegen</button>
+        </div>
+      </div>
+      <div class="terms-frames" style="margin-top:40px">
+        <div class="dotframe "><strong>3 dagen huur</strong><span>De dag ervoor ter voorbereiding, de dag zelf en de dag erna om af te bouwen.</span></div>
+        <div class="dotframe "><strong>Was en afwas inbegrepen</strong></div>
+        <div class="dotframe "><strong>Ophalen of bezorgen</strong><span>Zelf ophalen in Wageningen, of wij brengen en halen het op.</span></div>
+        <div class="dotframe "><strong>Borg €150</strong><span>Terug als alles heel retour komt</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap next-coll">
+      <a class="shot coll-poster pat-strepen" href="moss-and-mist.html" tabindex="-1" aria-hidden="true">
+        <img src="images/moss-and-mist-pakket-poster-strak-800.webp?v=1" srcset="images/moss-and-mist-pakket-poster-strak-480.webp?v=1 480w, images/moss-and-mist-pakket-poster-strak-800.webp?v=1 800w, images/moss-and-mist-pakket-poster-strak-1200.webp?v=1 1200w" sizes="(min-width: 860px) 300px, 80vw" width="1600" height="2000" loading="lazy" decoding="async" alt="">
+      </a>
+      <div>
+        <div class="kicker"><span>Met meer dan 12 gasten?</span></div>
+        <h3 style="font-size:clamp(22px,2.4vw,30px);">Moss &amp; Mist</h3>
+        <p style="margin-top:12px;color:var(--ink-soft);max-width:48ch;">Ook groen, maar rustiger: een tafelkleed met groene volant en zachte grijsgroene borden, voor tot 30 personen.</p>
+        <p style="margin-top:18px;"><a class="link" href="moss-and-mist.html">Ontdek de Moss &amp; Mist collectie</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div>
+      <a class="brand" href="index.html">
+        <img class="logo-img" src="images/logo-240.webp" srcset="images/logo-240.webp 240w, images/logo-480.webp 480w, images/logo.webp 911w" sizes="110px" alt="Studio Convivio" width="911" height="369" loading="lazy">
+        <small>Tafelstyling &amp; verhuur</small>
+      </a>
+      <p class="footer-blurb">Stijlvolle tafelaankleding voor bijzondere momenten: servies, glaswerk, linnen en decoratie, verhuurd en gestyled vanuit Wageningen.</p>
+    </div>
+    <div class="footer-col">
+      <h2>Navigatie</h2>
+      <ul>
+        <li><a href="hoe-werkt-het.html">Hoe werkt het?</a></li>
+        <li><a href="reserveren.html">Reserveren</a></li>
+        <li><a href="extras.html">Extra's en losse verhuur</a></li>
+        <li><a href="cadeaubon.html">Cadeaubon</a></li>
+        <li><a href="samenwerking-celeste.html">Fotografie</a></li>
+        <li><a href="bezorggebied.html">Bezorggebied</a></li>
+        <li><a href="wie-ben-ik.html">Wie ben ik?</a></li>
+        <li><a href="contact.html">Contact</a></li>      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Gelegenheden</h2>
+      <ul>
+        <li><a href="kerst-en-feestdagen.html">Kerst &amp; feestdagen</a></li>
+        <li><a href="21-diner.html">21-diner</a></li>
+        <li><a href="verjaardagsjubileum.html">Verjaardagsjubileum</a></li>
+        <li><a href="huwelijksjubileum.html">Huwelijksjubileum</a></li>
+        <li><a href="intieme-bruiloft.html">Intieme bruiloft</a></li>
+        <li><a href="babyshower.html">Babyshower</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:info@studio-convivio.nl">info@studio-convivio.nl</a></li>
+        <li><a href="tel:+31653485194">06 53485194</a></li>
+        <li class="footer-meta">Ma–do 17:30–20:00<br>Vr–zo 10:00–20:00</li>
+        <li class="footer-meta">Ophalen en terugbrengen in Wageningen op afspraak</li>
+        <li class="footer-meta">KvK 42168028</li>
+        <li class="footer-meta">Btw-id NL005551339B06</li>
+        <li><a href="https://www.instagram.com/studio.convivio" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@studio_convivio" rel="noopener">TikTok</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© Studio Convivio. Alle rechten voorbehouden.</p>
+    <ul>
+      <li><a href="faq.html">Veelgestelde vragen</a></li>
+      <li><a href="algemene-voorwaarden.html">Algemene voorwaarden</a></li>
+      <li><a href="juridische-verklaring.html">Juridische verklaring</a></li>
+      <li><a href="privacy-van-gegevens.html">Privacy van gegevens</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="js/site.js?v=21"></script>
+
+</body>
+</html>

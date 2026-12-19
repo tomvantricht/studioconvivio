@@ -1372,7 +1372,8 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline
 .step-btn:disabled { opacity: .35; cursor: default; }
 .step-btn--sm { width: 32px; height: 32px; font-size: 16px; border-color: var(--salie); }
 
-.pk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+.pk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+@media (min-width: 1100px) { .pk-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
 .pk-card { position: relative; display: flex; flex-direction: column; background: var(--papier); border-radius: var(--r-frame); overflow: hidden; }
 .pk-card-media { padding: 16px; }
 .pk-card-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
@@ -1390,6 +1391,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline
   background: transparent; color: var(--ink); font: 500 15px var(--sans); cursor: pointer; margin-top: 6px;
 }
 .pk-add:hover { background: var(--creme); }
+.pk-add:disabled { opacity: 0.55; cursor: default; background: transparent; }
 .pk-add.is-picked { background: var(--ink); color: var(--papier); }
 .pk-tag {
   position: absolute; top: 28px; right: 28px; z-index: 2; background: var(--boter); color: var(--ink);
@@ -1744,6 +1746,7 @@ body .xt-hero + .section { padding-top: 36px; }
 .pat-stippen-mocha { background: var(--pal-espresso); }
 .pat-ruit { background: var(--pal-bordeaux); }
 .pat-ruit-winter { background: var(--pal-bordeaux); }
+.pat-varen { background: #3E6248; }
 /* Voor elke gelegenheid: bordeaux achtergrond, crème titelvak. */
 .occ-band.pat-strepen { background: var(--pal-bordeaux); }
 .occ-band .occ-title { background: var(--pal-creme); border-color: var(--pal-creme); }

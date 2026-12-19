@@ -23,7 +23,7 @@
 
 <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=39">
+<link rel="stylesheet" href="css/site.css?v=40">
 
 <style>
   /* ==================================================================
@@ -610,6 +610,7 @@
           <li><a href="moss-and-mist.html">Moss &amp; Mist</a></li>
           <li><a href="mocha-sky.html">Mocha Sky</a></li>
           <li><a href="winter-glow.html">Winter Glow</a></li>
+          <li><a href="green-garden.html">Green Garden</a></li>
         </ul>
       </li>
       <li class="nav-group">
@@ -728,6 +729,16 @@
                     </div>
                   </div>
                 </label>
+                <label class="sc-package-option">
+                  <input type="radio" name="package" value="Green Garden" data-price="17.75" data-max="12" data-photo="images/green-garden-pakket-poster-800.webp">
+                  <div class="sc-package-card">
+                    <img class="sc-package-photo" src="images/green-garden-pakket-poster-480.webp" srcset="images/green-garden-pakket-poster-480.webp 480w, images/green-garden-pakket-poster-800.webp 800w" sizes="160px" alt="Overzicht van het Green Garden-pakket: dinerbord en voorgerechtbord met golvende groene rand, dessertbord met groen bloemmotief, bestekset 6-delig, waterglas, wijnglas, wit tafelkleed met ruches, zijdebloemen en tafellamp" width="1600" height="2000" loading="lazy" decoding="async">
+                    <div class="sc-package-body">
+                      <div class="sc-package-head"><strong>Green Garden</strong><span>€17,75 p.p.</span></div>
+                      <p>Tot 12 personen. Dinerborden en voorgerechtborden met groene rand, dessertborden met bloemmotief, bestekset (6-delig), waterglazen, wijnglazen, wit tafelkleed met ruches, zijdebloemen, tafellampen</p>
+                    </div>
+                  </div>
+                </label>
               </div>
               <p class="rsv-alt">Liever maatwerk? <button type="button" class="rsv-textlink" id="rsvToCustom">Stel je pakket per item samen</button></p>
               <p class="rsv-alt">Alleen losse spullen huren, zonder tafelpakket? <button type="button" class="rsv-textlink" id="rsvToExtras">Kies alleen losse verhuur</button></p>
@@ -811,6 +822,7 @@
             <div class="rsv-panel" role="group" aria-labelledby="rsvGuestsLabel">
               <label class="rsv-panel-label" id="rsvGuestsLabel" for="rsvGuestsOut">Aantal personen</label>
               <p class="rsv-muted">Typ het aantal of gebruik de knoppen. Meer dan 30 personen? Mail naar <a href="mailto:info@studio-convivio.nl">info@studio-convivio.nl</a>, dan kijken we wat er mogelijk is.</p>
+              <p class="rsv-muted" id="rsvGuestsMax" hidden></p>
               <div class="rsv-stepper">
                 <button type="button" data-stepper="guests" data-dir="-1" aria-label="Eén persoon minder"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg></button>
                 <input type="number" id="rsvGuestsOut" min="1" max="30" step="1" inputmode="numeric" value="8">
@@ -1050,7 +1062,7 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=19"></script>
+<script src="js/site.js?v=21"></script>
 <script src="js/extras-catalog.js?v=51"></script>
 <script src="js/extras-shop.js?v=13"></script>
 
@@ -1506,7 +1518,23 @@
   // Begint op 8, een gangbaar diner. Meer dan 30 gaat per mail (zie de
   // tekst boven de knoppen).
   // ---------------------------------------------------------------
-  var GUESTS = { min: 1, max: 30, def: 8, out: document.getElementById('rsvGuestsOut') };
+  // Een collectie met minder borden heeft data-max op de keuzeknop.
+  var GUESTS = {
+    min: 1, def: 8, out: document.getElementById('rsvGuestsOut'),
+    get max() {
+      var pkg = getSelectedPackage();
+      return getMode() === 'standard' && pkg && pkg.dataset.max ? parseInt(pkg.dataset.max, 10) : 30;
+    }
+  };
+  // Na het wisselen van collectie: aantal en uitleg aanpassen aan het maximum.
+  function syncGuestMax() {
+    var max = GUESTS.max, note = document.getElementById('rsvGuestsMax');
+    GUESTS.out.max = max;
+    note.hidden = max === 30;
+    if (max !== 30) note.textContent = getSelectedPackage().value + ' is er voor maximaal ' + max + ' personen. Met meer gasten? Kies dan een andere collectie.';
+    if (parseInt(guestsInput.value, 10) > max) guestsInput.value = String(max);
+    if (document.activeElement !== GUESTS.out) renderGuests();
+  }
   function renderGuests() {
     var n = parseInt(guestsInput.value, 10);
     GUESTS.out.value = n;
@@ -1799,7 +1827,8 @@
   var POSTERS = [
     { re: /moss-and-mist-pakket-poster-strak/, name: 'Moss & Mist', pale: '#E8EDE0', accent: '#7E9470' },
     { re: /mocha-sky-pakket-poster/, name: 'Mocha Sky', pale: '#EADCCD', accent: '#8A6248' },
-    { re: /winter-glow-pakket-poster/, name: 'Winter Glow', pale: '#F1DAD3', accent: '#8C2F2B' }
+    { re: /winter-glow-pakket-poster/, name: 'Winter Glow', pale: '#F1DAD3', accent: '#8C2F2B' },
+    { re: /green-garden-pakket-poster/, name: 'Green Garden', pale: '#E3EBDC', accent: '#3E6248' }
   ];
   function posterInfo(src) {
     for (var i = 0; i < POSTERS.length; i++) if (POSTERS[i].re.test(src)) return POSTERS[i];
@@ -1915,6 +1944,7 @@
     var daysOverLimit = daysInput.value === 'over7';
     var mode = getMode();
     var pkg = getSelectedPackage();
+    syncGuestMax();
 
     // Foto en prijs per persoon volgen de gekozen collectie.
     var perPerson = 0;
@@ -2187,10 +2217,10 @@
 
   // ---------------------------------------------------------------
   // Vooraf invullen vanaf andere pagina's:
-  // ?collectie=moss-mist|mocha-sky|winter-glow|maatwerk|los, ?gelegenheid=21-diner enz.
+  // ?collectie=moss-mist|mocha-sky|winter-glow|green-garden|maatwerk|los, ?gelegenheid=21-diner enz.
   // en ?fotografie=ja (zet fotografie door Celeste's Visuals alvast aan).
   // ---------------------------------------------------------------
-  var PACKAGE_PARAMS = { 'moss-mist': 'Moss & Mist', 'moss-and-mist': 'Moss & Mist', 'mocha-sky': 'Mocha Sky', 'winter-glow': 'Winter Glow' };
+  var PACKAGE_PARAMS = { 'moss-mist': 'Moss & Mist', 'moss-and-mist': 'Moss & Mist', 'mocha-sky': 'Mocha Sky', 'winter-glow': 'Winter Glow', 'green-garden': 'Green Garden' };
   function applyParams() {
     var params = new URLSearchParams(location.search);
     var col = (params.get('collectie') || '').toLowerCase();
@@ -2204,7 +2234,6 @@
     if (!col && stored) col = stored.id;
     var pers = parseInt(params.get('personen'), 10);
     if (isNaN(pers) && stored) pers = stored.guests;
-    if (!isNaN(pers)) { guestsInput.value = String(Math.min(GUESTS.max, Math.max(GUESTS.min, pers))); renderGuests(); }
     // Alleen extra's in het mandje en geen pakket: alleen losse verhuur.
     if (!col && !location.search && !(draft && hasContent(draft)) && window.ScPkg && !ScPkg.read() &&
         ScExtrasShop.summary().lines.length) col = 'los';
@@ -2216,6 +2245,7 @@
       var r = form.querySelector('input[name="package"][value="' + PACKAGE_PARAMS[col] + '"]');
       if (r) { r.checked = true; picked = true; }
     }
+    if (!isNaN(pers)) { guestsInput.value = String(Math.min(GUESTS.max, Math.max(GUESTS.min, pers))); renderGuests(); }
     return picked;
   }
 

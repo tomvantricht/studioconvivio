@@ -468,20 +468,23 @@ window.ScPkg = (function () {
   var PACKAGES = {
     'moss-mist': { name: 'Moss & Mist', price: 16.75, url: 'moss-and-mist.html', photo: 'images/img-4ea5cd48-480.webp' },
     'mocha-sky': { name: 'Mocha Sky', price: 17.75, url: 'mocha-sky.html', photo: 'images/hero-lange-tafel-beige-480.webp' },
-    'winter-glow': { name: 'Winter Glow', price: 17.75, url: 'winter-glow.html', photo: 'images/kerst-tafel-480.webp' }
+    'winter-glow': { name: 'Winter Glow', price: 17.75, url: 'winter-glow.html', photo: 'images/kerst-tafel-480.webp' },
+    // max: zoveel borden zijn er van deze collectie.
+    'green-garden': { name: 'Green Garden', price: 17.75, url: 'green-garden.html', photo: 'images/green-garden-pakket-poster-480.webp', max: 12 }
   };
   var MIN = 1, MAX = 30, DEF = 8;
   function clamp(n) { n = parseInt(n, 10); if (isNaN(n)) n = DEF; return Math.max(MIN, Math.min(MAX, n)); }
+  function maxFor(id) { return (PACKAGES[id] && PACKAGES[id].max) || MAX; }
   function read() {
     try {
       var d = JSON.parse(localStorage.getItem(KEY));
-      if (d && PACKAGES[d.id]) return { id: d.id, guests: clamp(d.guests) };
+      if (d && PACKAGES[d.id]) return { id: d.id, guests: Math.min(clamp(d.guests), maxFor(d.id)) };
     } catch (e) {}
     return null;
   }
   function set(id, guests) {
     try {
-      if (id && PACKAGES[id]) localStorage.setItem(KEY, JSON.stringify({ id: id, guests: clamp(guests) }));
+      if (id && PACKAGES[id]) localStorage.setItem(KEY, JSON.stringify({ id: id, guests: Math.min(clamp(guests), maxFor(id)) }));
       else localStorage.removeItem(KEY);
     } catch (e) {}
     if (window.ScCart) ScCart.notify();
@@ -500,7 +503,7 @@ window.ScPkg = (function () {
     if (p) set(p.id, n); else if (window.ScCart) ScCart.notify();
     return n;
   }
-  return { read: read, set: set, guests: guests, setGuests: setGuests, info: function (id) { return PACKAGES[id] || null; }, MIN: MIN, MAX: MAX };
+  return { read: read, set: set, guests: guests, setGuests: setGuests, info: function (id) { return PACKAGES[id] || null; }, maxFor: maxFor, MIN: MIN, MAX: MAX };
 })();
 
 // ---------------------------------------------------------------------------
@@ -614,7 +617,7 @@ window.ScCartPanel = (function () {
         '<div class="cart-pkg-row"><span class="cart-mini-guests">' +
           '<button type="button" class="step-btn step-btn--sm" data-pkg-step="-1" aria-label="Eén gast minder"' + (p.guests <= ScPkg.MIN ? ' disabled' : '') + '>−</button>' +
           '<output aria-live="polite">' + p.guests + '</output> gasten' +
-          '<button type="button" class="step-btn step-btn--sm" data-pkg-step="1" aria-label="Eén gast meer"' + (p.guests >= ScPkg.MAX ? ' disabled' : '') + '>+</button></span>' +
+          '<button type="button" class="step-btn step-btn--sm" data-pkg-step="1" aria-label="Eén gast meer"' + (p.guests >= ScPkg.maxFor(p.id) ? ' disabled' : '') + '>+</button></span>' +
           '<strong style="font-variant-numeric:tabular-nums">' + fmt(sum) + '</strong></div>' +
         '<button type="button" class="cart-remove" data-pkg-remove>Verwijderen</button></div></div>';
     }
@@ -697,15 +700,19 @@ window.ScCartPanel = (function () {
 // ---------------------------------------------------------------------------
 (function () {
   var fmt = ScCartPanel.fmt;
+  // Een collectiepagina met minder borden heeft data-max op de teller.
+  var capEl = document.querySelector('[data-guests][data-max]');
+  var CAP = capEl ? parseInt(capEl.getAttribute('data-max'), 10) : ScPkg.MAX;
+  function pageGuests() { return Math.min(ScPkg.guests(), CAP); }
   function sync() {
-    var g = ScPkg.guests(), p = ScPkg.read();
+    var g = pageGuests(), p = ScPkg.read();
     document.querySelectorAll('[data-guests] output').forEach(function (o) { o.textContent = g; });
     document.querySelectorAll('[data-guests] [data-step="-1"]').forEach(function (b) { b.disabled = g <= ScPkg.MIN; });
-    document.querySelectorAll('[data-guests] [data-step="1"]').forEach(function (b) { b.disabled = g >= ScPkg.MAX; });
+    document.querySelectorAll('[data-guests] [data-step="1"]').forEach(function (b) { b.disabled = g >= CAP; });
     document.querySelectorAll('[data-guests-text]').forEach(function (el) { el.textContent = g; });
     document.querySelectorAll('[data-pkg-total]').forEach(function (el) {
       var info = ScPkg.info(el.getAttribute('data-pkg-total'));
-      if (info) el.textContent = fmt(info.price * g);
+      if (info) el.textContent = g > (info.max || ScPkg.MAX) ? '–' : fmt(info.price * g);
     });
     document.querySelectorAll('[data-pkg-add]').forEach(function (b) {
       var id = b.getAttribute('data-pkg-add');
@@ -715,6 +722,10 @@ window.ScCartPanel = (function () {
       var info = ScPkg.info(id);
       label.textContent = picked ? 'In je mandje · ' + fmt(info.price * g) : (b.getAttribute('data-label') || 'In mandje') + (b.hasAttribute('data-with-total') ? ' · ' + fmt(info.price * g) : '');
       b.setAttribute('aria-pressed', picked ? 'true' : 'false');
+      // Meer gasten dan er borden zijn: dan is dit pakket niet te kiezen.
+      var over = !picked && g > (info.max || ScPkg.MAX);
+      b.disabled = over;
+      if (over) label.textContent = 'Tot ' + info.max + ' gasten';
     });
     if (window.ScCart) {
       var cart = ScCart.read();
@@ -727,14 +738,14 @@ window.ScCartPanel = (function () {
   }
   document.querySelectorAll('[data-guests] [data-step]').forEach(function (b) {
     b.addEventListener('click', function () {
-      ScPkg.setGuests(ScPkg.guests() + parseInt(b.getAttribute('data-step'), 10));
+      ScPkg.setGuests(pageGuests() + parseInt(b.getAttribute('data-step'), 10));
       sync();
     });
   });
   document.querySelectorAll('[data-pkg-add]').forEach(function (b) {
     b.addEventListener('click', function () {
       if (b.disabled) return;
-      ScPkg.set(b.getAttribute('data-pkg-add'), ScPkg.guests());
+      ScPkg.set(b.getAttribute('data-pkg-add'), pageGuests());
       sync();
       ScCartPanel.open(b);
     });
