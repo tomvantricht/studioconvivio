@@ -298,7 +298,7 @@ window.SC_EXTRAS_CATALOG = [
         photos: [
           { src: 'images/extra-welkomstbord-1.webp', alt: 'Gouden standaard (ezel) voor een welkomstbord' }
         ],
-        name: 'Welkomstbord (gouden ezel)', tileName: 'Welkomst\u00ADbord (gouden ezel)', price: 12.00, unit: 'stuk', stock: 1,
+        name: 'Standaard voor welkomstbord (goud)', tileName: 'Standaard voor welkomst\u00ADbord (goud)', price: 12.00, unit: 'stuk', stock: 1,
         icon: '<path d="M12 3L6 21M12 3l6 18M12 3v15M7 17h10"/>' },
       // Toegevoegd 11-12-2026 (Tom): set van 11 discoballen, €6 per set, 3 sets.
       { key: 'discoballen',
