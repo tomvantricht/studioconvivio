@@ -198,13 +198,13 @@ window.SC_EXTRAS_CATALOG = [
       // eigen item zodat de voorraad per maat klopt.
       { key: 'tafelkleed-groen-250',
         photos: [
-          { src: 'images/extra-tafelkleed-groen-wit.webp', alt: 'Groen tafelkleed met ruches en een bruin biesje, opgevouwen, op een witte achtergrond' }
+          { src: 'images/extra-tafelkleed-groen-wit-strak.webp', alt: 'Groen tafelkleed met ruches en een bruin biesje, opgevouwen, op een witte achtergrond' }
         ],
         name: 'Groen tafelkleed (250 × 160 cm)', tileName: 'Groen tafel­kleed 250 × 160 cm', price: 24.95, unit: 'stuk', stock: 2,
         icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M4 12c1.5 2 3 2 4 0s2.5-2 4 0 2.5 2 4 0 2.5-2 4 0"/>' },
       { key: 'tafelkleed-groen-350',
         photos: [
-          { src: 'images/extra-tafelkleed-groen-wit.webp', alt: 'Groen tafelkleed met ruches en een bruin biesje, opgevouwen, op een witte achtergrond' }
+          { src: 'images/extra-tafelkleed-groen-wit-strak.webp', alt: 'Groen tafelkleed met ruches en een bruin biesje, opgevouwen, op een witte achtergrond' }
         ],
         name: 'Groen tafelkleed L (350 × 170 cm)', tileName: 'Groen tafel­kleed L 350 × 170 cm', price: 34.95, unit: 'stuk', stock: 1,
         icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M4 12c1.5 2 3 2 4 0s2.5-2 4 0 2.5 2 4 0 2.5-2 4 0"/>' },
