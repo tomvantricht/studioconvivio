@@ -47,7 +47,7 @@
   "name": "Wendy",
   "jobTitle": "Oprichter en tafelstylist",
   "url": "https://www.studio-convivio.nl/wie-ben-ik",
-  "image": "https://www.studio-convivio.nl/images/img-974bec1b.webp",
+  "image": "https://www.studio-convivio.nl/images/wendy-over-mij.webp",
   "description": "Wendy is het gezicht achter Studio Convivio. Ze begon het bedrijf omdat ze het heerlijk vindt om gastvrouw te zijn, creatief bezig te zijn en anderen de zorg voor een mooie tafel uit handen te nemen.",
   "worksFor": {
     "@id": "https://www.studio-convivio.nl/#studio-convivio"
@@ -79,6 +79,16 @@
   ]
 }
 </script>
+<style>
+/* Portret tegen de linkerrand, over de volle hoogte naast de tekst (19-12-2026). */
+/* De breedte is begrensd, zodat de staande foto (2:3) heel in beeld blijft.        */
+.hero .hero-media--heel { min-height: 0; height: auto; }
+.hero .hero-media--heel img { position: static; display: block; width: 100%; height: auto; }
+@media (min-width: 900px) {
+  .hero:has(.hero-media--heel) { grid-template-columns: min(50%, 640px) minmax(0, 1fr); }
+  .hero .hero-media--heel img { height: 100%; object-fit: cover; }
+}
+</style>
 </head>
 <body>
 
@@ -154,8 +164,8 @@
 
   <!-- SECTIE: Portret + verhaal -->
   <section class="hero">
-    <div class="hero-media">
-      <img src="images/img-974bec1b.webp" alt="Wendy, oprichter van Studio Convivio" width="900" height="1600" decoding="async" fetchpriority="high">
+    <div class="hero-media hero-media--heel">
+      <img src="images/wendy-over-mij.webp" srcset="images/wendy-over-mij-480.webp 480w, images/wendy-over-mij-800.webp 800w, images/wendy-over-mij.webp 1000w" sizes="(min-width: 1280px) 640px, (min-width: 900px) 50vw, 100vw" alt="Wendy, oprichter van Studio Convivio, lachend aan een gedekte tafel" width="1000" height="1500" decoding="async" fetchpriority="high">
     </div>
     <div class="hero-copy">
       <p class="eyebrow">Wie ben ik?</p>
