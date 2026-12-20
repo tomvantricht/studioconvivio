@@ -741,8 +741,8 @@
                   </div>
                 </label>
               </div>
-              <p class="rsv-alt">Liever maatwerk? <button type="button" class="rsv-textlink" id="rsvToCustom">Stel je pakket per item samen</button></p>
               <p class="rsv-alt">Alleen losse spullen huren, zonder tafelpakket? <button type="button" class="rsv-textlink" id="rsvToExtras">Kies alleen losse verhuur</button></p>
+              <p class="rsv-alt">Liever maatwerk? Neem dan contact op via <a href="mailto:info@studio-convivio.nl">info@studio-convivio.nl</a> of bel naar <a href="tel:+31653485194">06 53485194</a>.</p>
             </div>
 
             <div id="scExtrasBlock" hidden>
@@ -1477,7 +1477,8 @@
     clearStatus();
     recalc();
   }
-  document.getElementById('rsvToCustom').addEventListener('click', function () {
+  var toCustomBtn = document.getElementById('rsvToCustom');
+  if (toCustomBtn) toCustomBtn.addEventListener('click', function () {
     setMode('custom');
     saveDraft();
     var first = form.querySelector('.sc-item-check');
