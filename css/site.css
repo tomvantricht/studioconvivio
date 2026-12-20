@@ -20,6 +20,7 @@
 @font-face { font-family: 'Inter'; src: url('../fonts/inter-latin-500-normal.woff2') format('woff2'); font-style: normal; font-weight: 500; font-display: swap; }
 @font-face { font-family: 'Inter'; src: url('../fonts/inter-latin-600-normal.woff2') format('woff2'); font-style: normal; font-weight: 600 800; font-display: swap; }
 @font-face { font-family: 'Caveat'; src: url('../fonts/caveat-latin-400-normal.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Pinyon Script'; src: url('../fonts/pinyon-script-latin-400-normal.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
 
 /* Let op: het lettertype wordt NIET meer via @import geladen. Een @import in
    een stylesheet dwingt de browser tot een keten van opeenvolgende requests
@@ -1856,3 +1857,25 @@ body .next-coll .shot.coll-poster img { height: auto; aspect-ratio: 4 / 5; objec
 /* Hero kersttafel (18-12-2026): staande foto, op desktop de strook met de */
 /* dennenslinger en de coupes. Mobiel gebruikt een eigen uitsnede.          */
 @media (min-width: 641px) { .home-hero-media img.hero-img--kerst { object-position: 50% 45%; } }
+
+
+/* ============================================================================
+   Gedrukte menukaarten (extras.html en menukaart-druk.html)
+   De kaarten zijn drukwerk: altijd licht papier met donkere tekst. Maten in
+   px op 220 x 462 (= 10 x 21 cm) en 190 x 123 (= 8,5 x 5,5 cm).
+   ============================================================================ */
+.mk-pc { position: relative; overflow: hidden; color: #3E4A35; font-family: 'Cormorant Garamond', Georgia, serif; flex: none; }
+.mk-pc svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk-inn { position: absolute; display: flex; flex-direction: column; align-items: center; text-align: center; z-index: 2; }
+.mk-nmw { position: absolute; display: grid; place-items: center; z-index: 2; }
+.mk-scr { font-family: var(--sf, 'Pinyon Script'), cursive; font-style: var(--sfs, normal); font-weight: 400; line-height: 1.12; text-wrap: balance; padding-top: .08em; width: 100%; }
+.mk-crs { display: flex; flex-direction: column; justify-content: center; gap: calc(15px * var(--k, 1)); flex: 1; width: 100%; padding: 0 22px; }
+.mk-cl { font: 600 calc(9px * var(--k, 1))/1 'Inter', sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #5F6B55; }
+.mk-dn { font-family: var(--sf, 'Pinyon Script'), cursive; font-style: var(--sfs, normal); font-weight: 400; font-size: calc(19px * var(--k, 1) * var(--sfz, 1)); line-height: 1.1; margin-top: 5px; text-wrap: balance; }
+.mk-ds { font-style: italic; font-size: calc(13px * var(--k, 1)); line-height: 1.2; color: #5F6B55; margin-top: 3px; text-wrap: balance; }
+.mk-tight.mk-crs { gap: calc(12px * var(--k, 1)); }
+.mk-tight .mk-dn { font-size: calc(15px * var(--k, 1) * var(--sfz, 1)); }
+.mk-tight .mk-ds { font-size: calc(11px * var(--k, 1)); }
+.mk-tight .mk-cl { font-size: calc(8px * var(--k, 1)); }
+.mk-dt { font: 500 9px/1 'Inter', sans-serif; letter-spacing: 1.5px; white-space: nowrap; text-transform: uppercase; color: #5F6B55; margin-top: 6px; }
+.mk-nmT { font-family: var(--sf, 'Pinyon Script'), cursive; font-style: var(--sfs, normal); font-size: 32px; line-height: 1; position: relative; max-width: 78%; text-align: center; text-wrap: balance; padding: 6px 4px; }

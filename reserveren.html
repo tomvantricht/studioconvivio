@@ -23,7 +23,7 @@
 
 <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=40">
+<link rel="stylesheet" href="css/site.css?v=41">
 
 <style>
   /* ==================================================================
@@ -1063,8 +1063,8 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=21"></script>
-<script src="js/extras-catalog.js?v=51"></script>
+<script src="js/site.js?v=22"></script>
+<script src="js/extras-catalog.js?v=52"></script>
 <script src="js/extras-shop.js?v=13"></script>
 
 <script>
@@ -2311,6 +2311,24 @@
       xtraLines.push(item.name + (item.addon && entry.addon ? ', ' + item.addon.label.toLowerCase() : '') + ' × ' + entry.qty + (entry.type ? ' (' + entry.type + ')' : ''));
     });
     formData.append('extra_items', xtraLines.length ? xtraLines.join(', ') : 'Geen');
+    // Gedrukte menukaarten: alle keuzes van de klant, plus een link naar de
+    // drukpagina die de kaarten meteen in het juiste formaat klaarzet.
+    var mk = xtraCart.menukaartset;
+    if (mk && mk.qty > 0) {
+      var k = mk.kaart;
+      if (k) {
+        formData.append('menukaarten', k.ontwerp + ', lettertype ' + String(k.lettertype || '').toLowerCase() + ', ' + mk.qty + (mk.qty === 1 ? ' persoon' : ' personen'));
+        formData.append('menukaarten_titel', k.ttl || '(niet ingevuld, standaard: Welkom aan tafel)');
+        if (k.date) formData.append('menukaarten_datum', k.date);
+        formData.append('menukaarten_menu', (k.cs || []).length ? k.cs.map(function (c) { return c.l + ': ' + c.n + (c.d ? ' (' + c.d + ')' : ''); }).join(' | ') : '(nog geen gangen ingevuld)');
+        formData.append('menukaarten_namen', (k.names || []).length ? k.names.join(', ') : '(nog geen namen ingevuld)');
+        var mkJson = JSON.stringify(Object.assign({ qty: mk.qty }, k));
+        var mkCode = btoa(unescape(encodeURIComponent(mkJson))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        formData.append('menukaarten_drukbestand', location.origin + '/menukaart-druk.html#' + mkCode);
+      } else {
+        formData.append('menukaarten', 'Ontwerp nog niet gekozen (' + mk.qty + (mk.qty === 1 ? ' persoon' : ' personen') + ')');
+      }
+    }
     formData.append('adres', getHomeAddress());
     if (photoRequested()) {
       formData.append('fotografie', 'Ja, ' + photoText() + ". Doorgeven aan Celeste's Visuals.");
