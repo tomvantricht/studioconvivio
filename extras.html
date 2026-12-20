@@ -21,7 +21,7 @@
 
 <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=41">
+<link rel="stylesheet" href="css/site.css?v=40">
 <style>
 /* ---- Pagina-specifiek: Extra's ---------------------------------------- */
 
@@ -216,44 +216,6 @@
   font-size: 13px; line-height: 1.55; color: var(--ink-soft); background: #fff;
 }
 .xt-summary-partner[hidden] { display: none; }
-
-/* Menukaarten: keuzemodule met live voorbeeld. */
-.mk-tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
-@media (max-width: 900px) { .mk-tool { grid-template-columns: minmax(0, 1fr); } .mk-stage { order: -1; position: static !important; } }
-.mk-form { background: var(--papier); border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 2.5vw, 26px); }
-.mk-lbl { display: block; font-size: 13px; font-weight: 600; margin: 18px 0 8px; color: var(--ink); }
-.mk-lbl:first-child { margin-top: 0; }
-.mk-lbl span, .mk-course legend span { font-weight: 400; color: var(--ink-soft); }
-.mk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.mk-chip { font: inherit; font-size: 14px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
-.mk-chip--font { font-size: 19px; }
-.mk-chip[aria-pressed="true"] { background: var(--ink); color: var(--papier); border-color: var(--ink); }
-.mk-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-@media (max-width: 600px) { .mk-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.mk-opt { font: inherit; background: var(--creme); border: 2px solid var(--line); border-radius: 12px; padding: 8px 6px 10px; cursor: pointer; color: var(--ink); text-align: center; }
-.mk-opt[aria-pressed="true"] { border-color: var(--ink); }
-.mk-mini { display: block; height: 120px; position: relative; overflow: hidden; pointer-events: none; }
-.mk-mini .mk-set { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.2); transform-origin: center; }
-.mk-opt-name { display: block; font-size: 12px; font-weight: 600; margin-top: 6px; line-height: 1.25; hyphens: auto; }
-.mk-chip:focus-visible, .mk-opt:focus-visible, .mk-form input:focus-visible, .mk-form textarea:focus-visible { outline: 2px solid var(--moss-dark); outline-offset: 2px; }
-.mk-form input, .mk-form textarea { width: 100%; font: inherit; font-size: 16px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
-.mk-form textarea { resize: vertical; }
-.mk-form .mk-qty { max-width: 120px; }
-.mk-course { border: 0; border-top: 1px solid var(--line); margin: 14px 0 0; padding: 12px 0 0; }
-.mk-course legend { font-size: 13px; font-weight: 600; padding: 0; margin-bottom: 6px; float: left; width: 100%; }
-.mk-two { clear: both; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
-@media (max-width: 520px) { .mk-two { grid-template-columns: minmax(0, 1fr); } }
-.mk-note { font-size: 13px; color: var(--ink-soft); margin: 8px 0 0; }
-.mk-note:empty { display: none; }
-.mk-sum { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
-.mk-sum b { display: block; font-size: 16px; }
-.mk-sum span { font-size: 12px; color: var(--ink-soft); }
-.mk-sum .btn[disabled] { opacity: .6; cursor: default; }
-.mk-stage { position: sticky; top: 96px; border-radius: 14px; padding: clamp(20px, 3vw, 36px) 12px; background: #EDE7DA; display: flex; justify-content: center; }
-.mk-big { width: 100%; display: flex; justify-content: center; align-items: flex-start; overflow: hidden; }
-.mk-set { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 456px; flex: none; transform-origin: top center; }
-.mk-pair { display: flex; gap: 16px; }
-.mk-stage .mk-pc { box-shadow: 0 18px 36px -18px rgba(40,30,20,.5), 0 2px 6px rgba(40,30,20,.14); }
 </style>
 <!-- Microsoft Clarity: zonder cookies (consent geweigerd), formuliervelden worden gemaskeerd.
      Pas geladen als de pagina klaar is en de browser even niets doet, zodat het
@@ -383,7 +345,6 @@
         <button type="button" class="xt-chip" data-cat="glaswerk" aria-pressed="false">Glaswerk</button>
         <button type="button" class="xt-chip" data-cat="tafellinnen" aria-pressed="false">Tafellinnen</button>
         <button type="button" class="xt-chip" data-cat="decoratie" aria-pressed="false">Decoratie &amp; licht</button>
-        <button type="button" class="xt-chip" data-cat="menukaarten" aria-pressed="false">Menukaarten</button>
       </div>
 
       <div class="xt-category sc-shop-category">
@@ -889,55 +850,21 @@
         </div>
       </div>
 
-      <!-- Gedrukte menukaarten: ontwerp, lettertype en tekst kiest de klant
-           zelf (js/menukaart.js, ontwerpen in js/menukaart-designs.js). -->
-      <div class="xt-category sc-shop-category" id="menukaarten">
-        <h2 class="xt-category-label sc-shop-category-label">Menukaarten</h2>
-        <p class="xt-category-note">Een gedrukte menukaart en een naamkaartje voor elke gast, in het ontwerp en lettertype dat je kiest. Je vult zelf je gangen en de namen in en ziet meteen hoe je kaarten eruitzien. €3,79 per persoon, incl. btw.</p>
-        <div class="mk-tool">
-          <form class="mk-form" id="mkForm" autocomplete="off" novalidate>
-            <span class="mk-lbl" id="mkKleurL">Kleur</span>
-            <div class="mk-chips" id="mkKleur" role="group" aria-labelledby="mkKleurL"></div>
-            <span class="mk-lbl" id="mkOntwerpL">Ontwerp</span>
-            <div class="mk-opts" id="mkOpts" role="group" aria-labelledby="mkOntwerpL"></div>
-            <span class="mk-lbl" id="mkFontL">Lettertype</span>
-            <div class="mk-chips" id="mkFonts" role="group" aria-labelledby="mkFontL"></div>
-            <label class="mk-lbl" for="mkQty">Aantal personen</label>
-            <input id="mkQty" class="mk-qty" type="number" min="1" max="60" value="8" inputmode="numeric">
-            <label class="mk-lbl" for="mkTtl">Titel op de voorkant</label>
-            <input id="mkTtl" maxlength="40" placeholder="Bijv. Leyla's 21 dinner">
-            <label class="mk-lbl" for="mkDate">Datum <span>(mag leeg blijven)</span></label>
-            <input id="mkDate" maxlength="30" placeholder="Bijv. 14 februari 2027">
-          <fieldset class="mk-course">
-            <legend>Voorgerecht <span>(leeg laten = niet op de kaart)</span></legend>
-            <div class="mk-two"><input id="mkvgn" maxlength="50" aria-label="Voorgerecht: gerecht" placeholder="Gerecht"><input id="mkvgd" maxlength="70" aria-label="Voorgerecht: korte omschrijving" placeholder="Korte omschrijving"></div>
-          </fieldset>
-          <fieldset class="mk-course">
-            <legend>Tussengerecht <span>(leeg laten = niet op de kaart)</span></legend>
-            <div class="mk-two"><input id="mktgn" maxlength="50" aria-label="Tussengerecht: gerecht" placeholder="Gerecht"><input id="mktgd" maxlength="70" aria-label="Tussengerecht: korte omschrijving" placeholder="Korte omschrijving"></div>
-          </fieldset>
-          <fieldset class="mk-course">
-            <legend>Hoofdgerecht <span>(leeg laten = niet op de kaart)</span></legend>
-            <div class="mk-two"><input id="mkhgn" maxlength="50" aria-label="Hoofdgerecht: gerecht" placeholder="Gerecht"><input id="mkhgd" maxlength="70" aria-label="Hoofdgerecht: korte omschrijving" placeholder="Korte omschrijving"></div>
-          </fieldset>
-          <fieldset class="mk-course">
-            <legend>Dessert <span>(leeg laten = niet op de kaart)</span></legend>
-            <div class="mk-two"><input id="mkdsn" maxlength="50" aria-label="Dessert: gerecht" placeholder="Gerecht"><input id="mkdsd" maxlength="70" aria-label="Dessert: korte omschrijving" placeholder="Korte omschrijving"></div>
-          </fieldset>
-            <label class="mk-lbl" for="mkNames">Namen voor de naamkaartjes <span>(één per regel)</span></label>
-            <textarea id="mkNames" rows="5" placeholder="Leyla&#10;Marc&#10;Sophie"></textarea>
-            <p class="mk-note" id="mkNameInfo"></p>
-            <div class="mk-sum">
-              <div><b id="mkTotal"></b><span>Menukaart en naamkaartje per persoon, incl. btw</span></div>
-              <button type="submit" class="btn" id="mkAdd">In mandje</button>
-            </div>
-            <p class="mk-note" id="mkMsg" role="status" aria-live="polite"></p>
-            <button type="button" class="xt-reset" id="mkRemove" hidden>Menukaarten uit mandje halen</button>
-            <p class="mk-note">Lange teksten worden op de kaart vanzelf iets kleiner, zodat alles binnen het ontwerp blijft. Na je aanvraag drukken we je kaarten en kijken we nog even mee of alles goed staat.</p>
-          </form>
-          <div class="mk-stage" id="mkStage" aria-label="Voorbeeld van je menukaart, menukant en naamkaartje"><div class="mk-big" id="mkBig"></div></div>
+      <!-- Alleen zichtbaar als er kaarten zijn aangevinkt (of via de link
+           extras.html#kaarten), zie renderCards() onderaan. -->
+      <section class="xt-cards" id="kaarten" aria-labelledby="xtCardsTitle" aria-live="polite" hidden>
+        <div class="xt-cards-body">
+          <h2 id="xtCardsTitle">Je handgemaakte kaarten: zo werkt het</h2>
+          <p>Menukaarten, naamkaartjes of bedankkaartjes: ik maak ze met de hand, passend bij jouw tafel. Voorbeelden zie je bij de foto's van de kaarten hierboven. Elk ontwerp maak ik samen in overleg met jou.</p>
+          <p>Naamkaartjes en bedankkaarten kosten €1,25 per stuk, (menu)kaarten zoals een menukaart of een verjaardagskaart €2,50 per stuk. Een kwastje aan de kaart kost €0,50 extra.</p>
+          <ol class="xt-cards-steps">
+            <li>Na je reservering overleggen we via de mail over de sfeer: kleuren, stijl, de tekst en eventueel de namen van je gasten.</li>
+            <li>Heb je een sfeerbeeld als inspiratie? Stuur het gerust mee in de mail. Ik maak er een eigen ontwerp in die stijl van, geen kopie.</li>
+            <li>Je krijgt het ontwerp eerst te zien voordat ik het ga maken.</li>
+          </ol>
+          <p class="xt-cards-note">Figuren en logo's van bekende merken kan ik niet gebruiken. Lever je zelf een logo, foto of tekening aan, dan ga ik ervan uit dat ik die mag gebruiken voor het ontwerp; zie de <a class="link" href="algemene-voorwaarden.html#kaarten">algemene voorwaarden</a>.</p>
         </div>
-      </div>
+      </section>
 
       <div class="xt-category sc-shop-category xt-photo-section" id="fotografie">
         <h2 class="xt-category-label sc-shop-category-label">Fotografie</h2>
@@ -1041,11 +968,9 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=22"></script>
-<script src="js/extras-catalog.js?v=52"></script>
+<script src="js/site.js?v=21"></script>
+<script src="js/extras-catalog.js?v=51"></script>
 <script src="js/extras-shop.js?v=13"></script>
-<script src="js/menukaart-designs.js?v=1"></script>
-<script src="js/menukaart.js?v=1"></script>
 <script>
 (function () {
   var root = document.querySelector('.xt-wrap');
@@ -1109,7 +1034,21 @@
     summaryResetBtn.hidden = lineCount === 0 && !delivery && !photo;
   }
 
+  // Uitleg en voorwaarden van de handgemaakte kaarten: alleen in beeld als
+  // er kaarten gekozen zijn, of als iemand via extras.html#kaarten komt.
+  var cardsSection = document.getElementById('kaarten');
+  var CARD_KEYS = [];
+  SC_EXTRAS_CATALOG.forEach(function (group) {
+    if (group.category === 'Handgemaakte kaarten') group.items.forEach(function (item) { CARD_KEYS.push(item.key); });
+  });
+  function renderCards() {
+    var cart = ScCart.read();
+    var chosen = CARD_KEYS.some(function (key) { return cart[key] && cart[key].qty > 0; });
+    cardsSection.hidden = !(chosen || location.hash === '#kaarten');
+  }
+
   function renderSummary() {
+    renderCards();
     var s = ScExtrasShop.summary();
     renderStatus(s.lines.length);
     // Iets nieuws gekozen na het wissen: dan valt er niets meer ongedaan te maken.
@@ -1138,8 +1077,10 @@
   ScExtrasShop.wire(root, renderSummary);
   applyPhotoToPage();
   renderSummary();
-  // De menukaarten (js/menukaart.js) vullen het mandje zelf: overzicht bijwerken.
-  document.addEventListener('sc-cart-change', renderSummary);
+  // Via een link naar #kaarten: het blok stond bij het laden nog verborgen,
+  // dus zelf even ernaartoe scrollen.
+  if (location.hash === '#kaarten') cardsSection.scrollIntoView();
+  window.addEventListener('hashchange', renderCards);
 
   var savedDeliveryMode = ScCart.getDeliveryMode();
   if (savedDeliveryMode) {
@@ -1342,6 +1283,8 @@
     cats.forEach(function (el) { el.hidden = !!cat && el.id !== cat; });
     document.querySelector('.xt-wrap').classList.toggle('is-filtered', !!cat);
     window.dispatchEvent(new Event('resize'));
+    var cards = document.getElementById('kaarten');
+    if (cards && cat && cat !== 'handgemaakte-kaarten') cards.style.display = 'none'; else if (cards) cards.style.display = '';
   }
   chips.forEach(function (c) {
     c.addEventListener('click', function () {
@@ -1352,7 +1295,6 @@
   });
   function fromHash() {
     var h = (location.hash || '').slice(1);
-    if (h === 'kaarten') h = 'menukaarten'; // oude links naar de handgemaakte kaarten
     var known = Array.prototype.some.call(chips, function (c) { return c.getAttribute('data-cat') === h; });
     show(known ? h : '');
   }

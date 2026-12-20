@@ -311,20 +311,34 @@ window.SC_EXTRAS_CATALOG = [
     ]
   },
   {
-    // Gedrukte menukaart + naamkaartje per persoon, ontwerp en tekst kiest de
-    // klant zelf op extras.html#menukaarten (js/menukaart.js). Vervangt de
-    // handgemaakte kaarten (Tom, 20-12-2026).
-    category: 'Menukaarten',
-    note: 'Een gedrukte menukaart en een naamkaartje per persoon, in het ontwerp dat je kiest.',
+    category: 'Handgemaakte kaarten',
+    // Tijdelijk niet op de site (Tom, 10-12-2026): de vormgeving is nog niet af.
+    hidden: true,
+    note: 'Met de hand gemaakt, speciaal voor jouw tafel.',
     items: [
-      { key: 'menukaartset',
+      { key: 'naamkaartjes',
         photos: [
-          { src: 'images/extra-menukaart-1.webp', alt: 'Menukaart met chocoladebruine ribstof en gouden sterren, met de menukant en een naamkaartje' },
-          { src: 'images/extra-menukaart-2.webp', alt: 'Menukaart met groene tegeltjes en een geschilderd kader, met de menukant en een naamkaartje' },
-          { src: 'images/extra-menukaart-3.webp', alt: 'Menukaart met rode bloemen rond de tekst, met de menukant en een naamkaartje' }
+          { src: 'images/extra-kaart-2.webp', alt: 'Naamkaartje met blauwe bloemen en groene takjes, op een gedekte tafel' },
+          { src: 'images/extra-kaart-3.webp', alt: 'Drie naamkaartjes in de vorm van een dennenboom op een servet' },
+          { src: 'images/extra-kaart-4.webp', alt: 'Witte papieren vlinder met een naam op de vleugel, op een bord' },
+          { src: 'images/extra-kaart-5.webp', alt: 'Uitgesneden tennisracket van wit papier met een naam op het handvat' }
         ],
-        name: 'Menukaart met naamkaartje', tileName: 'Menu\u00ADkaart met naam\u00ADkaartje', price: 3.79, unit: 'persoon', stock: null, max: 60,
-        note: 'Ontwerp kies je bij Menukaarten', perGuest: true,
+        name: 'Naamkaartjes', tileName: 'Naam\u00ADkaartjes', price: 1.25, unit: 'stuk', stock: null, note: 'Ontwerp in overleg', perGuest: true,
+        icon: '<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 10h8M8 14h5"/>' },
+      { key: 'menukaarten',
+        photos: [
+          { src: 'images/extra-kaart-6.webp', alt: 'Menukaart in de vorm van een waaier met lelies en een kwastje' },
+          { src: 'images/extra-kaart-7.webp', alt: 'Uitgesneden verjaardagskaart met een kinderfoto met feesthoedje, een cocktailglas, een discobal en de tekst "Wendy’s 26th birthday"' }
+        ],
+        name: '(Menu)kaarten', tileName: '(Menu)\u00ADkaarten', price: 2.50, unit: 'stuk', stock: null, note: 'Ontwerp in overleg', perGuest: true,
+        addon: { label: 'Met kwastje', price: 0.50 },
+        icon: '<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 10h8M8 14h5"/>' },
+      { key: 'bedankkaarten',
+        photos: [
+          { src: 'images/extra-bedankkaart-1.webp', alt: 'Handgemaakte bedankkaart met bloemenrand, bordeauxrode strepen en een rond label met "Bedankt"' },
+          { src: 'images/extra-bedankkaart-2.webp', alt: 'Close-up van het ronde label met "Bedankt" op de bedankkaart' }
+        ],
+        name: 'Bedankkaarten', tileName: 'Bedank\u00ADkaarten', price: 1.25, unit: 'stuk', stock: null, note: 'Ontwerp in overleg', perGuest: true,
         icon: '<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 10h8M8 14h5"/>' }
     ]
   }

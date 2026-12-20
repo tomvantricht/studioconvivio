@@ -18,9 +18,7 @@ window.ScCart = (function () {
   }
   function setItem(itemKey, qty, extra) {
     var cart = read();
-    // Een gekozen menukaartontwerp (kaart) blijft bewaard als alleen het aantal verandert.
-    var keep = cart[itemKey] && cart[itemKey].kaart && !(extra && extra.kaart) ? { kaart: cart[itemKey].kaart } : null;
-    if (qty > 0) { cart[itemKey] = Object.assign({ qty: qty }, keep || {}, extra || {}); }
+    if (qty > 0) { cart[itemKey] = extra ? Object.assign({ qty: qty }, extra) : { qty: qty }; }
     else { delete cart[itemKey]; }
     write(cart);
     return cart;
@@ -539,7 +537,7 @@ window.ScCartPanel = (function () {
   }
   function ensureCatalog() {
     if (window.ScExtrasShop && window.SC_EXTRAS_CATALOG) return Promise.resolve();
-    var chain = window.SC_EXTRAS_CATALOG ? Promise.resolve() : loadScript('js/extras-catalog.js?v=52');
+    var chain = window.SC_EXTRAS_CATALOG ? Promise.resolve() : loadScript('js/extras-catalog.js?v=46');
     return chain.then(function () { return window.ScExtrasShop ? null : loadScript('js/extras-shop.js?v=13'); });
   }
 
