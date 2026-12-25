@@ -883,14 +883,14 @@
                 <span class="rsv-choice-desc">Je haalt alles op in Wageningen en brengt het daar ook weer terug. Het adres en het tijdstip spreken we af bij de bevestiging.</span>
               </label>
               <label class="rsv-choice">
-                <input type="radio" name="deliveryMode" value="bezorgen" data-base="25" data-perkm="0.25">
+                <input type="radio" name="deliveryMode" value="bezorgen" data-base="25" data-perkm="0.45">
                 <span class="rsv-choice-title">Bezorgen en ophalen</span>
-                <span class="rsv-choice-price">€25,00 + €0,25/km</span>
+                <span class="rsv-choice-price">€25,00 + €0,45/km</span>
               </label>
               <label class="rsv-choice">
-                <input type="radio" name="deliveryMode" value="styling" data-base="59" data-perkm="0.25">
+                <input type="radio" name="deliveryMode" value="styling" data-base="59" data-perkm="0.45">
                 <span class="rsv-choice-title">Tafelstyling op locatie</span>
-                <span class="rsv-choice-price">€59,00 + €0,25/km</span>
+                <span class="rsv-choice-price">€59,00 + €0,45/km</span>
                 <span class="rsv-choice-desc">Inclusief bezorgen en ophalen.</span>
               </label>
             </div>
@@ -911,7 +911,7 @@
               <div class="rsv-estimate">
                 <div class="rsv-estimate-row"><span>Geschatte afstand</span><b id="rsvEstKm">&ndash;</b></div>
                 <div class="rsv-estimate-row"><span>Geschatte kosten</span><b id="rsvEstCost">&ndash;</b></div>
-                <p class="rsv-estimate-note" id="rsvEstNote">€25,00 + €0,25 per km × 4 ritten (bezorgen en ophalen, heen en terug). Het definitieve bedrag bevestigen we bij je aanvraag.</p>
+                <p class="rsv-estimate-note" id="rsvEstNote">€25,00 + €0,45 per km × 4 ritten (bezorgen en ophalen, heen en terug). Het definitieve bedrag bevestigen we bij je aanvraag.</p>
                 <div class="rsv-estimate-actions">
                   <p class="sc-address-status" id="scAddressStatus" role="status" style="margin:0;"></p>
                   <button type="button" id="scCalcDistanceBtn" class="rsv-textlink">Bereken afstand</button>
@@ -1866,7 +1866,8 @@
   function updateEstimate(deliveryPrice) {
     var dRadio = getDeliveryMode();
     var base = dRadio && dRadio.value !== 'geen' ? parseFloat(dRadio.dataset.base) : 25;
-    estNote.textContent = fmt(base) + ' + €0,25 per km × 4 ritten (bezorgen en ophalen, heen en terug). Het definitieve bedrag bevestigen we bij je aanvraag.';
+    var perKm = dRadio && dRadio.value !== 'geen' ? parseFloat(dRadio.dataset.perkm) : 0.45;
+    estNote.textContent = fmt(base) + ' + ' + fmt(perKm) + ' per km × 4 ritten (bezorgen en ophalen, heen en terug). Het definitieve bedrag bevestigen we bij je aanvraag.';
     if (deliveryDistanceKm === null) {
       estKm.textContent = '–';
       estCost.textContent = '–';
