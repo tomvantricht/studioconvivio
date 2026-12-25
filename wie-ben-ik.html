@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wie ben ik? | Wendy van Studio Convivio Wageningen</title>
-<meta name="description" content="Hallo, ik ben Wendy, het gezicht achter Studio Convivio. Lees het verhaal achter de tafelstyling en verhuur vanuit Wageningen.">
+<title>Over Studio Convivio | Wendy, tafelstyling in Wageningen</title>
+<meta name="description" content="Maak kennis met Wendy van Studio Convivio: hoe een babyshower en een surfkamp leidden tot verhuur en styling van gedekte tafels vanuit Wageningen.">
 <link rel="canonical" href="https://www.studio-convivio.nl/wie-ben-ik">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Studio Convivio">
 <meta property="og:locale" content="nl_NL">
-<meta property="og:title" content="Wie ben ik? | Wendy van Studio Convivio Wageningen">
-<meta property="og:description" content="Hallo, ik ben Wendy, het gezicht achter Studio Convivio. Lees het verhaal achter de tafelstyling en verhuur vanuit Wageningen.">
+<meta property="og:title" content="Over Studio Convivio | Wendy, tafelstyling in Wageningen">
+<meta property="og:description" content="Maak kennis met Wendy van Studio Convivio: hoe een babyshower en een surfkamp leidden tot verhuur en styling van gedekte tafels vanuit Wageningen.">
 <meta property="og:url" content="https://www.studio-convivio.nl/wie-ben-ik">
 <meta property="og:image" content="https://www.studio-convivio.nl/images/og-974bec1b.jpg">
 <meta property="og:image:width" content="1200">
@@ -48,7 +48,7 @@
   "jobTitle": "Oprichter en tafelstylist",
   "url": "https://www.studio-convivio.nl/wie-ben-ik",
   "image": "https://www.studio-convivio.nl/images/wendy-over-mij.webp",
-  "description": "Wendy is het gezicht achter Studio Convivio. Ze begon het bedrijf omdat ze het heerlijk vindt om gastvrouw te zijn, creatief bezig te zijn en anderen de zorg voor een mooie tafel uit handen te nemen.",
+  "description": "Wendy begon Studio Convivio in september 2026 in Wageningen, omdat ze het heerlijk vindt om gastvrouw te zijn, creatief bezig te zijn en anderen de zorg voor een mooie tafel uit handen te nemen. Daarnaast werkt ze in het onderwijs.",
   "worksFor": {
     "@id": "https://www.studio-convivio.nl/#studio-convivio"
   },
@@ -73,7 +73,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Wie ben ik?",
+      "name": "Over Studio Convivio",
       "item": "https://www.studio-convivio.nl/wie-ben-ik"
     }
   ]
@@ -88,6 +88,28 @@
   .hero:has(.hero-media--heel) { grid-template-columns: min(50%, 640px) minmax(0, 1fr); }
   .hero .hero-media--heel img { height: 100%; object-fit: cover; }
 }
+/* Op mobiel en tablet een uitsnede, zodat de tekst snel in beeld is (25-12-2026). */
+@media (max-width: 899px) {
+  .hero .hero-media--heel img { height: min(46vh, 420px); height: min(46svh, 420px); object-fit: cover; object-position: 50% 36%; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .hero .hero-media--heel img { object-position: 50% 28%; }
+}
+.about-story { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: center; max-width: 1080px; }
+@media (min-width: 860px) { .about-story { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr); gap: 64px; } }
+.about-text h2 { font-size: clamp(26px, 3vw, 36px); }
+.about-text h3 { margin-top: 32px; font-size: 24px; }
+.about-text p, .about-list li { margin-top: 16px; color: var(--ink-soft); max-width: 60ch; }
+.about-list { margin: 0; padding: 0; list-style: none; }
+.about-list strong { color: var(--ink); }
+.about-photo { margin: 0; max-width: 480px; }
+.about-photo img { display: block; width: 100%; height: auto; border-radius: 4px; }
+@media (max-width: 859px) {
+  .about-photo { max-width: 560px; }
+  .about-photo img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 62%; }
+}
+.about-photo figcaption { margin-top: 8px; font-size: 13px; color: var(--ink-soft); }
+.about-photo figcaption a { color: inherit; text-underline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -169,24 +191,61 @@
       <img src="images/wendy-over-mij.webp" srcset="images/wendy-over-mij-480.webp 480w, images/wendy-over-mij-800.webp 800w, images/wendy-over-mij.webp 1000w" sizes="(min-width: 1280px) 640px, (min-width: 900px) 50vw, 100vw" alt="Wendy, oprichter van Studio Convivio, lachend aan een gedekte tafel" width="1000" height="1500" decoding="async" fetchpriority="high">
     </div>
     <div class="hero-copy">
-      <p class="eyebrow">Wie ben ik?</p>
-      <h1 style="font-size:clamp(30px,3.6vw,44px);margin-top:14px;">Hallo, ik ben <em>Wendy</em>, het gezicht achter Studio Convivio</h1>
+      <p class="eyebrow">Over mij</p>
+      <h1 style="font-size:clamp(32px,4vw,50px);margin-top:14px;">Over <em>Studio Convivio</em></h1>
       <p class="lede" style="margin-top:22px;font-size:19px;font-family:var(--serif);color:var(--ink-soft);max-width:42ch;">
+        Hallo, ik ben Wendy. Vanuit Wageningen verhuur en style ik complete gedekte tafels voor diners en kleine feesten thuis.
+      </p>
+      <p style="margin-top:18px;max-width:42ch;color:var(--ink-soft);">
         Ik geloof dat de mooiste momenten ontstaan rondom een sfeervol gedekte tafel. Een plek waar mensen samenkomen, genieten van goed gezelschap en herinneringen maken.
-      </p>
-      <p style="margin-top:18px;max-width:42ch;color:var(--ink-soft);">
-        Vanuit die gedachte is Studio Convivio ontstaan: een verhuur- en stylingconcept waarmee ik mensen help om van elke gelegenheid iets bijzonders te maken.
-      </p>
-      <p style="margin-top:18px;max-width:42ch;color:var(--ink-soft);">
-        Ik ben Studio Convivio begonnen omdat ik het heerlijk vind om gastvrouw te zijn, creatief bezig te zijn en anderen de zorg voor een mooie tafel uit handen te nemen.
-      </p>
-      <p style="margin-top:18px;max-width:42ch;color:var(--ink-soft);">
-        De naam komt uit het Latijn: <em>convivium</em> betekent gezellig samenkomen aan tafel, samen eten en uren natafelen. Precies waar het mij om draait.
       </p>
       <div class="hero-actions">
         <a class="btn" href="reserveren.html">Reserveer jouw tafel</a>
         <a class="link" href="contact.html">Neem contact op</a>
       </div>
+    </div>
+  </section>
+
+  <!-- SECTIE: Hoe het begon, met de actiefoto van de shoot met Celeste -->
+  <section class="section section--paper-alt">
+    <div class="wrap about-story">
+      <div class="about-text">
+        <div class="kicker"><span>Mijn verhaal</span></div>
+        <h2>Het begon met een babyshower</h2>
+        <p>Voordat Studio Convivio bestond, organiseerde ik een babyshower voor een vriendin. Ik legde de hapjes op mooie schalen en stylede de tafel eromheen, zodat alles bij elkaar paste. Gastvrouw zijn, een plek aankleden en zo een bijzonder moment maken voor iemand anders: dat vond ik heerlijk.</p>
+        <p>Ik dacht toen al heel lang na over ondernemen. En als ik me afvroeg wat ik nou echt leuk vond, kwam ik steeds hierop uit.</p>
+        <h3>Een surfkamp gaf het laatste zetje</h3>
+        <p>In de zomer van 2026 was ik op surfkamp in Frankrijk, tussen allemaal leuke, creatieve mensen. Daar hakte ik de knoop door. In september schreef ik Studio Convivio in bij de KvK.</p>
+        <p>Vier dagen per week werk ik in het onderwijs, waar ik ook een deel van mijn creativiteit kwijt kan. De rest gaat naar mooie tafels.</p>
+      </div>
+      <figure class="about-photo">
+        <img src="images/wendy-tafel-stylen-800.webp" srcset="images/wendy-tafel-stylen-480.webp 480w, images/wendy-tafel-stylen-800.webp 800w, images/wendy-tafel-stylen.webp 930w" sizes="(min-width: 540px) 480px, 92vw" width="930" height="1395" loading="lazy" decoding="async" alt="Wendy zet lachend een tafellamp op een gedekte tafel met borden, glazen en discoballen">
+        <figcaption>Foto: <a href="samenwerking-celeste.html">Celeste's Visuals</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SECTIE: Naam en aanbod -->
+  <section class="section">
+    <div class="wrap about-text" style="max-width:720px;">
+      <div class="kicker"><span>De naam</span></div>
+      <h2>Waarom Convivio?</h2>
+      <p>De naam komt uit het Latijn: <em>convivium</em> betekent gezellig samenkomen aan tafel, samen eten en uren natafelen. Precies waar het mij om draait.</p>
+      <h2 style="margin-top:56px;">Wat ik voor je doe</h2>
+      <ul class="about-list">
+        <li><strong>Complete tafelpakketten.</strong> Servies, bestek, glaswerk, linnen en decoratie in één stijl, tot 30 personen. Je betaalt €16,75 of €17,75 per persoon voor 3 dagen. <a class="link" href="index.html#pakketten">Bekijk de tafelpakketten</a></li>
+        <li><strong>Losse verhuur.</strong> Bijvoorbeeld borden, glazen, tafelkleden of discoballen. <a class="link" href="extras.html">Bekijk extra's en losse verhuur</a></li>
+        <li><strong>Styling op locatie.</strong> Ik kom de tafel bij je dekken en haal alles na afloop weer op, voor €59 + €0,45/km. <a class="link" href="hoe-werkt-het.html">Lees hoe het werkt</a></li>
+      </ul>
+      <p>Je haalt alles gratis op in Wageningen, of ik bezorg het in onder meer Ede, Arnhem en Veenendaal. Bekijk het hele <a class="link" href="bezorggebied.html">bezorggebied</a>.</p>
+    </div>
+  </section>
+
+  <section class="section section--paper-alt center">
+    <div class="wrap" style="max-width:520px;">
+      <h2 style="font-size:28px;">Heb je iets te vieren?</h2>
+      <p style="margin-top:14px;color:var(--ink-soft);">Vertel me wat je in gedachten hebt, dan denk ik graag met je mee.</p>
+      <p style="margin-top:26px;"><a class="btn" href="contact.html">Neem contact op</a></p>
     </div>
   </section>
 
