@@ -1856,3 +1856,24 @@ body .next-coll .shot.coll-poster img { height: auto; aspect-ratio: 4 / 5; objec
 /* Hero kersttafel (18-12-2026): staande foto, op desktop de strook met de */
 /* dennenslinger en de coupes. Mobiel gebruikt een eigen uitsnede.          */
 @media (min-width: 641px) { .home-hero-media img.hero-img--kerst { object-position: 50% 45%; } }
+
+/* Collectiepagina's op mobiel: extra's opzij vegen in plaats van onder     */
+/* elkaar, met een stukje van de volgende kaart in beeld (25-12-2026).      */
+@media (max-width: 640px) {
+  .fav-grid { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+              margin: 0 calc(-1 * var(--edge)); padding: 0 var(--edge) 6px; scroll-padding: 0 var(--edge); }
+  .fav-grid::-webkit-scrollbar { display: none; }
+  .fav-card { flex: 0 0 74%; min-width: 0; scroll-snap-align: start; }
+}
+
+/* Collectiepagina's op mobiel: de vier voorwaarden als rustig lijstje met  */
+/* iconen en stippellijnen (optie A, 25-12-2026). Desktop houdt de kaders.  */
+.terms-icon { display: none; }
+@media (max-width: 640px) {
+  .terms-frames { display: block; }
+  .terms-frames > div { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 16px; row-gap: 2px; padding: 15px 0;
+                        background: none; border-width: 3px 0 0; border-radius: 0; }
+  .terms-frames > div:last-child { border-bottom-width: 3px; }
+  .terms-frames strong, .terms-frames span { grid-column: 2; }
+  .terms-icon { display: block; grid-column: 1; grid-row: 1 / span 2; width: 24px; height: 24px; color: var(--ink-soft); }
+}
