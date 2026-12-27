@@ -273,8 +273,10 @@
   .rsv-period[hidden] { display: none; }
   .rsv-period-head { font-size: 14px; font-weight: 700; }
   .rsv-period-grid[hidden] { display: none; }
-  .rsv-period-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-  @media (max-width: 400px) { .rsv-period-grid { grid-template-columns: 1fr; } }
+  /* Datumvelden hebben een eigen minimale breedte; twee naast elkaar past
+     niet op een telefoon, dus daar onder elkaar. */
+  .rsv-period-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  @media (max-width: 520px) { .rsv-period-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
   .rsv-period-grid .rsv-field + .rsv-field { margin-top: 0; }
   .rsv-period-sum { margin-top: 12px; font-size: 13px; font-weight: 700; }
   .rsv-period-sum.is-err { color: #a3402f; }
@@ -1062,7 +1064,7 @@
             <div class="rsv-field"><label for="scName">Naam</label><input type="text" id="scName" name="name" autocomplete="name" required></div>
             <div class="rsv-field"><label for="scEmail">E-mailadres</label><input type="email" id="scEmail" name="email" autocomplete="email" required>
               <p class="rsv-email-hint" id="scEmailHint" hidden>Bedoel je <button type="button" class="rsv-textlink" id="scEmailFix"></button>?</p></div>
-            <div class="rsv-field"><label for="scPhone">Telefoonnummer <span class="rsv-opt">(optioneel)</span></label><input type="tel" id="scPhone" name="phone" autocomplete="tel"></div>
+            <div class="rsv-field"><label for="scPhone">Telefoonnummer</label><input type="tel" id="scPhone" name="phone" autocomplete="tel" required></div>
 
             <div class="rsv-home" role="group" aria-labelledby="rsvHomeHead">
               <p class="rsv-address-head" id="rsvHomeHead">Je adres</p>
@@ -1550,6 +1552,12 @@
     }
   }
 
+  // Ruim genoeg voor spaties, streepjes en buitenlandse nummers (+32 ...).
+  function validPhone(value) {
+    var digits = value.replace(/\D/g, '').length;
+    return /^[\d\s+().\/-]+$/.test(value.trim()) && digits >= 10 && digits <= 15;
+  }
+
   // Per stap controleren wat vroeger pas bij het versturen werd gecontroleerd.
   // Met silent = true alleen het antwoord, zonder melding of focus.
   function validateStep(n, silent) {
@@ -1592,10 +1600,13 @@
     if (n === 5) {
       var nameEl = document.getElementById('scName');
       var emailEl = document.getElementById('scEmail');
+      var phoneEl = document.getElementById('scPhone');
       var termsEl = document.getElementById('scTermsCheck');
       if (!nameEl.value.trim()) return fail('Vul je naam in.', nameEl);
       if (!emailEl.value.trim()) return fail('Vul je e-mailadres in.', emailEl);
       if (!EMAIL_RE.test(emailEl.value.trim())) return fail('Dit e-mailadres lijkt niet te kloppen. Controleer het even.', emailEl);
+      if (!phoneEl.value.trim()) return fail('Vul je telefoonnummer in.', phoneEl);
+      if (!validPhone(phoneEl.value)) return fail('Dit telefoonnummer lijkt niet te kloppen. Controleer het even.', phoneEl);
       if (!validateHome(fail)) return false;
       if (!termsEl.checked) return fail('Ga akkoord met de algemene voorwaarden om je aanvraag te versturen.', termsEl);
     }
