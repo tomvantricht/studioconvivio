@@ -1,0 +1,25 @@
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # handmatig starten = alle pagina's doorgeven
+
+permissions:
+  contents: read
+
+jobs:
+  melden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Wachten tot Cloudflare de nieuwe versie live heeft
+        run: sleep 90
+      - name: Gewijzigde pagina's doorgeven
+        env:
+          OLD: ${{ github.event.before }}
+          NEW: ${{ github.sha }}
+        run: python3 .github/indexnow.py $OLD "$NEW"
