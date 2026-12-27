@@ -135,6 +135,7 @@
   .rsv-steps li.is-done .rsv-step-btn:not(:disabled):hover .rsv-step-name { text-decoration: underline; text-underline-offset: 2px; }
   .rsv-steps li.is-now .rsv-dot { background: var(--ink); border-color: var(--ink); color: var(--paper); }
   .rsv-steps li.is-now .rsv-step-name { color: var(--ink); font-weight: 700; }
+  @media (max-width: 400px) { .rsv-step-name { font-size: 11px; letter-spacing: -0.01em; } }
   @media (max-width: 360px) { .rsv-progress { padding-inline: 8px; } .rsv-step-name { font-size: 11px; } .rsv-dot { width: 26px; height: 26px; } }
 
   /* Stap 1: geen grote foto, de collectiekaarten zijn de foto's. */
@@ -166,24 +167,58 @@
   .rsv-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
 
   /* ---- Stap 1: collecties ---- */
-  .sc-package-options { display: grid; gap: 14px; }
-  .sc-package-option { position: relative; display: block; cursor: pointer; }
-  .sc-package-option input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-  .sc-package-card {
-    border: 1px solid var(--line); background: #fffdf8; overflow: hidden;
+  /* Kaart = keuzerondje + label (foto, naam, prijs, sfeer) en daaronder een
+     uitklapper met de inhoud. De uitklapper staat buiten het label, zodat
+     openklappen de keuze niet verandert. */
+  .sc-package-options { display: grid; gap: 12px; }
+  .sc-package-option { position: relative; background: #fffdf8; border-radius: var(--r-frame); }
+  .sc-package-option > input { position: absolute; top: 14px; right: 14px; width: 24px; height: 24px; margin: 0; opacity: 0; pointer-events: none; }
+  .sc-package-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: start; cursor: pointer; }
+  .sc-package-card::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    border: 1px solid var(--line); border-radius: var(--r-frame);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
-  .sc-package-option:hover .sc-package-card { border-color: var(--ink-faint); }
-  .sc-package-option input:checked + .sc-package-card { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-  .sc-package-option input:focus-visible + .sc-package-card { outline: 2px solid var(--mocha-dark); outline-offset: 3px; }
-  .sc-package-card { display: grid; grid-template-columns: 104px 1fr; align-items: center; }
-  .sc-package-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-  @media (min-width: 560px) { .sc-package-card { grid-template-columns: 160px 1fr; } }
-  .sc-package-body { padding: 14px 16px 16px; }
-  .sc-package-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
-  .sc-package-head strong { font-family: var(--serif); font-weight: 400; font-size: 20px; }
-  .sc-package-head span { font-size: 13px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .sc-package-body p { font-size: 12.5px; line-height: 1.55; color: var(--ink-soft); }
+  @media (hover: hover) { .sc-package-option:hover .sc-package-card::after { border-color: var(--ink-faint); } }
+  .sc-package-option > input:checked + .sc-package-card::after { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .sc-package-option > input:focus-visible + .sc-package-card::after { outline: 2px solid var(--mocha-dark); outline-offset: 3px; }
+  .sc-package-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-frame) 0 10px 0; }
+  .sc-package-body { position: relative; padding: 14px 14px 12px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+  .sc-package-body strong { display: block; padding-right: 30px; font-family: var(--serif); font-weight: 400; font-size: 23px; line-height: 1.15; color: var(--ink); }
+  .sc-package-body span { display: block; }
+  .sc-package-body .sc-package-price { margin: 4px 0 6px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .sc-package-meta { margin-top: 4px; font-size: 13px; }
+  .sc-package-body .sc-package-tick {
+    position: absolute; top: 14px; right: 14px; display: grid; place-items: center;
+    width: 24px; height: 24px; border: 1.5px solid var(--salie); border-radius: 50%;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .sc-package-tick svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+  .sc-package-option > input:checked + .sc-package-card .sc-package-tick { background: var(--ink); border-color: var(--ink); }
+  .sc-package-option > input:checked + .sc-package-card .sc-package-tick svg { opacity: 1; }
+  .sc-package-more { margin: 0 14px; border-top: 1.5px dotted var(--salie); font-size: 14px; }
+  .sc-package-more summary {
+    display: flex; justify-content: space-between; align-items: center; min-height: 44px;
+    font-weight: 500; color: var(--ink); cursor: pointer; list-style: none;
+  }
+  .sc-package-more summary::-webkit-details-marker { display: none; }
+  .sc-package-more summary::after { content: "+"; font-size: 18px; line-height: 1; }
+  .sc-package-more[open] summary::after { content: "\2212"; }
+  .sc-package-more summary:focus-visible { outline: 2px solid var(--mocha-dark); outline-offset: -2px; border-radius: 6px; }
+  .sc-package-more ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; margin: 0; padding: 0 0 14px; list-style: none; font-size: 13.5px; line-height: 1.4; color: var(--ink-soft); }
+  .sc-package-more p { margin: -4px 0 14px; font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
+  @media (max-width: 350px) {
+    .sc-package-card { grid-template-columns: 92px minmax(0, 1fr); }
+    .sc-package-body strong { font-size: 20px; }
+    .sc-package-more ul { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 560px) {
+    .sc-package-card { grid-template-columns: 140px minmax(0, 1fr); }
+    .sc-package-body { padding: 18px 18px 14px; }
+    .sc-package-body .sc-package-tick { top: 18px; right: 18px; }
+    .sc-package-more { margin: 0 18px; }
+    .sc-package-more ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   .rsv-alt { margin-top: 18px; font-size: 13.5px; }
   /* Uitleg bij handgemaakte kaarten in stap 3: alleen als er kaarten gekozen zijn. */
   .rsv-cards-note { margin-top: 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-alt); font-size: 14px; line-height: 1.5; color: var(--ink); }
@@ -213,7 +248,7 @@
   .sc-item-price { color: var(--ink-soft); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
   /* ---- Stap 2: aantallen ---- */
-  .rsv-panel { border: 1px solid var(--line); background: #fffdf8; padding: 18px; }
+  .rsv-panel { border: 1px solid var(--line); background: #fffdf8; padding: 18px; border-radius: var(--r-frame); }
   .rsv-panel + .rsv-panel { margin-top: 14px; }
   .rsv-panel-label { display: block; font-size: 14px; font-weight: 700; }
   .rsv-panel .rsv-muted { font-size: 12.5px; margin-top: 3px; }
@@ -365,7 +400,7 @@
 
   /* ---- Stap 4: bezorging ---- */
   .rsv-choices { display: grid; gap: 10px; }
-  .rsv-choice { position: relative; display: grid; grid-template-columns: 20px 1fr auto; gap: 4px 14px; align-items: start; padding: 16px; border: 1px solid var(--line); background: #fffdf8; cursor: pointer; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+  .rsv-choice { position: relative; display: grid; grid-template-columns: 20px 1fr auto; gap: 4px 14px; align-items: start; padding: 16px; border: 1px solid var(--line); background: #fffdf8; border-radius: var(--r-frame); cursor: pointer; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
   .rsv-choice:hover { border-color: var(--ink-faint); }
   .rsv-choice:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
   .rsv-choice input {
@@ -461,7 +496,7 @@
   .sc-summary-meta + .sc-summary-line { margin-top: 6px; }
   .rsv-edit { background: none; border: 0; padding: 0 0 0 6px; font: inherit; font-size: 12px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; white-space: nowrap; }
   .rsv-edit:hover { color: var(--mocha-dark); }
-  .rsv-pay { margin-top: 14px; padding: 12px 14px; background: var(--paper-alt); }
+  .rsv-pay { margin-top: 14px; padding: 12px 14px; background: var(--paper-alt); border-radius: 10px; }
   .rsv-pay-row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding: 2px 0; }
   .rsv-pay-row b { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .rsv-pay-note { margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--ink-soft); }
@@ -636,7 +671,7 @@
       <li class="nav-group">
         <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-gelegenheden">Gelegenheden</button>
         <ul class="nav-sub" id="nav-gelegenheden">
-          <li><a href="kerst-en-feestdagen.html">Kerst &amp; feestdagen</a></li>
+          <li><a href="kerst-en-feestdagen.html">Feestdagen</a></li>
           <li><a href="21-diner.html">21-diner</a></li>
           <li><a href="verjaardagsjubileum.html">Verjaardagsjubileum</a></li>
           <li><a href="huwelijksjubileum.html">Huwelijksjubileum</a></li>
@@ -708,46 +743,129 @@
 
             <div id="scStandardBlock">
               <div class="sc-package-options" role="radiogroup" aria-label="Kies je collectie">
-                <label class="sc-package-option">
-                  <input type="radio" name="package" value="Moss &amp; Mist" data-price="16.75" data-photo="images/moss-and-mist-pakket-poster-strak-800.webp?v=1" checked>
-                  <div class="sc-package-card">
-                    <img class="sc-package-photo" src="images/moss-and-mist-pakket-poster-strak-480.webp?v=1" srcset="images/moss-and-mist-pakket-poster-strak-480.webp?v=1 480w, images/moss-and-mist-pakket-poster-strak-800.webp?v=1 800w" sizes="160px" alt="Overzicht van het Moss &amp; Mist-pakket: tafelkleed met groene ruches, kanten tafelkleed, borden, bestek, glazen, dessertcoupe, cilindervazen en zijdebloemen" width="1600" height="2000" loading="lazy" decoding="async">
-                    <div class="sc-package-body">
-                      <div class="sc-package-head"><strong>Moss &amp; Mist</strong><span>€16,75 p.p.</span></div>
-                      <p>Dinerborden, voorgerechtborden, voorgerechtbestek, bestek, waterglazen, wijnglazen, dessertcoupe, tafelkleden (250 × 160 cm), kanten tafelkleed, cilindervazen met kaarslicht, zijdebloemen (verse bloemen in overleg, tegen meerprijs)</p>
-                    </div>
-                  </div>
-                </label>
-                <label class="sc-package-option">
-                  <input type="radio" name="package" value="Mocha Sky" data-price="17.75" data-photo="images/mocha-sky-pakket-poster-bogen-800.webp">
-                  <div class="sc-package-card">
-                    <img class="sc-package-photo" src="images/mocha-sky-pakket-poster-bogen-480.webp" srcset="images/mocha-sky-pakket-poster-bogen-480.webp 480w, images/mocha-sky-pakket-poster-bogen-800.webp 800w" sizes="160px" alt="Overzicht van het Mocha Sky-pakket: placemat, borden, bestek, glazen, dessertcoupe, tafellamp, discoballen, zijdebloemen, tafelkleed en servetten" width="1600" height="2000" loading="lazy" decoding="async">
-                    <div class="sc-package-body">
-                      <div class="sc-package-head"><strong>Mocha Sky</strong><span>€17,75 p.p.</span></div>
-                      <p>Dinerborden, voorgerechtborden, voorgerechtbestek, bestek, waterglazen, wijnglazen, dessertcoupe, katoenen servetten, placemats, tafellampen, discoballen, zijdebloemen (verse bloemen in overleg, tegen meerprijs), tafelkleden (250 × 160 cm)</p>
-                    </div>
-                  </div>
-                </label>
-                <label class="sc-package-option">
-                  <input type="radio" name="package" value="Winter Glow" data-price="17.75" data-photo="images/winter-glow-pakket-poster-kleed-800.webp">
-                  <div class="sc-package-card">
-                    <img class="sc-package-photo" src="images/winter-glow-pakket-poster-kleed-480.webp" srcset="images/winter-glow-pakket-poster-kleed-480.webp 480w, images/winter-glow-pakket-poster-kleed-800.webp 800w" sizes="160px" alt="Overzicht van het Winter Glow-pakket: dennenslinger, discoballen, borden, bestek, glazen met strikje, dessertcoupe, tafelkleed met groene ruches, servetten en cilindervazen" width="1600" height="2000" loading="lazy" decoding="async">
-                    <div class="sc-package-body">
-                      <div class="sc-package-head"><strong>Winter Glow</strong><span>€17,75 p.p.</span></div>
-                      <p>Alles van een complete tafel (zonder placemats), plus tafelkleden met groene ruches, lichtgevende dennenslinger met cadeautjes en dennenappels, cilindervazen met kaarslicht, discoballen, servetringen, strikjes om de wijnglazen en strikken aan het tafelkleed.</p>
-                    </div>
-                  </div>
-                </label>
-                <label class="sc-package-option">
-                  <input type="radio" name="package" value="Green Garden" data-price="17.75" data-max="12" data-photo="images/green-garden-pakket-poster-800.webp">
-                  <div class="sc-package-card">
-                    <img class="sc-package-photo" src="images/green-garden-pakket-poster-480.webp" srcset="images/green-garden-pakket-poster-480.webp 480w, images/green-garden-pakket-poster-800.webp 800w" sizes="160px" alt="Overzicht van het Green Garden-pakket: dinerbord en voorgerechtbord met golvende groene rand, dessertbord met groen bloemmotief, bestekset 6-delig, waterglas, wijnglas, wit tafelkleed met ruches, zijdebloemen en tafellamp" width="1600" height="2000" loading="lazy" decoding="async">
-                    <div class="sc-package-body">
-                      <div class="sc-package-head"><strong>Green Garden</strong><span>€17,75 p.p.</span></div>
-                      <p>Tot 12 personen. Dinerborden en voorgerechtborden met groene rand, dessertborden met bloemmotief, bestekset (6-delig), waterglazen, wijnglazen, wit tafelkleed met ruches, zijdebloemen, tafellampen</p>
-                    </div>
-                  </div>
-                </label>
+                <div class="sc-package-option">
+                  <input id="pakket-moss-mist" type="radio" name="package" value="Moss &amp; Mist" data-price="16.75" data-photo="images/moss-and-mist-pakket-poster-strak-800.webp?v=1" checked>
+                  <label class="sc-package-card" for="pakket-moss-mist">
+                    <img class="sc-package-photo" src="images/moss-and-mist-pakket-poster-strak-480.webp?v=1" srcset="images/moss-and-mist-pakket-poster-strak-480.webp?v=1 480w, images/moss-and-mist-pakket-poster-strak-800.webp?v=1 800w" sizes="140px" alt="Overzicht van het Moss &amp; Mist-pakket: tafelkleed met groene ruches, kanten tafelkleed, borden, bestek, glazen, dessertcoupe, cilindervazen en zijdebloemen" width="1600" height="2000" loading="lazy" decoding="async">
+                    <span class="sc-package-body">
+                      <strong>Moss &amp; Mist</strong>
+                      <span class="sc-package-price">€16,75 p.p.</span>
+                      <span>Zachte groentinten en natuurlijke materialen.</span>
+                      <span class="sc-package-meta">Tot 30 personen</span>
+                      <span class="sc-package-tick" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7"/></svg></span>
+                    </span>
+                  </label>
+                  <details class="sc-package-more">
+                    <summary><span>Wat zit erin?<span class="rsv-visually-hidden"> (Moss &amp; Mist)</span></span></summary>
+                    <ul>
+                      <li>Dinerborden</li>
+                      <li>Voorgerechtborden</li>
+                      <li>Bestek</li>
+                      <li>Voorgerechtbestek</li>
+                      <li>Waterglazen</li>
+                      <li>Wijnglazen</li>
+                      <li>Dessertcoupes</li>
+                      <li>Tafelkleden (250 × 160 cm)</li>
+                      <li>Kanten tafelkleed</li>
+                      <li>Cilindervazen met kaarslicht</li>
+                      <li>Zijdebloemen</li>
+                    </ul>
+                    <p>In plaats van zijdebloemen kunnen verse bloemen, in overleg en tegen meerprijs.</p>
+                  </details>
+                </div>
+                <div class="sc-package-option">
+                  <input id="pakket-mocha-sky" type="radio" name="package" value="Mocha Sky" data-price="17.75" data-photo="images/mocha-sky-pakket-poster-bogen-800.webp">
+                  <label class="sc-package-card" for="pakket-mocha-sky">
+                    <img class="sc-package-photo" src="images/mocha-sky-pakket-poster-bogen-480.webp" srcset="images/mocha-sky-pakket-poster-bogen-480.webp 480w, images/mocha-sky-pakket-poster-bogen-800.webp 800w" sizes="140px" alt="Overzicht van het Mocha Sky-pakket: placemat, borden, bestek, glazen, dessertcoupe, tafellamp, discoballen, zijdebloemen, tafelkleed en servetten" width="1600" height="2000" loading="lazy" decoding="async">
+                    <span class="sc-package-body">
+                      <strong>Mocha Sky</strong>
+                      <span class="sc-package-price">€17,75 p.p.</span>
+                      <span>Warme aardetinten, met placemats en tafellampen.</span>
+                      <span class="sc-package-meta">Tot 30 personen</span>
+                      <span class="sc-package-tick" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7"/></svg></span>
+                    </span>
+                  </label>
+                  <details class="sc-package-more">
+                    <summary><span>Wat zit erin?<span class="rsv-visually-hidden"> (Mocha Sky)</span></span></summary>
+                    <ul>
+                      <li>Dinerborden</li>
+                      <li>Voorgerechtborden</li>
+                      <li>Bestek</li>
+                      <li>Voorgerechtbestek</li>
+                      <li>Waterglazen</li>
+                      <li>Wijnglazen</li>
+                      <li>Dessertcoupes</li>
+                      <li>Tafelkleden (250 × 160 cm)</li>
+                      <li>Katoenen servetten</li>
+                      <li>Placemats</li>
+                      <li>Tafellampen</li>
+                      <li>Discoballen</li>
+                      <li>Zijdebloemen</li>
+                    </ul>
+                    <p>In plaats van zijdebloemen kunnen verse bloemen, in overleg en tegen meerprijs.</p>
+                  </details>
+                </div>
+                <div class="sc-package-option">
+                  <input id="pakket-winter-glow" type="radio" name="package" value="Winter Glow" data-price="17.75" data-photo="images/winter-glow-pakket-poster-kleed-800.webp">
+                  <label class="sc-package-card" for="pakket-winter-glow">
+                    <img class="sc-package-photo" src="images/winter-glow-pakket-poster-kleed-480.webp" srcset="images/winter-glow-pakket-poster-kleed-480.webp 480w, images/winter-glow-pakket-poster-kleed-800.webp 800w" sizes="140px" alt="Overzicht van het Winter Glow-pakket: dennenslinger, discoballen, borden, bestek, glazen met strikje, dessertcoupe, tafelkleed met groene ruches, servetten en cilindervazen" width="1600" height="2000" loading="lazy" decoding="async">
+                    <span class="sc-package-body">
+                      <strong>Winter Glow</strong>
+                      <span class="sc-package-price">€17,75 p.p.</span>
+                      <span>Dennengroen met lichtjes en zilver.</span>
+                      <span class="sc-package-meta">Tot 30 personen</span>
+                      <span class="sc-package-meta">Te boeken t/m 31 januari</span>
+                      <span class="sc-package-tick" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7"/></svg></span>
+                    </span>
+                  </label>
+                  <details class="sc-package-more">
+                    <summary><span>Wat zit erin?<span class="rsv-visually-hidden"> (Winter Glow)</span></span></summary>
+                    <ul>
+                      <li>Dinerborden</li>
+                      <li>Voorgerechtborden</li>
+                      <li>Bestek</li>
+                      <li>Voorgerechtbestek</li>
+                      <li>Waterglazen</li>
+                      <li>Wijnglazen</li>
+                      <li>Dessertcoupes</li>
+                      <li>Tafelkleden met groene ruches</li>
+                      <li>Katoenen servetten</li>
+                      <li>Servetringen</li>
+                      <li>Dennenslinger met lichtjes, cadeautjes en dennenappels</li>
+                      <li>Cilindervazen met kaarslicht</li>
+                      <li>Discoballen</li>
+                      <li>Strikjes om de wijnglazen</li>
+                      <li>Strikken aan het tafelkleed</li>
+                    </ul>
+                  </details>
+                </div>
+                <div class="sc-package-option">
+                  <input id="pakket-green-garden" type="radio" name="package" value="Green Garden" data-price="17.75" data-max="12" data-photo="images/green-garden-pakket-poster-800.webp">
+                  <label class="sc-package-card" for="pakket-green-garden">
+                    <img class="sc-package-photo" src="images/green-garden-pakket-poster-480.webp" srcset="images/green-garden-pakket-poster-480.webp 480w, images/green-garden-pakket-poster-800.webp 800w" sizes="140px" alt="Overzicht van het Green Garden-pakket: dinerbord en voorgerechtbord met golvende groene rand, dessertbord met groen bloemmotief, bestekset 6-delig, waterglas, wijnglas, wit tafelkleed met ruches, zijdebloemen en tafellamp" width="1600" height="2000" loading="lazy" decoding="async">
+                    <span class="sc-package-body">
+                      <strong>Green Garden</strong>
+                      <span class="sc-package-price">€17,75 p.p.</span>
+                      <span>Wit en varengroen met bloemmotief.</span>
+                      <span class="sc-package-meta">Tot 12 personen</span>
+                      <span class="sc-package-tick" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7"/></svg></span>
+                    </span>
+                  </label>
+                  <details class="sc-package-more">
+                    <summary><span>Wat zit erin?<span class="rsv-visually-hidden"> (Green Garden)</span></span></summary>
+                    <ul>
+                      <li>Dinerborden met groene rand</li>
+                      <li>Voorgerechtborden met groene rand</li>
+                      <li>Dessertborden met bloemmotief</li>
+                      <li>Bestekset (6-delig)</li>
+                      <li>Waterglazen</li>
+                      <li>Wijnglazen</li>
+                      <li>Wit tafelkleed met ruches</li>
+                      <li>Zijdebloemen</li>
+                      <li>Tafellampen</li>
+                    </ul>
+                  </details>
+                </div>
               </div>
               <p class="rsv-alt">Alleen losse spullen huren, zonder tafelpakket? <button type="button" class="rsv-textlink" id="rsvToExtras">Kies alleen losse verhuur</button></p>
               <p class="rsv-alt">Liever maatwerk? Neem dan contact op via <a href="mailto:info@studio-convivio.nl">info@studio-convivio.nl</a> of bel naar <a href="tel:+31653485194">06 53485194</a>.</p>
@@ -1044,7 +1162,7 @@
     <div class="footer-col">
       <h2>Gelegenheden</h2>
       <ul>
-        <li><a href="kerst-en-feestdagen.html">Kerst &amp; feestdagen</a></li>
+        <li><a href="kerst-en-feestdagen.html">Feestdagen</a></li>
         <li><a href="21-diner.html">21-diner</a></li>
         <li><a href="verjaardagsjubileum.html">Verjaardagsjubileum</a></li>
         <li><a href="huwelijksjubileum.html">Huwelijksjubileum</a></li>
@@ -1862,7 +1980,7 @@
   // Prijsberekening + samenvatting (stap 5, linkerkolom en mobiele balk)
   // ---------------------------------------------------------------
   var OCCASIONS = {
-    'kerst-en-feestdagen': 'Kerst & feestdagen',
+    'kerst-en-feestdagen': 'Feestdagen',
     '21-diner': '21-diner',
     'verjaardagsjubileum': 'Verjaardagsjubileum',
     'huwelijksjubileum': 'Huwelijksjubileum',
