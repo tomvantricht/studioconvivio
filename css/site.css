@@ -107,7 +107,6 @@ h1, h2, h3, h4 {
   line-height: 1.12;
   letter-spacing: -0.01em;
 }
-h1 em, h2 em, h3 em { font-style: italic; font-weight: 400; color: var(--mocha-dark); }
 p { margin: 0; }
 
 .visually-hidden {
@@ -669,7 +668,6 @@ a[data-lightbox]:focus-visible { outline-offset: -4px; outline-color: #fff; }
     background: linear-gradient(180deg, rgba(28,29,23,0) 0%, rgba(28,29,23,0.66) 30%, rgba(28,29,23,0.92) 100%);
   }
   .hero--overlay .hero-copy h1 { font-size: 32px; color: var(--paper); text-shadow: 0 1px 12px rgba(0,0,0,0.35); }
-  .hero--overlay .hero-copy h1 em { color: #e2c48f; }
   .hero--overlay .hero-copy .lede { font-size: 15px; color: rgba(248,246,239,0.9); }
   .hero--overlay .hero-actions { margin-top: 8px; }
   .hero--overlay .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
@@ -1216,7 +1214,6 @@ body.nav-open .wa-float { visibility: hidden; }
 
 body { font-family: var(--sans); background: var(--creme); }
 h1, h2, h3, h4 { font-weight: 500; letter-spacing: 0; }
-h1 em, h2 em, h3 em { color: inherit; font-weight: 400; }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible,
 select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline-color: var(--ink); }
 
@@ -1334,7 +1331,6 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline
 .home-hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(31,14,12,.55) 62%, rgba(31,14,12,.82)); }
 .home-hero-title { position: relative; z-index: 1; width: 100%; padding-bottom: 36px; }
 .home-hero-title h1 { max-width: 760px; font-size: clamp(42px, 5vw, 62px); line-height: 1.03; color: var(--papier); text-shadow: 0 1px 14px rgba(0,0,0,.35); }
-.home-hero-title h1 em { color: var(--boter); }
 .home-hero-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px 56px; padding-top: 30px; padding-bottom: 6px; }
 .home-hero-body .lede { max-width: 62ch; font-size: 17px; line-height: 1.6; color: var(--ink); }
 .home-hero-body .hero-actions { margin: 0; align-items: center; gap: 12px 16px; }
@@ -1738,7 +1734,6 @@ body .xt-hero + .section { padding-top: 36px; }
 .pat-strepen-moss { background: var(--pal-blauw); }
 .occ-band .occ-title { background: var(--pal-bordeaux); border-color: var(--pal-bordeaux); }
 .occ-band .occ-title h2 { color: var(--pal-creme); }
-.occ-band .occ-title h2 em { color: var(--pal-blauw); }
 .occ-band .occ-tile { background: var(--pal-creme); box-shadow: 0 0 0 1px rgba(31, 14, 12, .06); }
 .occ-band .occ-tile span { color: var(--pal-espresso); transition: color .2s ease; }
 .occ-band .occ-tile:hover span { color: var(--pal-bordeaux); }
@@ -1752,14 +1747,12 @@ body .xt-hero + .section { padding-top: 36px; }
 .occ-band.pat-strepen { background: var(--pal-bordeaux); }
 .occ-band .occ-title { background: var(--pal-creme); border-color: var(--pal-creme); }
 .occ-band .occ-title h2 { color: var(--pal-espresso); }
-.occ-band .occ-title h2 em { color: var(--pal-bordeaux); }
 .occ-band .occ-tile { box-shadow: none; }
 
 /* Voor elke gelegenheid: carrousel met staande foto's (optie A, espresso) */
 .occ-carousel-band { background: var(--pal-espresso); color: var(--pal-creme); padding: 80px 0; }
 .occ-carousel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
 .occ-carousel-band h2 { color: var(--pal-creme); font-size: clamp(34px, 4vw, 46px); margin: 0; }
-.occ-carousel-band h2 em { color: var(--pal-blauw); }
 .occ-carousel-arrows { display: flex; gap: 10px; }
 .occ-carousel-arrow { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--pal-creme); background: transparent; color: var(--pal-creme); display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
 .occ-carousel-arrow:hover:not(:disabled) { background: var(--pal-creme); color: var(--pal-espresso); }
@@ -1877,4 +1870,29 @@ body .next-coll .shot.coll-poster img { height: auto; aspect-ratio: 4 / 5; objec
   .terms-frames > div:last-child { border-bottom-width: 3px; }
   .terms-frames strong, .terms-frames span { grid-column: 2; }
   .terms-icon { display: block; grid-column: 1; grid-row: 1 / span 2; width: 24px; height: 24px; color: var(--ink-soft); }
+}
+
+/* Homepage: reviews van Google, één tegelijk (optie A, compact, 27-12-2026) */
+.rv-band { background: var(--papier); padding: 40px 0 36px; text-align: center; }
+.rv-band h2 { font-size: clamp(28px, 3vw, 36px); }
+.rv-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 24px; max-width: 1000px; margin: 16px auto 0; }
+.rv-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.rv-track::-webkit-scrollbar { display: none; }
+.rv-item { flex: 0 0 100%; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 0 4px; }
+.rv-item blockquote { margin: 0; font-family: var(--serif); font-size: 22px; line-height: 1.35; text-wrap: balance; }
+.rv-who { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.rv-who strong { margin: 0 6px 0 8px; font-weight: 500; color: var(--ink); }
+.rv-stars { color: var(--pal-bordeaux); letter-spacing: 2px; }
+.rv-arrow { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
+.rv-arrow:hover:not(:disabled) { background: var(--ink); color: var(--papier); }
+.rv-arrow:disabled { opacity: .3; cursor: default; }
+.rv-src { margin: 16px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .rv-band { padding: 32px 0 28px; }
+  .rv-row { grid-template-columns: 1fr 1fr; gap: 14px 12px; margin-top: 12px; }
+  .rv-track { grid-column: 1 / -1; grid-row: 1; }
+  .rv-row .rv-arrow:first-child { justify-self: end; }
+  .rv-item blockquote { font-size: 19px; line-height: 1.3; }
+  .rv-who strong { margin: 0 4px; }
+  .rv-src { margin-top: 12px; }
 }
