@@ -443,6 +443,14 @@
   .rsv-email-hint { margin-top: 6px; font-size: 12.5px; color: var(--ink-soft); }
   .rsv-email-hint[hidden] { display: none; }
   .sc-hint a { color: var(--ink); }
+  /* Datum binnen 3 dagen: niet online aan te vragen, wel te appen. */
+  .rsv-soon { margin-top: 14px; padding: 16px; border: 1.5px dotted var(--salie); border-radius: var(--r-frame); background: var(--creme); font-size: 15px; line-height: 1.5; color: var(--ink); }
+  .rsv-soon[hidden] { display: none; }
+  .rsv-soon-title { font: 500 24px/1.15 'Cormorant Garamond', serif; margin-bottom: 6px; }
+  .rsv-soon-btn { display: flex; align-items: center; justify-content: center; min-height: 50px; margin-top: 14px; padding: 0 16px; border-radius: var(--r-sm); background: #1f7a45; color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; }
+  .rsv-soon-btn:hover { background: #18643a; }
+  .rsv-soon-mail { margin-top: 12px; font-size: 13.5px; color: var(--ink-soft); }
+  .rsv-soon-mail a { color: var(--ink); white-space: nowrap; }
 
   /* ---- Samenvatting (stap 5) ---- */
   .sc-summary { margin: 26px 0 20px; border-top: 1px solid var(--ink); padding-top: 16px; }
@@ -806,7 +814,13 @@
               <div class="rsv-field">
                 <label class="rsv-panel-label" for="scDate">Datum van je diner of feest</label>
                 <input type="date" id="scDate" name="date" required aria-describedby="scDateHint">
-                <p class="sc-hint" id="scDateHint">Aanvragen kan vanaf 3 dagen vooruit. Heb je de tafel eerder nodig? Mail dan naar <a href="mailto:info@studio-convivio.nl">info@studio-convivio.nl</a>.</p>
+                <p class="sc-hint" id="scDateHint">Online aanvragen kan vanaf 3 dagen vooruit. Heb je de tafel eerder nodig? Kies toch je datum, dan kun je ons direct appen.</p>
+                <div class="rsv-soon" id="rsvSoon" role="status" hidden>
+                  <p class="rsv-soon-title">Zo snel al?</p>
+                  <p id="rsvSoonText"></p>
+                  <a class="rsv-soon-btn" id="rsvSoonLink" href="#" target="_blank" rel="noopener">App over deze datum</a>
+                  <p class="rsv-soon-mail">Of mail naar <a href="mailto:info@studio-convivio.nl">info@studio-convivio.nl</a></p>
+                </div>
               </div>
               <div class="rsv-period" id="rsvPeriod" role="group" aria-labelledby="rsvPeriodHead" hidden>
                 <p class="rsv-period-head" id="rsvPeriodHead">Huurperiode</p>
@@ -1066,6 +1080,7 @@
 <script src="js/site.js?v=23"></script>
 <script src="js/extras-catalog.js?v=51"></script>
 <script src="js/extras-shop.js?v=13"></script>
+<script src="js/whatsapp.js?v=2" data-zonder-knop></script>
 
 <script>
 (function () {
@@ -1159,7 +1174,10 @@
   function shortDate(d) { return fmtShort.format(d).replace('.', ''); }
 
   var minDate = addDays(new Date(), MIN_LEAD_DAYS);
-  dateInput.min = toISO(minDate);
+  // Vandaag t/m overmorgen blijven kiesbaar, zodat de melding met de
+  // WhatsApp-knop verschijnt; online aanvragen kan pas vanaf minDate.
+  var todayDate = addDays(new Date(), 0);
+  dateInput.min = toISO(todayDate);
   startInput.min = toISO(minDate);
 
   // Nieuwe feestdatum: huurperiode terug naar de standaard rond die datum.
@@ -1171,12 +1189,47 @@
     startInput.value = toISO(start);
     endInput.value = toISO(addDays(ev, 1));
   }
-  dateInput.addEventListener('change', function () { applyDefaultPeriod(); recalc(); });
+  dateInput.addEventListener('change', function () {
+    applyDefaultPeriod();
+    recalc();
+    if (!soonBox.hidden) soonBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // Datum binnen 3 dagen: melding met een WhatsApp-bericht dat meeverandert
+  // met de collectie, het aantal personen, de datum en de gekozen extra's.
+  var soonBox = document.getElementById('rsvSoon');
+  var soonLink = document.getElementById('rsvSoonLink');
+  var fmtDay = new Intl.DateTimeFormat('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
+  function isSoon(ev) { return !!ev && ev >= todayDate && ev < minDate && !outOfSeason(ev); }
+  function soonMessage(ev) {
+    var n = parseInt(guestsInput.value, 10) || 1, day = fmtDay.format(ev), pkg = getSelectedPackage();
+    var cart = ScCart.read();
+    var extras = ScExtrasShop.flatItems().filter(function (i) { return cart[i.key] && cart[i.key].qty > 0; })
+      .map(function (i) { return i.name + ' × ' + cart[i.key].qty; }).join(', ');
+    if (getMode() === 'extras') return 'Hoi Wendy, ik wil graag losse spullen huren op ' + day + (extras ? ': ' + extras : '') + '. Kan dat nog?';
+    var what = getMode() === 'standard' && pkg ? pkg.value : 'een tafel op maat';
+    return 'Hoi Wendy, ik wil graag ' + what + ' huren voor ' + n + (n === 1 ? ' persoon' : ' personen') + ' op ' + day + '. ' +
+      (extras ? "Met als extra's: " + extras + '. ' : '') + 'Kan dat nog?';
+  }
+  function updateSoon(ev) {
+    var soon = isSoon(ev);
+    soonBox.hidden = !soon;
+    document.getElementById('scDateHint').hidden = soon;
+    if (!soon) return;
+    var text = 'Online aanvragen kan vanaf ' + fmtDay.format(minDate) + '. App even, dan kijken we wat er voor ' + fmtDay.format(ev) + ' nog kan.';
+    var textEl = document.getElementById('rsvSoonText');
+    if (textEl.textContent !== text) textEl.textContent = text;
+    soonLink.href = 'https://wa.me/' + SC_WHATSAPP.nummer + '?text=' + encodeURIComponent(soonMessage(ev));
+  }
+  soonLink.addEventListener('click', function () {
+    if (window.clarity) clarity('event', 'whatsapp_spoed_click');
+  });
 
   // Zet het aantal huurdagen (scDays) op basis van de gekozen data.
   function updatePeriod() {
     var ev = readDate(dateInput), s = readDate(startInput), e = readDate(endInput);
-    periodBox.hidden = !ev;
+    updateSoon(ev);
+    periodBox.hidden = !ev || ev < minDate;
     endInput.min = startInput.value || toISO(minDate);
     periodSum.className = 'rsv-period-sum';
     var holiday = isHoliday(ev);
@@ -1308,10 +1361,12 @@
     if (focusEl) {
       setFieldError(focusEl, msg);
       statusEl.textContent = 'Controleer het gemarkeerde veld hierboven.';
-      if (typeof focusEl.focus === 'function' && focusEl.tabIndex >= 0) focusEl.focus();
-      else focusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (typeof focusEl.focus === 'function' && focusEl.tabIndex >= 0) focusEl.focus({ preventScroll: true });
+      // De melding zelf in beeld, niet achter de vaste balk onderin.
+      (focusEl._rsvErr || focusEl).scrollIntoView({ behavior: 'smooth', block: 'center' });
     } else {
       statusEl.textContent = msg;
+      statusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }
   function clearStatus() { statusEl.textContent = ''; statusEl.className = 'sc-status'; mailFallback.hidden = true; }
@@ -1387,7 +1442,11 @@
     if (n === 2) {
       var ev = readDate(dateInput), s = readDate(startInput), e = readDate(endInput);
       if (!ev) return fail('Kies de datum van je diner of feest.', dateInput);
-      if (ev < minDate) return fail('Aanvragen kan vanaf 3 dagen vooruit. Heb je de tafel eerder nodig? Mail dan naar info@studio-convivio.nl.', dateInput);
+      if (ev < todayDate) return fail('Deze datum is al geweest. Kies een andere datum.', dateInput);
+      if (isSoon(ev)) {
+        if (!silent) { soonBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); soonLink.focus({ preventScroll: true }); }
+        return false;
+      }
       if (outOfSeason(ev)) return fail('Winter Glow is te boeken voor een datum van 1 november tot en met 31 januari. Kies een andere datum of een andere collectie.', dateInput);
       if (!isHoliday(ev)) {
         if (!s) return fail('Vul in wanneer je de spullen wilt ophalen of laten bezorgen.', startInput);
