@@ -278,14 +278,6 @@ window.SC_EXTRAS_CATALOG = [
         ],
         name: 'Strikjes (onbedrukt)', price: 0.30, unit: 'stuk', stock: null, perGuest: true,
         icon: '<path d="M12 12L5 8v8zM12 12l7-4v8zM12 12l-2 7M12 12l2 7"/>' },
-      { key: 'strikjes-bedrukt',
-        photos: [
-          { src: 'images/extra-strikje-bedrukt-1.webp', alt: 'Ivoorkleurig strikje met een gedrukte naam om de voet van een wijnglas' },
-          { src: 'images/extra-strikje-bedrukt-2-wit.webp', alt: 'Vijf ivoorkleurige strikjes, elk bedrukt met een naam, op een witte achtergrond' }
-        ],
-        name: 'Strikjes (bedrukt)', price: 0.80, unit: 'stuk', stock: null, hasType: true, perGuest: true,
-        typePlaceholder: 'Wat moet erop? Bijv. de namen van je gasten (mag ook in de opmerkingen)',
-        icon: '<path d="M12 12L5 8v8zM12 12l7-4v8zM12 12l-2 7M12 12l2 7"/>' },
       { key: 'tafellampen',
         photos: [
           { src: 'images/extra-tafellamp-wit.webp', alt: 'Tafellamp van geborsteld metaal met een ronde kap, op een witte achtergrond' }
@@ -348,6 +340,19 @@ window.SC_EXTRAS_CATALOG = [
         ],
         name: 'Discoballen (set van 11, verschillende formaten)', tileName: 'Disco\u00ADballen (set van 11, verschillende formaten)', price: 8.95, unit: 'set', stock: 3,
         icon: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4v16M6.5 6.5c3 2 8 2 11 0M6.5 17.5c3-2 8-2 11 0"/>' }
+    ]
+  },
+  {
+    category: 'Gepersonaliseerde items',
+    items: [
+      { key: 'strikjes-bedrukt',
+        photos: [
+          { src: 'images/extra-strikje-bedrukt-1.webp', alt: 'Ivoorkleurig strikje met een gedrukte naam om de voet van een wijnglas' },
+          { src: 'images/extra-strikje-bedrukt-2-wit.webp', alt: 'Vijf ivoorkleurige strikjes, elk bedrukt met een naam, op een witte achtergrond' }
+        ],
+        name: 'Strikjes (bedrukt)', price: 0.80, unit: 'stuk', stock: null, hasType: true, perGuest: true,
+        typePlaceholder: 'Wat moet erop? Bijv. de namen van je gasten (mag ook in de opmerkingen)',
+        icon: '<path d="M12 12L5 8v8zM12 12l7-4v8zM12 12l-2 7M12 12l2 7"/>' }
     ]
   },
   {
