@@ -223,7 +223,13 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-tafelkleed-beige-2.webp', alt: 'Close-up van de beige ruches met bruin biesje langs de rand van de tafel' }
         ],
         name: 'Beige tafelkleed L (350 × 170 cm)', tileName: 'Beige tafel­kleed L 350 × 170 cm', price: 34.95, unit: 'stuk', stock: 1,
-        icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M5 12v7M19 12v7"/>' }
+        icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M5 12v7M19 12v7"/>' },
+      { key: 'tafelkleed-bruin',
+        photos: [
+          { src: 'images/extra-tafelkleed-bruin-wit.webp', alt: 'Bruin tafelkleed met een lichtblauwe, opengewerkte sierrand, opgevouwen, op een witte achtergrond' }
+        ],
+        name: 'Bruin tafelkleed (240 × 140 cm)', tileName: 'Bruin tafel­kleed 240 × 140 cm', price: 12.50, unit: 'stuk', stock: 3,
+        icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M5 12v7M19 12v7M3 9h18"/>' }
     ]
   },
   {
