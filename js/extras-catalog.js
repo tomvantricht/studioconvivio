@@ -122,13 +122,19 @@ window.SC_EXTRAS_CATALOG = [
   },
   {
     category: 'Bestek',
-    note: 'Per set: mes, vork, lepel, dessertlepel, voorgerechtmes en voorgerechtvork.',
+    note: '4-delig: mes, vork, lepel en dessertlepel. 6-delig: ook een voorgerechtmes en voorgerechtvork.',
     items: [
       { key: 'bestekset',
         photos: [
           { src: 'images/extra-bestekset-wit.webp', alt: 'Zesdelige bestekset van glanzend rvs met rechte stelen: lepel, dessertlepel, vork, voorgerechtvork, mes en voorgerechtmes, op een witte achtergrond' }
         ],
         name: 'Bestekset (6-delig)', tileName: 'Bestek­set (6‑delig)', price: 4.95, unit: 'set', stock: 30, perGuest: true,
+        icon: '<path d="M7 3v18M4.5 3v5a2.5 2.5 0 005 0V3M16.5 3c-2 2.5-2 7.5 0 9.5V21"/>' },
+      { key: 'bestekset-4',
+        photos: [
+          { src: 'images/extra-bestekset-4-delig-wit.webp', alt: 'Vierdelige bestekset van glanzend rvs met rechte stelen: lepel, dessertlepel, vork en mes, op een witte achtergrond' }
+        ],
+        name: 'Bestekset (4-delig)', tileName: 'Bestek\u00ADset (4\u2011delig)', price: 3.50, unit: 'set', stock: 30, perGuest: true,
         icon: '<path d="M7 3v18M4.5 3v5a2.5 2.5 0 005 0V3M16.5 3c-2 2.5-2 7.5 0 9.5V21"/>' }
     ]
   },
