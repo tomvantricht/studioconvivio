@@ -170,7 +170,7 @@ window.SC_EXTRAS_CATALOG = [
     ]
   },
   {
-    category: 'Tafellinnen',
+    category: 'Tafelkleden en lopers',
     items: [
       { key: 'tafelloper',
         photos: [
@@ -223,7 +223,12 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-tafelkleed-beige-2.webp', alt: 'Close-up van de beige ruches met bruin biesje langs de rand van de tafel' }
         ],
         name: 'Beige tafelkleed L (350 × 170 cm)', tileName: 'Beige tafel­kleed L 350 × 170 cm', price: 34.95, unit: 'stuk', stock: 1,
-        icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M5 12v7M19 12v7"/>' },
+        icon: '<rect x="3" y="6" width="18" height="6" rx="1"/><path d="M5 12v7M19 12v7"/>' }
+    ]
+  },
+  {
+    category: 'Servetten',
+    items: [
       { key: 'servet-ruches',
         photos: [
           { src: 'images/extra-servet-ruches-wit.webp', alt: 'Twee crèmewitte servetten met bruine ruches en een lichtblauw biesje, opgevouwen, op een witte achtergrond' }
@@ -235,7 +240,13 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-servet-champagne-wit.webp', alt: 'Hoek van een wit servet met opengewerkte rand en een geborduurde champagnefles met knallende kurk' }
         ],
         name: 'Servet met champagnefles', tileName: 'Servet met champagne­fles', price: 2.50, unit: 'stuk', stock: 30,
-        icon: '<rect x="4" y="4" width="16" height="16"/><path d="M15 11v2l-1 2v3h3v-3l-1-2v-2z"/>' }
+        icon: '<rect x="4" y="4" width="16" height="16"/><path d="M15 11v2l-1 2v3h3v-3l-1-2v-2z"/>' },
+      { key: 'servet-beige',
+        photos: [
+          { src: 'images/extra-servet-beige-wit.webp', alt: 'Beige servet van effen stof, opgevouwen met een omgeslagen punt, op een witte achtergrond' }
+        ],
+        name: 'Beige servet', tileName: 'Beige servet', price: 2.50, unit: 'stuk', stock: 23,
+        icon: '<path d="M12 4l9 8-9 8-9-8z"/><path d="M12 4l3 9H8"/>' }
     ]
   },
   {
