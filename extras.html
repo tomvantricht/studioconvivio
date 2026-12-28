@@ -48,7 +48,7 @@
   display: block; font-family: var(--serif); font-style: italic; font-weight: 400;
   font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; color: var(--ink); margin: 0 0 16px;
 }
-/* Snel naar een categorie: servies, glaswerk, tafelkleden, servetten, decoratie, kaarten. */
+/* Snel naar een categorie: servies, glaswerk, tafelkleden, servetten, placemats, decoratie, kaarten. */
 .xt-jump { margin-top: 22px; }
 .xt-jump ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .xt-jump a {
@@ -300,7 +300,8 @@
           <li><a href="extras.html#bestek">Bestek</a></li>
           <li><a href="extras.html#glaswerk">Glaswerk</a></li>
           <li><a href="extras.html#tafellinnen">Tafelkleden</a></li>
-          <li><a href="extras.html#servetten">Servetten en placemats</a></li>
+          <li><a href="extras.html#servetten">Servetten</a></li>
+          <li><a href="extras.html#placemats">Placemats</a></li>
           <li><a href="extras.html#decoratie">Decoratie &amp; licht</a></li>
           <li class="nav-sub-all"><a href="extras.html" aria-current="page">Alle extra's en losse verhuur</a></li>
         </ul>
@@ -345,7 +346,8 @@
         <button type="button" class="xt-chip" data-cat="bestek" aria-pressed="false">Bestek</button>
         <button type="button" class="xt-chip" data-cat="glaswerk" aria-pressed="false">Glaswerk</button>
         <button type="button" class="xt-chip" data-cat="tafellinnen" aria-pressed="false">Tafelkleden</button>
-        <button type="button" class="xt-chip" data-cat="servetten" aria-pressed="false">Servetten en placemats</button>
+        <button type="button" class="xt-chip" data-cat="servetten" aria-pressed="false">Servetten</button>
+        <button type="button" class="xt-chip" data-cat="placemats" aria-pressed="false">Placemats</button>
         <button type="button" class="xt-chip" data-cat="decoratie" aria-pressed="false">Decoratie &amp; licht</button>
       </div>
 
@@ -699,7 +701,7 @@
       </div>
 
       <div class="xt-category sc-shop-category" id="servetten">
-        <h2 class="xt-category-label sc-shop-category-label">Servetten en placemats</h2>
+        <h2 class="xt-category-label sc-shop-category-label">Servetten</h2>
         <div class="sc-shop-grid">
           <div class="sc-shop-item" data-key="servet-ruches">
             <label class="sc-shop-card">
@@ -734,6 +736,12 @@
             </label>
             <div class="sc-qty-field sc-qty-field-flat sc-shop-qty"><input type="number" class="sc-shop-qty-input" min="1" max="23" value="1"></div>
           </div>
+        </div>
+      </div>
+
+      <div class="xt-category sc-shop-category" id="placemats">
+        <h2 class="xt-category-label sc-shop-category-label">Placemats</h2>
+        <div class="sc-shop-grid">
           <div class="sc-shop-item" data-key="placemat-ruches">
             <label class="sc-shop-card">
               <input type="checkbox" class="sc-shop-check">
@@ -1021,7 +1029,7 @@
 </footer>
 
 <script src="js/site.js?v=23"></script>
-<script src="js/extras-catalog.js?v=54"></script>
+<script src="js/extras-catalog.js?v=55"></script>
 <script src="js/extras-shop.js?v=13"></script>
 <script>
 (function () {
