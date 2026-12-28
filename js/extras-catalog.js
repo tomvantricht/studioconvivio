@@ -227,7 +227,7 @@ window.SC_EXTRAS_CATALOG = [
     ]
   },
   {
-    category: 'Servetten',
+    category: 'Servetten en placemats',
     items: [
       { key: 'servet-ruches',
         photos: [
@@ -246,7 +246,13 @@ window.SC_EXTRAS_CATALOG = [
           { src: 'images/extra-servet-beige-wit.webp', alt: 'Beige servet van effen stof, opgevouwen met een omgeslagen punt, op een witte achtergrond' }
         ],
         name: 'Beige servet', tileName: 'Beige servet', price: 2.50, unit: 'stuk', stock: 23,
-        icon: '<path d="M12 4l9 8-9 8-9-8z"/><path d="M12 4l3 9H8"/>' }
+        icon: '<path d="M12 4l9 8-9 8-9-8z"/><path d="M12 4l3 9H8"/>' },
+      { key: 'placemat-ruches',
+        photos: [
+          { src: 'images/extra-placemat-ruches-wit.webp', alt: 'Twee ronde crèmewitte placemats met lichtblauwe ruches en een bruin biesje, op een witte achtergrond' }
+        ],
+        name: 'Placemat met ruches', tileName: 'Placemat met ruches', price: 3.50, unit: 'stuk', stock: 25,
+        icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/>' }
     ]
   },
   {
