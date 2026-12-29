@@ -1257,6 +1257,14 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline
 .site-nav .nav-sub .nav-sub-all a { color: var(--ink-soft); font-style: normal; }
 @media (max-width: 1380px) { .site-nav a, .nav-group-toggle { letter-spacing: 1.2px; } }
 @media (max-width: 1180px) { .site-nav a, .nav-group-toggle { letter-spacing: 0.8px; } }
+/* Mobiel menu: uitklapbare hoofditems gelijk aan de gewone links
+ (grootte, gewicht, spatiëring en rijhoogte). */
+@media (max-width: 860px) {
+  .site-nav > ul > li > a, .site-nav .nav-group-toggle { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; line-height: 1.6; }
+  .site-nav .nav-group-toggle { min-height: 53px; }
+  .site-nav .nav-sub { padding: 0 0 12px 14px; background: none; border: 0; border-radius: 0; box-shadow: none; }
+  .site-nav .nav-sub a:hover { background: none; }
+}
 
 /* Mandjeknop rechtsboven (vervangt de oude Reserveren-knop) */
 .header-cart {

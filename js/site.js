@@ -466,11 +466,11 @@ window.ScFormSend = (function () {
 window.ScPkg = (function () {
   var KEY = 'sc_package_v1';
   var PACKAGES = {
-    'moss-mist': { name: 'Moss & Mist', price: 16.75, url: 'moss-and-mist.html', photo: 'images/img-4ea5cd48-480.webp' },
-    'mocha-sky': { name: 'Mocha Sky', price: 17.75, url: 'mocha-sky.html', photo: 'images/hero-lange-tafel-beige-480.webp' },
-    'winter-glow': { name: 'Winter Glow', price: 17.75, url: 'winter-glow.html', photo: 'images/kerst-tafel-480.webp' },
+    'moss-mist': { name: 'Moss & Mist', price: 18.50, url: 'moss-and-mist.html', photo: 'images/img-4ea5cd48-480.webp' },
+    'mocha-sky': { name: 'Mocha Sky', price: 21.50, url: 'mocha-sky.html', photo: 'images/hero-lange-tafel-beige-480.webp' },
+    'winter-glow': { name: 'Winter Glow', price: 19.50, url: 'winter-glow.html', photo: 'images/kerst-tafel-480.webp' },
     // max: zoveel borden zijn er van deze collectie.
-    'green-garden': { name: 'Green Garden', price: 17.75, url: 'green-garden.html', photo: 'images/green-garden-pakket-poster-480.webp', max: 12 }
+    'green-garden': { name: 'Green Garden', price: 18.50, url: 'green-garden.html', photo: 'images/green-garden-pakket-poster-480.webp', max: 12 }
   };
   var MIN = 1, MAX = 30, DEF = 8;
   function clamp(n) { n = parseInt(n, 10); if (isNaN(n)) n = DEF; return Math.max(MIN, Math.min(MAX, n)); }
