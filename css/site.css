@@ -1058,6 +1058,8 @@ a[data-lightbox]:focus-visible { outline-offset: -4px; outline-color: #fff; }
 @media (max-width: 560px) { .footer-main { grid-template-columns: 1fr; gap: 34px; } }
 .footer-main .brand small { color: var(--gold); }
 .footer-blurb { margin-top: 16px; font-size: 14px; color: rgba(248,246,239,0.65); max-width: 34ch; }
+.footer-blurb a { color: rgba(248,246,239,0.82); text-underline-offset: 3px; }
+.footer-blurb a:hover { color: var(--paper); }
 .footer-col h2 { font-family: var(--sans); font-size: 11px; font-weight: 700; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 12px; }
 .footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 /* Ruimer klikvlak (±31px hoog) zonder dat de lijst er anders uitziet. */
@@ -1910,3 +1912,14 @@ body .next-coll .shot.coll-poster img { height: auto; aspect-ratio: 4 / 5; objec
   .rv-who strong { margin: 0 4px; }
   .rv-src { margin-top: 12px; }
 }
+
+/* Rekenvoorbeeld op de gelegenheidspagina's (21-diner, babyshower, intieme bruiloft). */
+.occ-price { width: 100%; margin-top: 24px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.occ-price th, .occ-price td { padding: 12px 8px; border-bottom: 1px solid var(--line-soft); text-align: right; }
+.occ-price th:first-child { padding-left: 0; text-align: left; font-weight: 400; }
+.occ-price thead th { font-size: 13px; font-weight: 600; color: var(--ink-soft); vertical-align: bottom; border-bottom-color: var(--line); }
+.occ-price small { display: block; font-size: 13px; color: var(--ink-soft); }
+.occ-price .is-total th, .occ-price .is-total td { font-weight: 600; }
+.occ-price .is-total small { font-weight: 400; }
+.occ-price-note { margin-top: 16px; font-size: 14px; color: var(--ink-soft); }
+.occ-price-note a { color: inherit; text-underline-offset: 3px; }
