@@ -517,6 +517,11 @@ a[data-lightbox]:focus-visible { outline-offset: -4px; outline-color: #fff; }
 @media (min-width: 861px) and (hover: hover) {
   .site-nav .nav-group:hover > .nav-sub { display: flex; }
 }
+/* Het eerste uitklapmenu staat tegen de linkerrand: links uitlijnen in plaats
+   van centreren, anders valt het op smallere schermen deels buiten beeld. */
+@media (min-width: 861px) {
+  .site-nav > ul > li:first-child > .nav-sub { left: 0; transform: none; }
+}
 .site-nav .nav-sub a { display: block; padding: 9px 22px; letter-spacing: 0.12em; white-space: nowrap; }
 .site-nav .nav-sub a::after { display: none; }
 .site-nav .nav-sub a:hover { background: var(--paper-alt); }
@@ -1008,6 +1013,7 @@ a[data-lightbox]:focus-visible { outline-offset: -4px; outline-color: #fff; }
 .mini-collections { display: grid; grid-template-columns: 1fr; gap: 40px; }
 @media (min-width: 700px) { .mini-collections { grid-template-columns: 1fr 1fr; gap: 48px; } }
 @media (min-width: 1000px) { .mini-collections--three { grid-template-columns: repeat(3, 1fr); gap: 36px; } }
+@media (min-width: 1000px) { .mini-collections--four { grid-template-columns: repeat(4, 1fr); gap: 28px; } }
 .mini-collection-photo { display: block; aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 20px; }
 .mini-collection-photo img { width: 100%; height: 100%; object-fit: cover; }
 .mini-collection h3 { font-size: 24px; margin-bottom: 4px; }
@@ -1525,8 +1531,8 @@ body.cart-open { overflow: hidden; }
 /* Cadeaubon                                                               */
 /* ---------------------------------------------------------------------- */
 .gift-layout { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
-.gift-preview { flex: 1 1 440px; border-radius: var(--r-frame); padding: 48px 28px; display: flex; justify-content: center; }
-.gift-voucher { width: 100%; max-width: 420px; padding: 40px 30px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; transform: rotate(-2deg); }
+.gift-preview { flex: 1 1 440px; min-width: 0; border-radius: var(--r-frame); padding: 48px 28px; display: flex; justify-content: center; }
+.gift-voucher { width: 100%; min-width: 0; max-width: 420px; padding: 40px 30px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; transform: rotate(-2deg); }
 .gift-voucher-title { font-family: var(--serif); font-size: 34px; line-height: 1.1; }
 .gift-voucher-amount { font-size: 44px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .gift-voucher-msg { font-family: var(--script); font-size: 25px; line-height: 1.15; color: var(--ink-soft); white-space: pre-line; overflow-wrap: anywhere; }

@@ -167,6 +167,13 @@ window.ScExtrasShop = (function () {
         if (!isNaN(max) && !isNaN(v) && v > max) qtyInput.value = max;
         sync();
       });
+      // Na het typen: 0, een negatief, leeg of gebroken getal wordt een geldig
+      // aantal, zodat het veld hetzelfde toont als wat er in het mandje staat.
+      qtyInput.addEventListener('change', function () {
+        var v = parseInt(qtyInput.value, 10);
+        qtyInput.value = isNaN(v) || v < 1 ? 1 : v;
+        sync();
+      });
       stepBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
           var v = (parseInt(qtyInput.value, 10) || 1) + parseInt(btn.getAttribute('data-qty'), 10);
